@@ -86,6 +86,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [saved, setSaved] = useState<Record<number, SavedLesson>>({});
   const [restoreCount, setRestoreCount] = useState(0);
+  const [feedbackPrompt, setFeedbackPrompt] = useState(0);
 
   const [code, setCode] = useState("");
   const [circuit, setCircuit] = useState<CircuitState>(EMPTY_CIRCUIT);
@@ -277,6 +278,33 @@ export default function App() {
     for (const [id, v] of Object.entries(saved)) if (v.completed) s.add(Number(id));
     return s;
   }, [saved]);
+
+  // Ask for feedback once per session, the first time a lesson is newly completed
+  // during this visit. Completions restored from the server (on load, login, or
+  // track switch — all of which bump restoreCount) reset the baseline silently.
+  const feedbackBaselineRef = useRef<Set<number> | null>(null);
+  const feedbackRestoreRef = useRef(restoreCount);
+  const feedbackPromptedRef = useRef(false);
+  useEffect(() => {
+    if (feedbackBaselineRef.current === null || feedbackRestoreRef.current !== restoreCount) {
+      feedbackRestoreRef.current = restoreCount;
+      feedbackBaselineRef.current = new Set(completedIds);
+      return;
+    }
+    if (feedbackPromptedRef.current) return;
+    let isNew = false;
+    for (const id of completedIds) {
+      if (!feedbackBaselineRef.current.has(id)) {
+        isNew = true;
+        break;
+      }
+    }
+    feedbackBaselineRef.current = new Set(completedIds);
+    if (isNew) {
+      feedbackPromptedRef.current = true;
+      setFeedbackPrompt((n) => n + 1);
+    }
+  }, [completedIds, restoreCount]);
   const activeTrackInfo = data.tracks.find((t) => t.id === activeTrack);
   const sidebarPhases = data.phases.filter(
     (p) => p.track === activeTrack && data.lessons.some((l) => l.phase === p.id),
@@ -1588,6 +1616,8 @@ export default function App() {
             ? "transcript"
             : `${activeTrackInfo?.name ?? activeTrack} · lesson ${displayedLessonNumber}`
         }
+        promptSignal={feedbackPrompt}
+        promptMessage="Nice work finishing that lesson! How was it?"
       />
     </div>
   );

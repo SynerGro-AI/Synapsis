@@ -4,19 +4,41 @@ import { submitFeedback } from "../feedback";
 interface FeedbackWidgetProps {
   /** Short, non-personal note about what the visitor is looking at (e.g. the track). */
   context?: string;
+  /** When this number increases, the card opens with the completion prompt message. */
+  promptSignal?: number;
+  /** Heading shown when the card is opened by a prompt (e.g. after finishing a lesson). */
+  promptMessage?: string;
 }
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const STAR_LABELS = ["Poor", "Fair", "Good", "Great", "Excellent"];
 
-export default function FeedbackWidget({ context }: FeedbackWidgetProps) {
+export default function FeedbackWidget({ context, promptSignal = 0, promptMessage }: FeedbackWidgetProps) {
   const [open, setOpen] = useState(false);
+  const [prompted, setPrompted] = useState(false);
   const [rating, setRating] = useState(0);
   const [hover, setHover] = useState(0);
   const [comment, setComment] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [seenPrompt, setSeenPrompt] = useState(promptSignal);
+
+  // When the parent raises promptSignal (e.g. a lesson was just completed), open
+  // the card fresh with the completion message. Adjusting state during render in
+  // response to a changed prop is React's recommended pattern for this.
+  if (promptSignal !== seenPrompt) {
+    setSeenPrompt(promptSignal);
+    if (promptSignal > 0) {
+      setRating(0);
+      setHover(0);
+      setComment("");
+      setStatus("idle");
+      setError("");
+      setPrompted(true);
+      setOpen(true);
+    }
+  }
 
   function resetForm() {
     setRating(0);
@@ -28,6 +50,7 @@ export default function FeedbackWidget({ context }: FeedbackWidgetProps) {
 
   function close() {
     setOpen(false);
+    setPrompted(false);
   }
 
   async function send(event: React.FormEvent) {
@@ -53,6 +76,7 @@ export default function FeedbackWidget({ context }: FeedbackWidgetProps) {
   }
 
   const shown = hover || rating;
+  const heading = prompted && promptMessage ? promptMessage : "Share your feedback";
 
   return (
     <div className="feedback-widget">
@@ -63,7 +87,7 @@ export default function FeedbackWidget({ context }: FeedbackWidgetProps) {
           aria-label="Share your feedback"
         >
           <div className="feedback-card-head">
-            <strong>Share your feedback</strong>
+            <strong>{heading}</strong>
             <button
               type="button"
               className="feedback-close"
@@ -154,7 +178,10 @@ export default function FeedbackWidget({ context }: FeedbackWidgetProps) {
       <button
         type="button"
         className={`feedback-fab${open ? " active" : ""}`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          setPrompted(false);
+          setOpen((value) => !value);
+        }}
         aria-expanded={open}
         aria-label={open ? "Hide feedback form" : "Give feedback"}
       >
