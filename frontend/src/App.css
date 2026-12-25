@@ -987,11 +987,6 @@
   font-size: 11px;
 }
 
-.math-graph-heading b {
-  color: #e8a33d;
-  padding: 0 4px;
-}
-
 .math-graph-plot {
   display: block;
   flex: 1;
@@ -1024,10 +1019,29 @@
   stroke-linejoin: round;
 }
 
+/* Solid: in math an open ring means "this point is not included". */
 .math-graph-point {
-  fill: #252525;
-  stroke: #f5b95a;
-  stroke-width: 3;
+  fill: #f5b95a;
+}
+
+.math-single-result {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.math-single-result strong {
+  color: #f5c875;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.math-single-result span {
+  color: #aaa;
+  font-size: 13px;
 }
 
 .math-graph-value {
@@ -1775,9 +1789,7 @@
 .math-answer-feedback.incorrect,
 .math-answer-feedback.invalid,
 .math-answer-feedback.unexpected-result,
-.math-answer-feedback.answer-wrong,
 .math-answer-feedback.code-wrong,
-.math-answer-feedback.needs-answer,
 .math-answer-feedback.no-result {
   color: #f0b46f;
 }
@@ -1938,6 +1950,32 @@
   background: #37923c;
 }
 .run-result {
+  display: none;
+}
+
+/* What happened when the code ran, right where the code is. */
+.code-result {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border-left: 4px solid #e8a33d;
+  background: #35290f;
+}
+.code-result.passed {
+  border-left-color: #5fbf5f;
+  background: #17331a;
+}
+.code-result .math-answer-feedback {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.code-result.passed .math-answer-feedback {
+  color: #b9f0b9;
+  font-weight: 700;
+}
+.code-result ~ .python-indent-note,
+.code-result.passed ~ .hints {
   display: none;
 }
 
@@ -3829,24 +3867,24 @@
   .run-result:not(:empty) {
     margin-bottom: 10px;
   }
-  .run-result .math-answer-feedback {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.45;
+  .m-editor .code-result {
+    order: -2;
   }
+  .code-result .math-answer-feedback {
+    font-size: 16px;
+  }
+  .code-result .next-lesson {
+    display: block;
+    width: 100%;
+    margin-top: 10px !important;
+  }
+  .code-result button,
   .run-result button,
   .math-check-button {
     min-height: 50px;
     margin: 0;
     border-radius: 10px;
     font-size: 16px;
-  }
-  .run-result .fix-step {
-    border: 1px solid #e8a33d;
-    background: #35290f;
-    color: #ffd793;
-    font-weight: 700;
-    cursor: pointer;
   }
   .math-check-button {
     width: 100%;

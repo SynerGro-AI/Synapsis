@@ -12,6 +12,18 @@ function formatTick(value: number): string {
 }
 
 export default function MathGraph({ values }: MathGraphProps) {
+  // A single number has nothing to compare it with, so show it plainly.
+  if (values.length === 1)
+    return (
+      <div className="math-single-result">
+        <strong>{values[0]}</strong>
+        <span>Your code printed this number</span>
+      </div>
+    );
+  return <LineGraph values={values} />;
+}
+
+function LineGraph({ values }: MathGraphProps) {
   const points = values.slice(-MAX_POINTS);
   // Drawn one unit per pixel, so labels stay readable however small the panel is.
   const svgRef = useRef<SVGSVGElement>(null);
@@ -43,7 +55,7 @@ export default function MathGraph({ values }: MathGraphProps) {
     <div className="math-graph">
       <header className="math-graph-heading">
         <strong>Python result graph</strong>
-        <span>x: printed value order <b>·</b> y: numeric result</span>
+        <span>Each dot is a number your code printed, in order</span>
       </header>
       <svg
         ref={svgRef}
@@ -104,7 +116,7 @@ export default function MathGraph({ values }: MathGraphProps) {
         {points.length > 1 && <polyline points={plotted} className="math-graph-line" />}
         {points.map((value, index) => (
           <g key={`${index}-${value}`}>
-            <circle cx={x(index)} cy={y(value)} r={7} className="math-graph-point" />
+            <circle cx={x(index)} cy={y(value)} r={6} className="math-graph-point" />
             <text x={x(index)} y={y(value) - 14} textAnchor="middle" className="math-graph-value">
               {formatTick(value)}
             </text>

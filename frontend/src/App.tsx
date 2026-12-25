@@ -72,7 +72,7 @@ type MathAnswerFeedback =
   | "unexpected-result"
   | "answer-wrong"
   | "code-wrong"
-  | "needs-answer"
+  | "works"
   | "configuration-error";
 const EMPTY_CIRCUIT: CircuitState = { parts: [], wires: [] };
 const CodeEditor = lazy(() => import("./components/CodeEditor"));
@@ -823,10 +823,15 @@ export default function App() {
   const codeNorm = normalize(code);
   const typedHints = lesson.hints.map((h) => codeNorm.includes(normalize(h)));
   const allTyped = lesson.hints.length > 0 && typedHints.every(Boolean);
+  // Working code finishes a math lesson; the learner's own answer only changes the message.
+  const mathCodeWorks =
+    mathAnswerFeedback === "correct" || mathAnswerFeedback === "answer-wrong" || mathAnswerFeedback === "works";
   const lessonPassed =
     workLessonId === lesson.id &&
     (lesson.kind === "math"
-      ? mathAnswerFeedback === "correct" && (isGuidedMath || ranClean)
+      ? isGuidedMath
+        ? mathAnswerFeedback === "correct"
+        : ranClean && mathCodeWorks
       : allTyped && ranClean && circuitOk);
   const completed = Boolean(saved[lesson.id]?.completed) || lessonPassed;
 
@@ -857,8 +862,9 @@ export default function App() {
       : lesson.kind === "math"
         ? [
             { id: "guide", label: "Learn", done: completed || parseMathAnswer(mathAnswer) !== null },
-            { id: "editor", label: t("stepCode"), done: completed || allTyped },
-            { id: "console", label: t("stepRun"), done: completed },
+            { id: "editor", label: t("stepCode"), done: completed },
+            // One number has nothing to plot.
+            ...((lesson.math?.expected?.length ?? 2) > 1 ? [{ id: "console" as const, label: "Graph" }] : []),
           ]
         : [
             { id: "guide", label: t("tabGuide") },
@@ -876,7 +882,13 @@ export default function App() {
   };
   const runFromEditor = () => {
     runLesson();
-    if (isCompact) goToStep("console");
+    if (!isCompact) return;
+    if (lesson.kind !== "math") goToStep("console");
+    else {
+      // The result appears here in the code step; put the keyboard away so it shows.
+      (document.activeElement as HTMLElement | null)?.blur();
+      document.querySelector(".mobile-tabs")?.scrollIntoView({ block: "start" });
+    }
   };
 
   const onSwipeStart = (event: React.TouchEvent) => {
@@ -919,10 +931,6 @@ export default function App() {
       return;
     }
     const submitted = parseMathAnswer(mathAnswer);
-    if (!submitted) {
-      setMathAnswerFeedback("invalid");
-      return;
-    }
     setMathAnswerFeedback(null);
     runSketch((values, failed) => {
       if (failed || !values.length) {
@@ -935,32 +943,29 @@ export default function App() {
         a.every((value, index) => Math.abs(value - b[index]) <= 6e-4 * Math.max(1, Math.abs(value)));
       // Judge the answer and the program separately, so the learner knows which to fix.
       const expected = lesson.math?.expected ?? values;
-      const answerIsRight = agree(expected, submitted);
-      const programIsRight = agree(expected, values);
-      setMathAnswerFeedback(
-        answerIsRight && programIsRight
-          ? "correct"
-          : programIsRight
-            ? "answer-wrong"
-            : answerIsRight
-              ? "code-wrong"
-              : agree(values, submitted)
-                ? "unexpected-result"
-                : "incorrect",
-      );
+      const answerIsRight = submitted !== null && agree(expected, submitted);
+      if (agree(expected, values)) setMathAnswerFeedback(!submitted ? "works" : answerIsRight ? "correct" : "answer-wrong");
+      else if (answerIsRight) setMathAnswerFeedback("code-wrong");
+      else setMathAnswerFeedback(submitted && agree(values, submitted) ? "unexpected-result" : "incorrect");
     });
+  };
+
+  const editCode = (next: string) => {
+    setCode(next);
+    // The last result was about the code as it was before this edit.
+    if (lesson.kind === "math") setMathAnswerFeedback(null);
   };
 
   const mathBlanks = (lesson.math?.problem.split("____").length ?? 1) - 1;
 
   /** Every Run button: math lessons are also checked, so running can finish the lesson. */
   function runLesson() {
-    if (lesson.kind !== "math") runSketch();
-    else if (parseMathAnswer(mathAnswer)) checkMathAnswer();
-    else runSketch((values, failed) => setMathAnswerFeedback(failed || !values.length ? "no-result" : "needs-answer"));
+    if (lesson.kind === "math") checkMathAnswer();
+    else runSketch();
   }
 
   const printed = mathValues.join(", ");
+  const codeError = serial.find((line) => line.startsWith("⚠"))?.slice(2);
   const mathFeedbackText: Record<MathAnswerFeedback, string> = isGuidedMath
     ? {
         correct: "That's right! Your answer is coming to life.",
@@ -971,31 +976,30 @@ export default function App() {
         "unexpected-result": "",
         "answer-wrong": "",
         "code-wrong": "",
-        "needs-answer": "",
+        works: "",
       }
     : {
-        correct: `Correct! Your code printed ${printed}, and your answer matches.`,
-        "answer-wrong": `Your code is right: it printed ${printed}. Your answer is different, so check your math in step 1.`,
-        "code-wrong": `Your answer is right, but your code printed ${printed}. Compare it with the lines in step 2.`,
-        incorrect: `Not there yet. Your code printed ${printed}. Compare it with the lines in step 2, then check your math in step 1.`,
-        "unexpected-result": "Your answer matches your code, but it is not the answer to this problem yet. Compare your code with the lines in step 2.",
-        "needs-answer": `Your code ran and printed ${printed}. Now type your answer in step 1 to finish.`,
-        "no-result": "Your code did not print a number yet. Look at the program output for an error, then compare your code with the lines in step 2.",
+        correct: `✓ It works! Your code printed ${printed}, the same as your answer.`,
+        works: `✓ It works! Your code printed ${printed}.`,
+        "answer-wrong": `✓ It works! Your code printed ${printed}. Your own answer was ${mathAnswer.trim()}, so look at step 1 again to see why.`,
+        "code-wrong": `Not yet. Your code printed ${printed}, but your own answer is right. Compare your code with the lines to type.`,
+        incorrect: `Not yet. Your code printed ${printed}. Compare it with the lines to type.`,
+        "unexpected-result": `Not yet. Your code printed ${printed}, which is not the answer to this problem. Compare it with the lines to type.`,
+        "no-result": codeError
+          ? `Not yet. Your code stopped with an error: ${codeError}`
+          : "Not yet. Your code ran but did not print a number. Check that the print line is there.",
         invalid: "Type a number for each blank, with a comma between them.",
         "configuration-error": "This activity is missing its answer key. Please let a teacher know.",
       };
   const mathFeedback = mathAnswerFeedback && (
-    <p className={`math-answer-feedback ${mathAnswerFeedback}`} role="status" aria-live="polite">
+    <p
+      className={`math-answer-feedback ${mathCodeWorks ? "correct" : mathAnswerFeedback}`}
+      role="status"
+      aria-live="polite"
+    >
       {mathFeedbackText[mathAnswerFeedback]}
     </p>
   );
-  /** The step that needs attention after a check, for a one-tap way back on phones. */
-  const mathFixStep: { id: MobileTab; label: string } | null =
-    mathAnswerFeedback === "answer-wrong" || mathAnswerFeedback === "needs-answer" || mathAnswerFeedback === "invalid"
-      ? { id: "guide", label: "← Go to step 1" }
-      : mathAnswerFeedback && mathAnswerFeedback !== "correct"
-        ? { id: "editor", label: "← Go to step 2" }
-        : null;
 
   // Keep the next line to type in view above the phone editor.
   const nextHint = typedHints.indexOf(false);
@@ -1518,9 +1522,8 @@ export default function App() {
                     className="math-answer-form"
                     onSubmit={(event) => {
                       event.preventDefault();
-                      if (!isCompact || isGuidedMath) runLesson();
-                      else if (!parseMathAnswer(mathAnswer)) setMathAnswerFeedback("invalid");
-                      else if (allTyped) runFromEditor();
+                      if (!isGuidedMath && mathAnswer.trim() && !parseMathAnswer(mathAnswer)) setMathAnswerFeedback("invalid");
+                      else if (!isCompact || isGuidedMath) runLesson();
                       else goToStep("editor");
                     }}
                   >
@@ -1569,11 +1572,11 @@ export default function App() {
                           />
                         </div>
                         <span className="math-answer-help">
-                          Not sure? Make your best guess. You can change it after your code runs.
+                          Not sure? Guess, or leave it blank. Your code will work it out.
                         </span>
                         {isCompact ? (
                           <button className="math-check-button" type="submit" disabled={running}>
-                            {allTyped ? "Next: run it →" : "Next: type the code →"}
+                            Next: type the code →
                           </button>
                         ) : (
                           <>
@@ -1587,16 +1590,16 @@ export default function App() {
                             </pre>
                             <h5>3. Run it</h5>
                             <p className="why">
-                              Your code does the same math. The graph shows the numbers it prints.
+                              Your code does the same math. The result shows above your code.
                             </p>
                             <button className="math-check-button" type="submit" disabled={running}>
-                              Run and check my answer
+                              Run my code
                             </button>
                           </>
                         )}
                       </>
                     )}
-                    {(!isCompact || isGuidedMath || mathAnswerFeedback === "invalid") && mathFeedback}
+                    {(isGuidedMath || mathAnswerFeedback === "invalid") && mathFeedback}
                     {!isGuidedMath && (
                       <MathVisualModel
                         key={`${lesson.id}:${mathRunId}`}
@@ -1661,13 +1664,19 @@ export default function App() {
                   </button>
                 )}
               </div>
+              {lesson.kind === "math" && mathFeedback && mathAnswerFeedback !== "invalid" && (
+                <div className={`code-result${mathCodeWorks ? " passed" : ""}`}>
+                  {mathFeedback}
+                  {isCompact && mathCodeWorks && nextLessonButton}
+                </div>
+              )}
               {isTouchDevice ? (
                 <PhoneEditor
                   key={`${lesson.id}:${restoreCount}`}
                   starter={starter}
                   language={lesson.codeTemplate.language}
                   handleRef={editorRef}
-                  onChange={setCode}
+                  onChange={editCode}
                 />
               ) : editorActivated ? (
                 <Suspense
@@ -1682,7 +1691,7 @@ export default function App() {
                     starter={starter}
                     language={lesson.codeTemplate.language}
                     handleRef={editorRef}
-                    onChange={setCode}
+                    onChange={editCode}
                   />
                 </Suspense>
               ) : (
@@ -1747,22 +1756,12 @@ export default function App() {
           </section>
 
           <footer className="console">
-            {!isGuidedMath && (
+            {lesson.kind !== "math" && (
               <button className={`run compact-run${running ? " stop" : completed ? " quiet" : ""}`} onClick={running ? stopSim : runLesson}>
                 {running ? t("stop") : t("run")}
               </button>
             )}
-            {isCompact && (
-              <div className="run-result">
-                {!isGuidedMath && mathFeedback}
-                {mathFixStep && !running && (
-                  <button type="button" className="fix-step" onClick={() => goToStep(mathFixStep.id)}>
-                    {mathFixStep.label}
-                  </button>
-                )}
-                {nextLessonButton}
-              </div>
-            )}
+            {isCompact && <div className="run-result">{nextLessonButton}</div>}
             <div className="console-pane">
               <p className="panel-label">
                 {isGuidedMath

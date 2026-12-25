@@ -45,6 +45,11 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **Running math code sent phone users to another tab to see if it worked.** Run
+  now stays in the code window and marks the lesson there. Working code is enough
+  to finish; the learner's own answer is optional.
+- **Graph points were open rings,** which in math means "not included". They are
+  now solid dots, and a single number is shown as a number instead of a graph.
 - **A beginner could not tell how to finish a math lesson.** Only a button at the
   bottom of the first tab completed it. Lessons now go Learn, Code, Run, Next
   lesson, every Run button checks the answer, and messages say which part to fix.
