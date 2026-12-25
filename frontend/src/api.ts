@@ -76,6 +76,8 @@ export interface Lesson {
       use: string;
       lines: string[];
       learned: string;
+      /** A solved problem like the learner's own, with different numbers. */
+      example?: { ask: string; steps: string[] };
       /** Published pages the lesson was checked against. */
       sources?: { name: string; url: string }[];
     };

@@ -1539,6 +1539,19 @@ export default function App() {
                       <p className="why">{lesson.math.theory}</p>
                     </>
                   )}
+                  {lesson.math?.concept?.example && (
+                    <>
+                      <h5>Example</h5>
+                      <div className="worked-example">
+                        <p>{lesson.math.concept.example.ask}</p>
+                        <ol>
+                          {lesson.math.concept.example.steps.map((step) => (
+                            <li key={step}>{step}</li>
+                          ))}
+                        </ol>
+                      </div>
+                    </>
+                  )}
                   {lesson.math?.concept && (
                     <>
                       <h5>Why it works</h5>

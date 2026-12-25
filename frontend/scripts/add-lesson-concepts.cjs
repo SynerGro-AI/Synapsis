@@ -5,6 +5,7 @@
 // per hint, in order), and what the learner's own result shows.
 const fs = require("fs");
 const path = require("path");
+const examples = require("./lesson-examples.cjs");
 
 const FE = path.join(__dirname, "..", "public", "data", "lessons.json");
 const BE = path.join(__dirname, "..", "..", "backend", "Synapsys.Api", "Data", "lessons.json");
@@ -148,6 +149,179 @@ const concepts = {
       "Count the ways to make this total and print the number.",
     ],
     learned: "7 is at the top with 6 ways out of 36, which is 1 roll in every 6 on average. Now change the numbers to range(2, 13) and run it again to see the whole mountain.",
+  },
+  // ---------- Grades 9-12 ----------
+  621: {
+    why: "Pretend everyone was a child: 10 × $5 is $50. The real bill is $12 more. Swapping one child for an adult adds $3, so it takes 12 ÷ 3 = 4 swaps to reach $62. Subtracting the clues does exactly the same thing with letters.",
+    use: "It works whenever two things are mixed and you only know the totals, such as coins in a jar, ingredients in a recipe or two kinds of ticket.",
+    lines: [
+      "The bill, minus what 10 children would pay. This is the part the adults added.",
+      "Each adult adds $3 more than a child, so divide by 3.",
+      "Show the number of adults.",
+      "Everyone else is a child.",
+    ],
+    learned: "4 adults and 6 children. Check both clues: 4 + 6 is 10 tickets, and 4 × 8 + 6 × 5 is 32 + 30, which is $62.",
+  },
+  622: {
+    why: "When you multiply (x + p)(x + q), the plain numbers multiply to give the last part, and the two x terms add up to give the middle. Factoring runs that backwards. There are only a few pairs to try, so a computer can check them all.",
+    use: "Factoring solves equations. If two brackets multiply to 0, one of them must be 0. So x² + 7x + 12 = 0 means x is −3 or −4.",
+    lines: [
+      "Try each whole number from 1 to 6. range(1, 7) stops before 7.",
+      "The other number is 7 − p. Check whether the two multiply to 12.",
+      "If they do, print p. The extra spaces mean this only happens when the check is true.",
+    ],
+    learned: "3 and 4 add up to 7 and multiply to 12, so x² + 7x + 12 = (x + 3)(x + 4). Both were printed because 3 × 4 and 4 × 3 both pass the test.",
+  },
+  623: {
+    why: "Each year's 10% is taken from a bigger amount than the year before. The first year adds $10, the second adds $11, and the third adds $12.10. The rate never changes, but the dollars do.",
+    use: "Savings, loans and unpaid credit card bills all grow this way. Most savings accounts pay far less than 10%, but debt can grow this fast or faster.",
+    lines: [
+      "Repeat for years 1 to 5. range(1, 6) stops before 6.",
+      "Grow the money by 10% and keep the new amount.",
+      "Show this year's total, rounded to cents. Each total becomes a dot on the graph.",
+    ],
+    learned: "If you earned a flat $10 a year, you would have $150. You have $161.05. The extra $11.05 is interest earned on interest, and the gap gets wider every year.",
+  },
+  624: {
+    why: "The plain curve is lowest when the number being squared is 0. In (x − 2)² that happens at x = 2, not at x = 0, so the whole curve slides to the right. Adding 1 afterwards makes every height 1 bigger, so the whole curve slides up.",
+    use: "The same trick works on any curve. People who model tides, sound and sales start with a simple shape and slide it to match what they measured.",
+    lines: [
+      "def starts a new rule. This one is called f, and x is the number that goes into it.",
+      "Take away 2, square it, then add 1. ** 2 means squared.",
+      "Send the rule to the drawing code above. No spaces at the start of this line.",
+    ],
+    learned: "The lowest point moved from (0, 0) to (2, 1). The shape did not change at all, only its place. Now try (x + 1) ** 2 + 3 and guess where it will go before you run it.",
+  },
+  625: {
+    why: "The $10 coupon takes off the same amount whenever you use it. The 20% coupon takes more from a bigger price. Used first, it takes 20% of $60. Used second, it only takes 20% of $50.",
+    use: "Every app is built this way: small functions feeding their answers into each other. The order matters for coupons, taxes and photo filters.",
+    lines: [
+      "def starts a new function. This one is called percent_off, and price is the number that goes into it.",
+      "20% off leaves 80%, so multiply by 0.8.",
+      "Work from the inside out: $10 off first, then 20% off.",
+      "Now the other way around: 20% off first, then $10 off.",
+    ],
+    learned: "Using the 20% coupon first saves you $2 more: 20% of $60 is $12, but 20% of $50 is only $10. In math, f(g(x)) and g(f(x)) are often different.",
+  },
+  626: {
+    why: "Here is the proof for a triangle. Draw a line through the top corner, parallel to the bottom side. The two bottom angles have exact copies up there, one on each side of the top angle. Together the three angles make a straight line, which is 180°. Any other shape is just triangles joined together.",
+    use: "Tile makers, carpenters and game designers use it to make corners fit together with no gaps.",
+    lines: [
+      "Try shapes with 3, 4, 5 and 6 sides.",
+      "Two fewer triangles than sides, times 180 for each. Each total becomes a dot on the graph.",
+    ],
+    learned: "Each extra side adds one more triangle, so the total goes up by 180 every time. The dots make a straight line. You did not have to measure a single angle, and that is what a proof gives you.",
+  },
+  627: {
+    why: "At n = 40, look at 40 × 40 + 40 + 41. The first two parts make 40 × 41, and one more 41 makes 41 × 41. So it had to fail there, however good it looked before. Knowing the reason is stronger than any number of examples.",
+    use: "Mathematicians only accept a claim when there is a proof. Programmers have the same worry: passing 40 tests does not mean a program has no bugs.",
+    lines: [
+      "Keep repeating as long as the result is still prime.",
+      "Move on to the next number.",
+      "The loop has stopped, so n failed. Print it, and the number it made.",
+    ],
+    learned: "The pattern worked 40 times in a row, from 0 to 39, and then broke. 1681 is 41 × 41. The mathematician Leonhard Euler noticed this pattern in 1772.",
+  },
+  628: {
+    why: "Two triangles with the same angles have the same shape, even when one is much bigger. It is like enlarging a photo: every length is multiplied by the same number. Find that number from the sides you know, then use it on the side you do not.",
+    use: "Maps, blueprints and model cars all work this way. A camera does too, because a tall building makes a small, similar picture.",
+    lines: [
+      "Divide the tree's shadow by your shadow.",
+      "Show how many times bigger it is.",
+      "Your height, made that many times bigger, is the tree's height.",
+    ],
+    learned: "The tree is 7.5 times bigger than you in every direction, so it is 45 feet tall. This only works if both shadows are measured at the same time of day.",
+  },
+  629: {
+    why: "You can test the one third with water: a cone fills a matching can in exactly 3 pours. Calculus proves it by adding up thin circles that shrink toward the tip. The same one third is true for a pyramid inside a box.",
+    use: "It tells you how much an ice cream cone, a funnel or a pile of sand holds.",
+    lines: [
+      "Area of the circle, times the height.",
+      "Show the can's volume, rounded to 1 decimal place.",
+      "The cone holds one third as much.",
+    ],
+    learned: "The can holds 282.7 cubic centimeters and the cone holds 94.2, so it takes exactly 3 cones to fill the can. That is true for any width and height, as long as they match.",
+  },
+  630: {
+    why: "Every right triangle with a 30° angle has the same shape, big or small. So its height divided by its distance is always the same number, about 0.577. That number is tan(30°). Multiply it by your distance and you get the height.",
+    use: "Surveyors measure hills and buildings this way, and pilots and game programmers use the same three functions: sine, cosine and tangent.",
+    lines: [
+      "Turn the angle into radians, find its tangent, and multiply by the distance.",
+      "Draw along the ground, up the building, and back down your line of sight.",
+      "Show the drawing.",
+      "Print the height, rounded to 1 decimal place.",
+    ],
+    learned: "The building is about 28.9 meters tall. If you measure the angle from eye level instead of the ground, add the height of your eyes.",
+  },
+  631: {
+    why: "Cosine tracks a point going around a circle. It starts at 1, drops to 0 after a quarter turn, reaches −1 halfway, and comes back. Here it is multiplied by the radius and subtracted from the center height, because you start at the bottom instead of the top.",
+    use: "Sound, light and the length of the day through the year are all described with sine and cosine waves.",
+    lines: [
+      "Go through the five angles, a quarter turn at a time.",
+      "Find the height at this angle, round it, and print it. Each height becomes a dot on the graph.",
+    ],
+    learned: "You start 2 meters up, reach 22 at the top, and come back to 2. The middle is 12 and the swing is 10 each way. After 360° the whole pattern repeats.",
+  },
+  632: {
+    why: "At 90° the cosine is 0, so the last part vanishes and you are left with the Pythagorean theorem. If the angle is narrower, the cosine is positive and the third side gets shorter. If it is wider, the cosine is negative and the third side gets longer.",
+    use: "It finds distances you cannot walk, such as across a lake or between two ships, when you can measure two sides and the angle between them.",
+    lines: [
+      "Turn the angle into radians and find its cosine.",
+      "Pythagoras first, then the correction, then the square root.",
+      "Print the third side.",
+    ],
+    learned: "The ends are 7 km apart. With a square corner it would have been √89, about 9.43 km. The roads are closer together than that, so the distance is shorter.",
+  },
+  633: {
+    why: "A score on its own means little. Ten points above the mean is a lot if most people are within 5 points, but not much if scores are spread out widely. Dividing by the standard deviation measures every score with the same ruler.",
+    use: "Doctors use z-scores to follow how children grow, and scientists use them to decide whether a result is surprising.",
+    lines: [
+      "Test 1: distance from the mean, divided by the standard deviation.",
+      "Test 2: the same calculation with its own mean and standard deviation.",
+    ],
+    learned: "The 80 was the better result, even though 85 is a bigger number. If the scores follow a bell curve, only about 2 people in 100 score more than 2 standard deviations above the mean.",
+  },
+  634: {
+    why: "Measure how far each dot is above or below the line, square those distances, and add them up. Of all the straight lines you could draw, this one makes that total as small as possible. That is why it is called the least squares line.",
+    use: "Scientists use it to find trends, businesses use it to forecast sales, and it is one of the simplest forms of machine learning.",
+    lines: [
+      "Divide to get the slope: points gained for each extra hour.",
+      "Step back from the middle point to find the score at 0 hours.",
+      "Show the slope.",
+      "Show the starting score.",
+      "Draw the dots and your line.",
+    ],
+    learned: "Each extra hour goes with about 7 more points, and the line predicts 43 + 7 × 6 = 85 for 6 hours. Be careful: a trend shows that two things move together, not that one causes the other.",
+  },
+  635: {
+    why: "The surprise comes from counting people instead of pairs. In a group of 23 there are 253 different pairs, and every pair is another chance of a match. We treat all 365 days as equally likely and leave out February 29.",
+    use: "Computer security depends on this. It tells engineers how long a code must be before two files are likely to get the same one by accident.",
+    lines: [
+      "Go through the 23 people, counting from 0.",
+      "This person must miss every birthday already taken. For the first person nothing is taken yet.",
+      "The chance of a match is whatever is left over from 1.",
+    ],
+    learned: "Just 23 people make it a little more likely than not: about 51 times in 100. Change 23 to 50 and run it again. It jumps to about 97 in 100.",
+  },
+  636: {
+    why: "Going up the list adds 1 and coming down the other list takes 1 away, so every pair has the same total. Turning many different numbers into many equal ones is what makes the shortcut work. That is a proof, not only a pattern, because it is true for any last number.",
+    use: "It counts handshakes and matches too. If 101 people each shake hands once with everyone else, that is 5050 handshakes.",
+    lines: [
+      "Go through every number from 1 to 100. range(1, 101) stops before 101.",
+      "Add this number to the running total.",
+      "Show the total, once the loop has finished.",
+      "Now use the shortcut.",
+    ],
+    learned: "Both ways give 5050. The loop needed 100 additions and the shortcut needed one multiplication and one division. A well-known story says Carl Friedrich Gauss spotted this as a schoolboy.",
+  },
+  637: {
+    why: "Any whole number can be made from 1, 2, 4, 8 and so on, using each one at most once. So you only need to say yes or no for each place, and 1 and 0 do that. A computer's circuits only have to tell on from off.",
+    use: "Everything in a computer is stored this way: numbers, letters, pictures and sound.",
+    lines: [
+      "Go through the places from biggest to smallest.",
+      "// divides and drops the remainder. % 2 gives 1 for an odd number and 0 for an even one.",
+    ],
+    learned: "13 is 1101 in binary: 8 + 4 + 0 + 1. Now change number to 10, and work out the digits yourself before you run it.",
   },
   // ---------- Living Equations ----------
   722: {
@@ -635,6 +809,75 @@ const concepts = {
 
 // Published sources each lesson was checked against on 2026-12-25, shown to learners.
 const sources = {
+  621: [
+    ["OpenStax, Rice University", "https://openstax.org/books/elementary-algebra-2e/pages/5-4-solve-applications-with-systems-of-equations"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/System_of_linear_equations"],
+  ],
+  622: [
+    ["OpenStax, Rice University", "https://openstax.org/books/elementary-algebra-2e/pages/7-2-factor-trinomials-of-the-form-x2-bx-c"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Factorization"],
+  ],
+  623: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/6-1-exponential-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Compound_interest"],
+  ],
+  624: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/3-5-transformation-of-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Quadratic_function"],
+  ],
+  625: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/3-4-composition-of-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Function_composition"],
+  ],
+  626: [
+    ["OpenStax, Rice University", "https://openstax.org/books/contemporary-mathematics/pages/10-4-polygons-perimeter-and-circumference"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Polygon"],
+  ],
+  627: [
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Formula_for_primes"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html"],
+  ],
+  628: [
+    ["OpenStax, Rice University", "https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Similarity_(geometry)"],
+  ],
+  629: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Cone"],
+  ],
+  630: [
+    ["OpenStax, Rice University", "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Trigonometric_functions"],
+  ],
+  631: [
+    ["OpenStax, Rice University", "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Sine_and_cosine"],
+  ],
+  632: [
+    ["OpenStax, Rice University", "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-2-non-right-triangles-law-of-cosines"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Law_of_cosines"],
+  ],
+  633: [
+    ["OpenStax, Rice University", "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Standard_score"],
+  ],
+  634: [
+    ["OpenStax, Rice University", "https://openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Simple_linear_regression"],
+    ["Wikipedia: correlation is not cause", "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"],
+  ],
+  635: [
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Birthday_problem"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/BirthdayProblem.html"],
+  ],
+  636: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/9-4-series-and-their-notations"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Triangular_number"],
+  ],
+  637: [
+    ["OpenStax, Rice University", "https://openstax.org/books/contemporary-mathematics/pages/4-3-converting-with-base-systems"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Binary_number"],
+  ],
   601: [
     ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"],
     ["Wikipedia", "https://en.wikipedia.org/wiki/Unit_price"],
@@ -896,7 +1139,9 @@ for (const lesson of lessons) {
   if (concept.lines.length !== lesson.hints.length)
     throw new Error(`Lesson ${lesson.id} has ${lesson.hints.length} lines to type but ${concept.lines.length} explanations`);
   if (!(sources[lesson.id]?.length >= 2)) throw new Error(`Lesson ${lesson.id} needs two sources`);
-  lesson.math.concept = { ...concept, sources: sources[lesson.id].map(([name, url]) => ({ name, url })) };
+  const [ask, ...steps] = examples[lesson.id] ?? [];
+  if (steps.length < 2) throw new Error(`Lesson ${lesson.id} needs a worked example`);
+  lesson.math.concept = { ...concept, example: { ask, steps }, sources: sources[lesson.id].map(([name, url]) => ({ name, url })) };
 }
 const serialized = JSON.stringify(data, null, 2) + "\n";
 fs.writeFileSync(FE, serialized);

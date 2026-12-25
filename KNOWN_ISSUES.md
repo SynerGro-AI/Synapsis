@@ -45,9 +45,12 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
-- **Grades 6-8 math was only a "coming soon" card.** Lessons 601-614 are open and
-  come first in Math. Each was checked against two published sources and an
-  outside calculator. Still closed: K-5 (needs its drawing) and grades 9-12.
+- **Grades 6-12 math was only a "coming soon" card.** Lessons 601-614 and 621-637
+  are open and come first in Math. Each was checked against two published sources
+  and an outside calculator. Still closed: K-5, which needs its drawing.
+- **Lessons explained the idea but did not show a solved problem first.** Every
+  math, calculus and science lesson now has a worked example with different
+  numbers from the learner's own. The text lives in `lesson-examples.cjs`.
 - **Graphs appeared all at once and showed only the last 20 numbers.** They now
   draw themselves, and math programs can draw with `matplotlib.pyplot` (`plot`,
   `scatter`, `imshow`, `pause`) and use complex numbers. Lessons 722 and 723 draw

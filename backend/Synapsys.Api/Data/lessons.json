@@ -509,7 +509,6 @@
         "Probability and statistics",
         "Discrete mathematics"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "math_6_8"
       ]
@@ -8227,6 +8226,14 @@
             "Do the same for the big box."
           ],
           "learned": "One ounce costs 25 cents in the small box and 20 cents in the big box. The big box is the better buy, even though you pay $1 more for it. Bigger is not always cheaper, so it is worth checking.",
+          "example": {
+            "ask": "Juice costs $2 for 8 ounces or $3 for 16 ounces. Which is the better buy?",
+            "steps": [
+              "Small bottle: 2 ÷ 8 = 0.25 dollars an ounce.",
+              "Big bottle: 3 ÷ 16 = 0.1875 dollars an ounce.",
+              "The big bottle costs less for each ounce, so it is the better buy."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8282,6 +8289,13 @@
             "Work out the yellow for this amount of blue and print it. Each number becomes a dot on the graph."
           ],
           "learned": "The dots make a straight line, and each step adds 3. When the blue doubled from 4 to 8, the yellow doubled too, from 6 to 12.",
+          "example": {
+            "ask": "Lemonade uses 4 lemons for every 5 cups of water. How much water goes with 12 lemons?",
+            "steps": [
+              "Multiply by 5 and divide by 4: 12 × 5 ÷ 4 = 15.",
+              "Use 15 cups of water."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8336,6 +8350,13 @@
             "Take the discount away from the price and show what is left to pay."
           ],
           "learned": "You save $10 and pay $30. A second 25% off would not take off another $10. It would be 25% of $30, which is $7.50, because the percent is always taken from the price you have now.",
+          "example": {
+            "ask": "A $60 jacket is 30% off. What do you save, and what do you pay?",
+            "steps": [
+              "Find 30% of the price: 60 × 30 ÷ 100 = 18. You save $18.",
+              "Take it away: 60 − 18 = 42. You pay $42."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8392,6 +8413,14 @@
             "Show the new temperature. The spaces keep this line inside the loop, so it runs all three times."
           ],
           "learned": "Falling 7 is the same as adding −7. From 4, the first 4 degrees take you down to 0, and the other 3 take you to −3. You can see the line cross zero on the graph.",
+          "example": {
+            "ask": "It is −3 degrees. It rises 5 degrees, then falls 4. What is it now?",
+            "steps": [
+              "Up 5: −3 + 5 = 2.",
+              "Down 4: 2 − 4 = −2.",
+              "It ends at −2 degrees."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8448,6 +8477,14 @@
             "Divide 2 by 11 and keep 3 digits after the point."
           ],
           "learned": "3/8 is exactly 0.375. The other two were cut short: 1/3 is really 0.333333… and 2/11 is 0.181818…, with the 18 repeating. A fraction made of whole numbers always does one of these two things: it stops, or it repeats.",
+          "example": {
+            "ask": "Write 1/4 and 1/6 as decimals.",
+            "steps": [
+              "1 ÷ 4 = 0.25. It stops there.",
+              "1 ÷ 6 is 0.16666… and the 6 repeats forever.",
+              "Rounded to 3 digits after the point, that is 0.167."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8504,6 +8541,13 @@
             "The power goes first: 3 × 3. Then multiply by 2."
           ],
           "learned": "The first two lines use the same numbers, but the brackets changed 14 into 20. In the last line, 3 × 3 is 9, and 2 × 9 is 18. It is not 6 × 6, which would be 36.",
+          "example": {
+            "ask": "Work out 10 − 2 × 3, then (10 − 2) × 3.",
+            "steps": [
+              "With no brackets, multiply first: 10 − 6 = 4.",
+              "With brackets, subtract first: 8 × 3 = 24."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8559,6 +8603,14 @@
             "Put x back into 3x + 4. If it gives 19, your answer is right."
           ],
           "learned": "x is 5, and putting it back gives 19, so it is right. You can check any equation this way, without an answer key.",
+          "example": {
+            "ask": "Solve 2x + 5 = 17.",
+            "steps": [
+              "Take away 5: 17 − 5 = 12, so 2x = 12.",
+              "Divide by 2: 12 ÷ 2 = 6, so x = 6.",
+              "Check it: 2 × 6 + 5 = 17. It works."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8617,6 +8669,14 @@
             "Work out the fare and print it. Each fare becomes a dot on the graph."
           ],
           "learned": "The line starts at 3, not 0, because you pay $3 before the taxi moves. Then it climbs 2 for every mile, so the slope is 2.",
+          "example": {
+            "ask": "A plumber charges $40 to come out, plus $30 an hour. What do 2 hours and 3 hours cost?",
+            "steps": [
+              "2 hours: 40 + 30 × 2 = 100.",
+              "3 hours: 40 + 30 × 3 = 130.",
+              "Each extra hour adds $30, so the slope is 30."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8673,6 +8733,15 @@
             "Send both rules to the drawing code above. No spaces at the start of this line."
           ],
           "learned": "The lines cross at 3 visits, where both plans cost $18. For fewer visits the orange line, plan B, is lower, so it is cheaper. For more visits the blue line, plan A, is cheaper.",
+          "example": {
+            "ask": "One plan costs $10 plus $1 a visit. Another costs $3 a visit. When do they cost the same?",
+            "steps": [
+              "Write it as an equation: 10 + x = 3x.",
+              "Take x from both sides: 10 = 2x.",
+              "Divide by 2: 10 ÷ 2 = 5 visits.",
+              "Check both: 10 + 5 = 15 and 3 × 5 = 15 dollars."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8729,6 +8798,14 @@
             "Work out π × radius × radius, round it to 1 decimal place, and print it."
           ],
           "learned": "The big pizza is only twice as wide, but it has 4 times as much pizza. It grew 2 times across and 2 times up, and 2 × 2 is 4. So two 10-inch pizzas are only half as much as one 20-inch pizza.",
+          "example": {
+            "ask": "Find the area of a circle with a radius of 2, then a radius of 4. Use 3.14 for π.",
+            "steps": [
+              "Radius 2: 3.14 × 2 × 2 = 12.56.",
+              "Radius 4: 3.14 × 4 × 4 = 50.24.",
+              "Twice the radius gives 4 times the area: 12.56 × 4 = 50.24."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8783,6 +8860,14 @@
             "Print the height."
           ],
           "learned": "The pole is exactly 12 feet tall. Check it: 5² is 25 and 12² is 144. Together they make 169, which is 13².",
+          "example": {
+            "ask": "A 10-foot wire meets the ground 6 feet from a pole. How tall is the pole?",
+            "steps": [
+              "Square both: 10 × 10 = 100 and 6 × 6 = 36.",
+              "Subtract: 100 − 36 = 64.",
+              "Take the square root: √64 = 8. The pole is 8 feet tall."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8839,6 +8924,14 @@
             "Send the rule to the drawing code above. No spaces at the start of this line."
           ],
           "learned": "The corner (4, 1) landed on (−1, 4). The orange triangle is the same size as the blue one, only turned around the white dot at (0, 0). Now change the rule to return -x, y for a mirror image, or return x + 3, y to slide it.",
+          "example": {
+            "ask": "Turn the point (3, 2) a quarter turn to the left around (0, 0).",
+            "steps": [
+              "The rule is (x, y) goes to (−y, x).",
+              "Here x is 3 and y is 2, so −y is −2.",
+              "The point lands on (−2, 3)."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8894,6 +8987,13 @@
             "Print the middle one. Python counts from 0, so [2] is the third of the five."
           ],
           "learned": "The mean is 8 minutes, but four of the five friends walk 4 minutes or less. The median, 3, describes them better. When someone says \"average\", ask which one they mean.",
+          "example": {
+            "ask": "Find the mean and the median of 2, 17, 1, 3 and 2.",
+            "steps": [
+              "Mean: add them up, 2 + 17 + 1 + 3 + 2 = 25, then divide, 25 ÷ 5 = 5.",
+              "Median: in order they are 1, 2, 2, 3, 17. The middle one is 2."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8951,6 +9051,14 @@
             "Count the ways to make this total and print the number."
           ],
           "learned": "7 is at the top with 6 ways out of 36, which is 1 roll in every 6 on average. Now change the numbers to range(2, 13) and run it again to see the whole mountain.",
+          "example": {
+            "ask": "How many ways can two dice add up to 4?",
+            "steps": [
+              "List the pairs: 1 and 3, 2 and 2, 3 and 1.",
+              "That is 3 ways out of 36.",
+              "3 ÷ 36 is about 0.083, so it happens roughly 8 times in 100 rolls."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -8983,6 +9091,1099 @@
       }
     },
     {
+      "id": 621,
+      "phase": "math_9_12",
+      "title": "Two Unknowns, Two Clues",
+      "description": "A group buys 10 tickets for $62. Adults pay $8 and children pay $5. Neither clue is enough alone, but together they tell you exactly how many of each.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Call the numbers a and c. The clues are a + c = 10 and 8a + 5c = 62. Multiply the first clue by 5 to get 5a + 5c = 50, then subtract it from the second. The c disappears and leaves 3a = 12.",
+        "problem": "10 tickets cost $62. Adults pay $8 and children pay $5. How many adults, and how many children? ____, ____",
+        "expected": [
+          4,
+          6
+        ],
+        "concept": {
+          "why": "Pretend everyone was a child: 10 × $5 is $50. The real bill is $12 more. Swapping one child for an adult adds $3, so it takes 12 ÷ 3 = 4 swaps to reach $62. Subtracting the clues does exactly the same thing with letters.",
+          "use": "It works whenever two things are mixed and you only know the totals, such as coins in a jar, ingredients in a recipe or two kinds of ticket.",
+          "lines": [
+            "The bill, minus what 10 children would pay. This is the part the adults added.",
+            "Each adult adds $3 more than a child, so divide by 3.",
+            "Show the number of adults.",
+            "Everyone else is a child."
+          ],
+          "learned": "4 adults and 6 children. Check both clues: 4 + 6 is 10 tickets, and 4 × 8 + 6 × 5 is 32 + 30, which is $62.",
+          "example": {
+            "ask": "A farm has 8 animals, chickens and cows, with 22 legs altogether. How many of each?",
+            "steps": [
+              "Pretend all 8 are chickens: 2 × 8 = 16 legs.",
+              "There are too few legs: 22 − 16 = 6 are missing.",
+              "Each cow adds 2 more legs than a chicken: 6 ÷ 2 = 3 cows.",
+              "The rest are chickens: 8 − 3 = 5."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/elementary-algebra-2e/pages/5-4-solve-applications-with-systems-of-equations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/System_of_linear_equations"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Take 5 times the first clue from the second, then find the adults and the children.\n# Type your code here:\n"
+      },
+      "hints": [
+        "left_over = 62 - 5 * 10",
+        "adults = left_over / 3",
+        "print(adults)",
+        "print(10 - adults)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 622,
+      "phase": "math_9_12",
+      "title": "Break a Quadratic Apart",
+      "description": "x² + 7x + 12 looks like one piece, but it is really two simple brackets multiplied together. Finding them is called factoring.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Multiply out (x + p)(x + q) and you get x² + (p + q)x + pq. So for x² + 7x + 12, look for two numbers that add up to 7 and multiply to 12. If one is p, the other must be 7 − p. In code, == asks \"are these equal?\"",
+        "problem": "Find the two numbers that make x² + 7x + 12 = (x + ____)(x + ____), smaller one first.",
+        "expected": [
+          3,
+          4
+        ],
+        "concept": {
+          "why": "When you multiply (x + p)(x + q), the plain numbers multiply to give the last part, and the two x terms add up to give the middle. Factoring runs that backwards. There are only a few pairs to try, so a computer can check them all.",
+          "use": "Factoring solves equations. If two brackets multiply to 0, one of them must be 0. So x² + 7x + 12 = 0 means x is −3 or −4.",
+          "lines": [
+            "Try each whole number from 1 to 6. range(1, 7) stops before 7.",
+            "The other number is 7 − p. Check whether the two multiply to 12.",
+            "If they do, print p. The extra spaces mean this only happens when the check is true."
+          ],
+          "learned": "3 and 4 add up to 7 and multiply to 12, so x² + 7x + 12 = (x + 3)(x + 4). Both were printed because 3 × 4 and 4 × 3 both pass the test.",
+          "example": {
+            "ask": "Factor x² + 9x + 20.",
+            "steps": [
+              "Look for two numbers that add up to 9 and multiply to 20.",
+              "Try 2 and 7: 2 × 7 = 14. Too small.",
+              "Try 4 and 5: 4 + 5 = 9 and 4 × 5 = 20. That works.",
+              "So x² + 9x + 20 = (x + 4)(x + 5)."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/elementary-algebra-2e/pages/7-2-factor-trinomials-of-the-form-x2-bx-c"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Factorization"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Try each p from 1 to 6. Print it if p and 7 - p multiply to 12.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for p in range(1, 7):",
+        "    if p * (7 - p) == 12:",
+        "        print(p)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 623,
+      "phase": "math_9_12",
+      "title": "Money That Grows on Itself",
+      "description": "With compound interest you earn interest on your interest too. The growth starts slowly and then speeds up.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Growing by 10% means keeping the 100% you have and adding 10% more, which is the same as multiplying by 1.1. Do that every year and you multiply by 1.1 again and again. This is called exponential growth.",
+        "problem": "You save $100 at 10% a year. How much is there after 1, 2, 3, 4 and 5 years, to 2 decimal places? ____, ____, ____, ____, ____",
+        "expected": [
+          110,
+          121,
+          133.1,
+          146.41,
+          161.05
+        ],
+        "concept": {
+          "why": "Each year's 10% is taken from a bigger amount than the year before. The first year adds $10, the second adds $11, and the third adds $12.10. The rate never changes, but the dollars do.",
+          "use": "Savings, loans and unpaid credit card bills all grow this way. Most savings accounts pay far less than 10%, but debt can grow this fast or faster.",
+          "lines": [
+            "Repeat for years 1 to 5. range(1, 6) stops before 6.",
+            "Grow the money by 10% and keep the new amount.",
+            "Show this year's total, rounded to cents. Each total becomes a dot on the graph."
+          ],
+          "learned": "If you earned a flat $10 a year, you would have $150. You have $161.05. The extra $11.05 is interest earned on interest, and the gap gets wider every year.",
+          "example": {
+            "ask": "You save $200 at 5% a year. How much is there after 1 year and after 2 years?",
+            "steps": [
+              "Adding 5% is multiplying by 1.05.",
+              "After 1 year: 200 × 1.05 = 210.",
+              "After 2 years: 210 × 1.05 = 220.5, so $220.50.",
+              "The second year earned $10.50, not $10. The extra 50 cents is interest on interest."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/6-1-exponential-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Compound_interest"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "money = 100\n# Grow the money by 10% each year for 5 years, and print it each time.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for year in range(1, 6):",
+        "    money = money * 1.1",
+        "    print(round(money, 2))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 624,
+      "phase": "math_9_12",
+      "title": "Move a Curve",
+      "description": "Every parabola of this kind is the plain curve y = x², picked up and put down somewhere else. Two numbers say where.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "In y = (x − 2)² + 1, the + 1 lifts the curve up by 1. The − 2 inside the bracket moves it 2 to the right, because x now has to be 2 bigger to give the same result as before.",
+        "problem": "For y = (x − 2)² + 1, find y when x is 1, 2 and 3: ____, ____, ____",
+        "expected": [
+          2,
+          1,
+          2
+        ],
+        "concept": {
+          "why": "The plain curve is lowest when the number being squared is 0. In (x − 2)² that happens at x = 2, not at x = 0, so the whole curve slides to the right. Adding 1 afterwards makes every height 1 bigger, so the whole curve slides up.",
+          "use": "The same trick works on any curve. People who model tides, sound and sales start with a simple shape and slide it to match what they measured.",
+          "lines": [
+            "def starts a new rule. This one is called f, and x is the number that goes into it.",
+            "Take away 2, square it, then add 1. ** 2 means squared.",
+            "Send the rule to the drawing code above. No spaces at the start of this line."
+          ],
+          "learned": "The lowest point moved from (0, 0) to (2, 1). The shape did not change at all, only its place. Now try (x + 1) ** 2 + 3 and guess where it will go before you run it.",
+          "example": {
+            "ask": "Where is the lowest point of y = (x − 4)² + 3?",
+            "steps": [
+              "A square is never negative, so the bracket is smallest when it is 0. That happens at x = 4.",
+              "There, y is (4 − 4)² + 3 = 3.",
+              "One step either side is higher: (5 − 4)² + 3 = 4 and (3 − 4)² + 3 = 4.",
+              "The lowest point is (4, 3): 4 to the right and 3 up."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/3-5-transformation-of-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Quadratic_function"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import matplotlib.pyplot as plt\n\n# This draws y = x * x, then your curve, on the same graph.\ndef draw(f):\n    xs = [step / 10 for step in range(-20, 51)]\n    plt.plot(xs, [x ** 2 for x in xs])\n    plt.plot(xs, [f(x) for x in xs])\n    plt.ylim(-1, 10)\n    plt.show()\n    print(f(1), f(2), f(3))\n\n# Type your code here:\n"
+      },
+      "hints": [
+        "def f(x):",
+        "    return (x - 2) ** 2 + 1",
+        "draw(f)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 625,
+      "phase": "math_9_12",
+      "title": "Which Coupon First?",
+      "description": "You have two coupons: $10 off and 20% off. Does it matter which one the store uses first? Treat each coupon as a function and find out.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A function takes a number in and gives a number back. Putting one function's answer into another is called composition. percent_off(ten_off(60)) works from the inside out: first $10 off, then 20% off. Taking 20% off leaves 80%, so multiply by 0.8.",
+        "problem": "A coat costs $60. What do you pay with $10 off first, and what do you pay with 20% off first? ____, ____",
+        "expected": [
+          40,
+          38
+        ],
+        "concept": {
+          "why": "The $10 coupon takes off the same amount whenever you use it. The 20% coupon takes more from a bigger price. Used first, it takes 20% of $60. Used second, it only takes 20% of $50.",
+          "use": "Every app is built this way: small functions feeding their answers into each other. The order matters for coupons, taxes and photo filters.",
+          "lines": [
+            "def starts a new function. This one is called percent_off, and price is the number that goes into it.",
+            "20% off leaves 80%, so multiply by 0.8.",
+            "Work from the inside out: $10 off first, then 20% off.",
+            "Now the other way around: 20% off first, then $10 off."
+          ],
+          "learned": "Using the 20% coupon first saves you $2 more: 20% of $60 is $12, but 20% of $50 is only $10. In math, f(g(x)) and g(f(x)) are often different.",
+          "example": {
+            "ask": "One machine adds 3. Another doubles. Start with 5 and try both orders.",
+            "steps": [
+              "Add first, then double: (5 + 3) × 2 = 16.",
+              "Double first, then add: 5 × 2 + 3 = 13.",
+              "The order changes the answer."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/3-4-composition-of-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Function_composition"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def ten_off(price):\n    return price - 10\n\n# Write the 20% coupon, then try the coupons in both orders on $60.\n# Type your code here:\n"
+      },
+      "hints": [
+        "def percent_off(price):",
+        "    return price * 0.8",
+        "print(percent_off(ten_off(60)))",
+        "print(ten_off(percent_off(60)))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 626,
+      "phase": "math_9_12",
+      "title": "Angles in Any Shape",
+      "description": "The angles of every triangle add up to 180°. That one fact is enough to work out the total for a shape with any number of sides.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Pick one corner and draw straight lines to the other corners. A shape with n sides splits into n − 2 triangles, and each triangle holds 180°. So the angles add up to (n − 2) × 180°.",
+        "problem": "What do the angles add up to in a shape with 3, 4, 5 and 6 sides? ____, ____, ____, ____",
+        "expected": [
+          180,
+          360,
+          540,
+          720
+        ],
+        "concept": {
+          "why": "Here is the proof for a triangle. Draw a line through the top corner, parallel to the bottom side. The two bottom angles have exact copies up there, one on each side of the top angle. Together the three angles make a straight line, which is 180°. Any other shape is just triangles joined together.",
+          "use": "Tile makers, carpenters and game designers use it to make corners fit together with no gaps.",
+          "lines": [
+            "Try shapes with 3, 4, 5 and 6 sides.",
+            "Two fewer triangles than sides, times 180 for each. Each total becomes a dot on the graph."
+          ],
+          "learned": "Each extra side adds one more triangle, so the total goes up by 180 every time. The dots make a straight line. You did not have to measure a single angle, and that is what a proof gives you.",
+          "example": {
+            "ask": "What do the angles in an 8-sided shape add up to?",
+            "steps": [
+              "It splits into 8 − 2 = 6 triangles.",
+              "Each holds 180°: 6 × 180 = 1080.",
+              "In a stop sign all 8 angles are equal, so each one is 1080 ÷ 8 = 135 degrees."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/contemporary-mathematics/pages/10-4-polygons-perimeter-and-circumference"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Polygon"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the angle total for shapes with 3, 4, 5 and 6 sides.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for sides in [3, 4, 5, 6]:",
+        "    print((sides - 2) * 180)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 627,
+      "phase": "math_9_12",
+      "title": "A Pattern Is Not a Proof",
+      "description": "Put 0, 1, 2, 3 and so on into n² + n + 41 and you get prime numbers, one after another. Does that go on forever? Let the computer hunt for a failure.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A prime number can only be divided evenly by 1 and itself. Checking examples can never prove that something is always true, but a single failure proves that it is not. That failure is called a counterexample.",
+        "problem": "What is the first n that makes n² + n + 41 not prime, and what number does it make? ____, ____",
+        "expected": [
+          40,
+          1681
+        ],
+        "concept": {
+          "why": "At n = 40, look at 40 × 40 + 40 + 41. The first two parts make 40 × 41, and one more 41 makes 41 × 41. So it had to fail there, however good it looked before. Knowing the reason is stronger than any number of examples.",
+          "use": "Mathematicians only accept a claim when there is a proof. Programmers have the same worry: passing 40 tests does not mean a program has no bugs.",
+          "lines": [
+            "Keep repeating as long as the result is still prime.",
+            "Move on to the next number.",
+            "The loop has stopped, so n failed. Print it, and the number it made."
+          ],
+          "learned": "The pattern worked 40 times in a row, from 0 to 39, and then broke. 1681 is 41 × 41. The mathematician Leonhard Euler noticed this pattern in 1772.",
+          "example": {
+            "ask": "Does n² + n + 17 always make a prime?",
+            "steps": [
+              "n = 1: 1 + 1 + 17 = 19, which is prime.",
+              "n = 2: 4 + 2 + 17 = 23, which is prime.",
+              "n = 16: 256 + 16 + 17 = 289. But 17 × 17 = 289, so it is not prime.",
+              "One failure is enough. The answer is no."
+            ]
+          },
+          "sources": [
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Formula_for_primes"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# This checks whether a number is prime.\ndef is_prime(number):\n    divisor = 2\n    while divisor * divisor <= number:\n        if number % divisor == 0:\n            return False\n        divisor = divisor + 1\n    return True\n\nn = 0\n# Keep going while the result is prime. Then print n and the number it makes.\n# Type your code here:\n"
+      },
+      "hints": [
+        "while is_prime(n * n + n + 41):",
+        "    n = n + 1",
+        "print(n, n * n + n + 41)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 628,
+      "phase": "math_9_12",
+      "title": "Measure a Tree with Its Shadow",
+      "description": "You cannot reach the top of a tall tree, but you can measure its shadow. Compare it with your own shadow and you have the height.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "At the same moment, the sun shines on you and the tree at the same angle. So you and your shadow make a triangle with exactly the same shape as the tree and its shadow. Triangles like that are called similar, and all their sides grow by the same scale.",
+        "problem": "You are 6 feet tall with a 4-foot shadow. The tree's shadow is 30 feet. How many times bigger is it, and how many feet tall is the tree? ____, ____",
+        "expected": [
+          7.5,
+          45
+        ],
+        "concept": {
+          "why": "Two triangles with the same angles have the same shape, even when one is much bigger. It is like enlarging a photo: every length is multiplied by the same number. Find that number from the sides you know, then use it on the side you do not.",
+          "use": "Maps, blueprints and model cars all work this way. A camera does too, because a tall building makes a small, similar picture.",
+          "lines": [
+            "Divide the tree's shadow by your shadow.",
+            "Show how many times bigger it is.",
+            "Your height, made that many times bigger, is the tree's height."
+          ],
+          "learned": "The tree is 7.5 times bigger than you in every direction, so it is 45 feet tall. This only works if both shadows are measured at the same time of day.",
+          "example": {
+            "ask": "A 5-foot stick has a 2-foot shadow. A building's shadow is 24 feet. How tall is the building?",
+            "steps": [
+              "Compare the shadows: 24 ÷ 2 = 12, so everything is 12 times bigger.",
+              "Use it on the height: 5 × 12 = 60 feet."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Similarity_(geometry)"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Compare the shadows to find the scale, then use it on your height.\n# Type your code here:\n"
+      },
+      "hints": [
+        "scale = 30 / 4",
+        "print(scale)",
+        "print(6 * scale)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 629,
+      "phase": "math_9_12",
+      "title": "How Many Cones Fill a Can?",
+      "description": "A cone and a can have the same width and the same height. Find the volume of each, and see how many cones of water it takes to fill the can.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The can is a stack of circles, so its volume is the area of the circle times the height: π × radius² × height. A cone of the same width and height holds exactly one third of that.",
+        "problem": "A can has a radius of 3 cm and a height of 10 cm. Find its volume, then the volume of a cone that fits it, to 1 decimal place: ____, ____",
+        "expected": [
+          282.7,
+          94.2
+        ],
+        "concept": {
+          "why": "You can test the one third with water: a cone fills a matching can in exactly 3 pours. Calculus proves it by adding up thin circles that shrink toward the tip. The same one third is true for a pyramid inside a box.",
+          "use": "It tells you how much an ice cream cone, a funnel or a pile of sand holds.",
+          "lines": [
+            "Area of the circle, times the height.",
+            "Show the can's volume, rounded to 1 decimal place.",
+            "The cone holds one third as much."
+          ],
+          "learned": "The can holds 282.7 cubic centimeters and the cone holds 94.2, so it takes exactly 3 cones to fill the can. That is true for any width and height, as long as they match.",
+          "example": {
+            "ask": "A can has a radius of 2 cm and a height of 6 cm. Find its volume and the cone's. Use 3.14 for π.",
+            "steps": [
+              "Can: 3.14 × 2 × 2 × 6 = 75.36 cubic centimeters.",
+              "Cone: 75.36 ÷ 3 = 25.12 cubic centimeters."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cone"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nradius = 3\nheight = 10\n# Print the volume of the can, then the volume of the cone.\n# Type your code here:\n"
+      },
+      "hints": [
+        "can = math.pi * radius ** 2 * height",
+        "print(round(can, 1))",
+        "print(round(can / 3, 1))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 630,
+      "phase": "math_9_12",
+      "title": "Measure a Building from the Ground",
+      "description": "Stand back from a building, measure how far away you are and how steeply you look up at the top. Trigonometry turns those two numbers into the height.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The ground, the building and your line of sight make a right triangle. The tangent of the angle is the height divided by the distance. So height = distance × tan(angle). Python measures angles in radians, so math.radians changes degrees first.",
+        "problem": "From a point on the ground 50 meters away, you look up at 30° to see the top. How many meters tall is the building, to 1 decimal place? ____",
+        "expected": [
+          28.9
+        ],
+        "concept": {
+          "why": "Every right triangle with a 30° angle has the same shape, big or small. So its height divided by its distance is always the same number, about 0.577. That number is tan(30°). Multiply it by your distance and you get the height.",
+          "use": "Surveyors measure hills and buildings this way, and pilots and game programmers use the same three functions: sine, cosine and tangent.",
+          "lines": [
+            "Turn the angle into radians, find its tangent, and multiply by the distance.",
+            "Draw along the ground, up the building, and back down your line of sight.",
+            "Show the drawing.",
+            "Print the height, rounded to 1 decimal place."
+          ],
+          "learned": "The building is about 28.9 meters tall. If you measure the angle from eye level instead of the ground, add the height of your eyes.",
+          "example": {
+            "ask": "You are 20 meters from a tree and look up at 60° to see the top. How tall is it?",
+            "steps": [
+              "tan(60°) is about 1.732.",
+              "Multiply by the distance: 20 × 1.732 = 34.64 meters.",
+              "At 45° the tangent is exactly 1, so the height would equal the distance: 20 meters."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Trigonometric_functions"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nimport matplotlib.pyplot as plt\naway = 50\nangle = 30\nplt.axis(\"equal\")\n# Find the height, draw the triangle, then print the height.\n# Type your code here:\n"
+      },
+      "hints": [
+        "height = away * math.tan(math.radians(angle))",
+        "plt.plot([0, away, away, 0], [0, 0, height, 0])",
+        "plt.show()",
+        "print(round(height, 1))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 631,
+      "phase": "math_9_12",
+      "title": "Ride the Ferris Wheel",
+      "description": "Your height on a Ferris wheel goes up and down in a smooth wave. The cosine function describes it, because it comes from a turning circle.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The wheel's center is 12 meters up and its radius is 10 meters. You get on at the bottom. After turning through an angle, your height is 12 − 10 × cos(angle). The 12 is the middle of the wave, and the 10 is how far it swings each way.",
+        "problem": "How many meters up are you after turning 0°, 90°, 180°, 270° and 360°? ____, ____, ____, ____, ____",
+        "expected": [
+          2,
+          12,
+          22,
+          12,
+          2
+        ],
+        "concept": {
+          "why": "Cosine tracks a point going around a circle. It starts at 1, drops to 0 after a quarter turn, reaches −1 halfway, and comes back. Here it is multiplied by the radius and subtracted from the center height, because you start at the bottom instead of the top.",
+          "use": "Sound, light and the length of the day through the year are all described with sine and cosine waves.",
+          "lines": [
+            "Go through the five angles, a quarter turn at a time.",
+            "Find the height at this angle, round it, and print it. Each height becomes a dot on the graph."
+          ],
+          "learned": "You start 2 meters up, reach 22 at the top, and come back to 2. The middle is 12 and the swing is 10 each way. After 360° the whole pattern repeats.",
+          "example": {
+            "ask": "A small wheel has its center 6 meters up and a radius of 5 meters. How high are you at 0°, 90° and 180°?",
+            "steps": [
+              "At 0° the cosine is 1: 6 − 5 × 1 = 1 meter. That is the bottom.",
+              "At 90° the cosine is 0: 6 − 5 × 0 = 6 meters.",
+              "At 180° the cosine is −1: 6 − 5 × (−1) = 11 meters. That is the top."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sine_and_cosine"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\n# Print the height at each quarter turn of the wheel.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for angle in [0, 90, 180, 270, 360]:",
+        "    print(round(12 - 10 * math.cos(math.radians(angle))))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 632,
+      "phase": "math_9_12",
+      "title": "When There Is No Square Corner",
+      "description": "The Pythagorean theorem only works when a triangle has a square corner. The law of cosines works for every triangle.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For sides a and b with an angle between them, c² = a² + b² − 2ab × cos(angle). The first part is the Pythagorean theorem. The last part corrects it for a corner that is wider or narrower than 90°.",
+        "problem": "Two straight roads leave a town 60° apart. One goes 5 km and the other goes 8 km. How many km apart are their ends? ____",
+        "expected": [
+          7
+        ],
+        "concept": {
+          "why": "At 90° the cosine is 0, so the last part vanishes and you are left with the Pythagorean theorem. If the angle is narrower, the cosine is positive and the third side gets shorter. If it is wider, the cosine is negative and the third side gets longer.",
+          "use": "It finds distances you cannot walk, such as across a lake or between two ships, when you can measure two sides and the angle between them.",
+          "lines": [
+            "Turn the angle into radians and find its cosine.",
+            "Pythagoras first, then the correction, then the square root.",
+            "Print the third side."
+          ],
+          "learned": "The ends are 7 km apart. With a square corner it would have been √89, about 9.43 km. The roads are closer together than that, so the distance is shorter.",
+          "example": {
+            "ask": "Two sides are 7 and 15, with 60° between them. Find the third side.",
+            "steps": [
+              "cos(60°) is 0.5.",
+              "Put in the numbers: 7² + 15² − 2 × 7 × 15 × 0.5 = 169.",
+              "Take the square root: √169 = 13."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-2-non-right-triangles-law-of-cosines"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Law_of_cosines"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\na = 5\nb = 8\nangle = 60\n# Find the cosine, then the third side.\n# Type your code here:\n"
+      },
+      "hints": [
+        "cosine = math.cos(math.radians(angle))",
+        "c = math.sqrt(a ** 2 + b ** 2 - 2 * a * b * cosine)",
+        "print(round(c, 2))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 633,
+      "phase": "math_9_12",
+      "title": "How Unusual Is That Score?",
+      "description": "You got 80 on one test and 85 on another. Which was the better result? It depends on how everyone else did.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The standard deviation measures how far scores usually are from the mean. Subtract the mean from your score and divide by the standard deviation. The answer is called a z-score: how many standard deviations above or below the mean you are.",
+        "problem": "Test 1: you got 80, the mean was 70, the standard deviation was 5. Test 2: you got 85, the mean was 80, the standard deviation was 10. Find both z-scores: ____, ____",
+        "expected": [
+          2,
+          0.5
+        ],
+        "concept": {
+          "why": "A score on its own means little. Ten points above the mean is a lot if most people are within 5 points, but not much if scores are spread out widely. Dividing by the standard deviation measures every score with the same ruler.",
+          "use": "Doctors use z-scores to follow how children grow, and scientists use them to decide whether a result is surprising.",
+          "lines": [
+            "Test 1: distance from the mean, divided by the standard deviation.",
+            "Test 2: the same calculation with its own mean and standard deviation."
+          ],
+          "learned": "The 80 was the better result, even though 85 is a bigger number. If the scores follow a bell curve, only about 2 people in 100 score more than 2 standard deviations above the mean.",
+          "example": {
+            "ask": "The mean height in a team is 170 cm, with a standard deviation of 8 cm. How unusual is 182 cm?",
+            "steps": [
+              "Distance from the mean: 182 − 170 = 12 cm.",
+              "Count it in standard deviations: 12 ÷ 8 = 1.5.",
+              "That player is 1.5 standard deviations above the mean."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Standard_score"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the z-score for each test: (score - mean) / standard deviation.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print((80 - 70) / 5)",
+        "print((85 - 80) / 10)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 634,
+      "phase": "math_9_12",
+      "title": "The Best Line Through the Dots",
+      "description": "Real measurements never line up perfectly. The line of best fit runs through the middle of them, so you can see the trend and make a prediction.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The slope is how much the scores change along with the hours, divided by how spread out the hours are. The best line always passes through the point (mean hours, mean score), and that tells you where it starts.",
+        "problem": "Five students studied 1, 2, 3, 4 and 5 hours and scored 50, 60, 60, 70 and 80. Find the slope of the best line, then its score at 0 hours: ____, ____",
+        "expected": [
+          7,
+          43
+        ],
+        "concept": {
+          "why": "Measure how far each dot is above or below the line, square those distances, and add them up. Of all the straight lines you could draw, this one makes that total as small as possible. That is why it is called the least squares line.",
+          "use": "Scientists use it to find trends, businesses use it to forecast sales, and it is one of the simplest forms of machine learning.",
+          "lines": [
+            "Divide to get the slope: points gained for each extra hour.",
+            "Step back from the middle point to find the score at 0 hours.",
+            "Show the slope.",
+            "Show the starting score.",
+            "Draw the dots and your line."
+          ],
+          "learned": "Each extra hour goes with about 7 more points, and the line predicts 43 + 7 × 6 = 85 for 6 hours. Be careful: a trend shows that two things move together, not that one causes the other.",
+          "example": {
+            "ask": "Find the best line through (1, 3), (2, 5) and (3, 10).",
+            "steps": [
+              "The means are 2 across and 6 up.",
+              "Multiply each point's two distances from the means and add: (−1) × (−3) + 0 × (−1) + 1 × 4 = 7.",
+              "Square the across distances and add: (−1)² + 0² + 1² = 2.",
+              "Slope: 7 ÷ 2 = 3.5.",
+              "Start: 6 − 3.5 × 2 = −1."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Simple_linear_regression"
+            },
+            {
+              "name": "Wikipedia: correlation is not cause",
+              "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import matplotlib.pyplot as plt\n\nhours = [1, 2, 3, 4, 5]\nscores = [50, 60, 60, 70, 80]\nmean_hours = sum(hours) / 5\nmean_score = sum(scores) / 5\n\n# together: do hours and scores rise together?  spread: how spread out are the hours?\ntogether = 0\nspread = 0\nfor i in range(5):\n    together = together + (hours[i] - mean_hours) * (scores[i] - mean_score)\n    spread = spread + (hours[i] - mean_hours) ** 2\n\n# This draws the dots and your line.\ndef draw(slope, start):\n    plt.scatter(hours, scores)\n    plt.plot(hours, [start + slope * h for h in hours])\n    plt.xlabel(\"hours studied\")\n    plt.ylabel(\"score\")\n    plt.show()\n\n# Type your code here:\n"
+      },
+      "hints": [
+        "slope = together / spread",
+        "start = mean_score - slope * mean_hours",
+        "print(slope)",
+        "print(start)",
+        "draw(slope, start)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 635,
+      "phase": "math_9_12",
+      "title": "Do Two People Share a Birthday?",
+      "description": "There are 365 days in a year, so you might think you need a huge crowd before two people share a birthday. The answer surprises almost everyone.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Work out the opposite first: the chance that everyone's birthday is different. The first person can have any day. The next has 364 days left out of 365, the next 363, and so on. Multiply those chances, then subtract from 1.",
+        "problem": "In a class of 23 people, what is the chance that at least two share a birthday, to 3 decimal places? ____",
+        "expected": [
+          0.507
+        ],
+        "concept": {
+          "why": "The surprise comes from counting people instead of pairs. In a group of 23 there are 253 different pairs, and every pair is another chance of a match. We treat all 365 days as equally likely and leave out February 29.",
+          "use": "Computer security depends on this. It tells engineers how long a code must be before two files are likely to get the same one by accident.",
+          "lines": [
+            "Go through the 23 people, counting from 0.",
+            "This person must miss every birthday already taken. For the first person nothing is taken yet.",
+            "The chance of a match is whatever is left over from 1."
+          ],
+          "learned": "Just 23 people make it a little more likely than not: about 51 times in 100. Change 23 to 50 and run it again. It jumps to about 97 in 100.",
+          "example": {
+            "ask": "What is the chance that 3 people have a shared birthday among them?",
+            "steps": [
+              "The second person misses the first: 364 ÷ 365 ≈ 0.9973.",
+              "The third misses both: 363 ÷ 365 ≈ 0.9945.",
+              "All different: 0.9973 × 0.9945 ≈ 0.9918.",
+              "At least two the same: 1 − 0.9918 = 0.0082, less than 1 in 100."
+            ]
+          },
+          "sources": [
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/BirthdayProblem.html"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "different = 1\n# Multiply in the chance for each of the 23 people. Then print 1 minus the result.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for person in range(23):",
+        "    different = different * (365 - person) / 365",
+        "print(round(1 - different, 3))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 636,
+      "phase": "math_9_12",
+      "title": "The 1 to 100 Shortcut",
+      "description": "Adding every number from 1 to 100 by hand takes a long time. One clever idea does it in a single step, and it works for any last number.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Write the numbers forwards, and write them backwards underneath. Every pair adds up to 101, and there are 100 pairs. That counts everything twice, so the total is 100 × 101 ÷ 2. For any last number n, it is n × (n + 1) ÷ 2.",
+        "problem": "Add 1 + 2 + 3 + … + 100 the long way, then with 100 × 101 ÷ 2: ____, ____",
+        "expected": [
+          5050,
+          5050
+        ],
+        "concept": {
+          "why": "Going up the list adds 1 and coming down the other list takes 1 away, so every pair has the same total. Turning many different numbers into many equal ones is what makes the shortcut work. That is a proof, not only a pattern, because it is true for any last number.",
+          "use": "It counts handshakes and matches too. If 101 people each shake hands once with everyone else, that is 5050 handshakes.",
+          "lines": [
+            "Go through every number from 1 to 100. range(1, 101) stops before 101.",
+            "Add this number to the running total.",
+            "Show the total, once the loop has finished.",
+            "Now use the shortcut."
+          ],
+          "learned": "Both ways give 5050. The loop needed 100 additions and the shortcut needed one multiplication and one division. A well-known story says Carl Friedrich Gauss spotted this as a schoolboy.",
+          "example": {
+            "ask": "Add 1 + 2 + 3 + … + 10 without adding them one by one.",
+            "steps": [
+              "Pair the first with the last: 1 + 10 = 11. Then 2 + 9 = 11, and so on.",
+              "Use the rule: 10 × 11 ÷ 2 = 55."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/9-4-series-and-their-notations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Triangular_number"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "total = 0\n# Add up every number from 1 to 100 and print the total. Then print the shortcut.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for number in range(1, 101):",
+        "    total = total + number",
+        "print(total)",
+        "print(100 * 101 / 2)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 637,
+      "phase": "math_9_12",
+      "title": "Count Like a Computer",
+      "description": "A computer writes every number using only 0 and 1. This is called binary, and you can read it once you know what each place is worth.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "In everyday numbers the places are worth 1, 10, 100 and so on. In binary they are worth 1, 2, 4 and 8, doubling each time. To find the digit in a place, divide by what it is worth, drop the remainder, and check whether the result is odd (1) or even (0).",
+        "problem": "Write 13 in binary. What are the digits in the 8, 4, 2 and 1 places? ____, ____, ____, ____",
+        "expected": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "concept": {
+          "why": "Any whole number can be made from 1, 2, 4, 8 and so on, using each one at most once. So you only need to say yes or no for each place, and 1 and 0 do that. A computer's circuits only have to tell on from off.",
+          "use": "Everything in a computer is stored this way: numbers, letters, pictures and sound.",
+          "lines": [
+            "Go through the places from biggest to smallest.",
+            "// divides and drops the remainder. % 2 gives 1 for an odd number and 0 for an even one."
+          ],
+          "learned": "13 is 1101 in binary: 8 + 4 + 0 + 1. Now change number to 10, and work out the digits yourself before you run it.",
+          "example": {
+            "ask": "Write 6 in binary, using the places 8, 4, 2 and 1.",
+            "steps": [
+              "8 is too big, so that digit is 0.",
+              "4 fits, so that digit is 1. That leaves 6 − 4 = 2.",
+              "2 fits, so that digit is 1. That leaves 2 − 2 = 0.",
+              "Nothing is left for the 1 place, so that digit is 0. So 6 is 0110."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/contemporary-mathematics/pages/4-3-converting-with-base-systems"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Binary_number"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "number = 13\n# Print the binary digit in the 8, 4, 2 and 1 places.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for place in [8, 4, 2, 1]:",
+        "    print(number // place % 2)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
       "id": 713,
       "phase": "math_university",
       "title": "Vectors: The Dot Product",
@@ -9004,6 +10205,13 @@
             "This starts at the left edge, so it runs once, after the loop has finished."
           ],
           "learned": "The most these two lists could ever score is about 56.5, so 56 means they point in almost the same direction.",
+          "example": {
+            "ask": "Find the dot product of [1, 2] and [3, 4].",
+            "steps": [
+              "Multiply the pairs: 1 × 3 = 3 and 2 × 4 = 8.",
+              "Add them: 3 + 8 = 11."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9063,6 +10271,14 @@
             "Make the next term half as big."
           ],
           "learned": "The gap to 2 went 1, 0.5, 0.25, 0.125, 0.0625. It halves every time, so you can get as close to 2 as you like.",
+          "example": {
+            "ask": "Add 0.9 + 0.09 + 0.009, where each term is a tenth of the one before.",
+            "steps": [
+              "After two terms: 0.9 + 0.09 = 0.99.",
+              "After three terms: 0.99 + 0.009 = 0.999.",
+              "Each step gets closer to 1, so the limit is 1."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9122,6 +10338,13 @@
             "Work out x squared and print it. Each printed number becomes a dot on the graph."
           ],
           "learned": "When x doubled from 2 to 4, the result went from 4 to 16. Doubling the input makes a square four times bigger.",
+          "example": {
+            "ask": "Find f(x) = x² at x = −3 and x = 1.5.",
+            "steps": [
+              "(−3) × (−3) = 9. Two negatives multiply to a positive.",
+              "1.5 × 1.5 = 2.25."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9174,6 +10397,14 @@
             "Print the slope, rounded to 3 decimals."
           ],
           "learned": "You got 6.001, and the exact slope is 6. The extra 0.001 is the size of your step h. A smaller h would get closer.",
+          "example": {
+            "ask": "Estimate the slope of x² at x = 4 with h = 0.01.",
+            "steps": [
+              "The height after the tiny step: 4.01 × 4.01 = 16.0801.",
+              "The height went up by 16.0801 − 16 = 0.0801.",
+              "Divide by the step: 0.0801 ÷ 0.01 = 8.01. The exact slope is 8."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9230,6 +10461,13 @@
             "Print the area collected so far."
           ],
           "learned": "The total of 14 is below the true area of about 21.3, because each rectangle fits under the rising curve. Thinner rectangles would close that gap.",
+          "example": {
+            "ask": "Use width-1 rectangles under y = 2x at x = 0, 1 and 2.",
+            "steps": [
+              "The heights are 0, 2 and 4.",
+              "The running total goes 0, then 0 + 2 = 2, then 2 + 4 = 6."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9286,6 +10524,14 @@
             "Print the mean, then the average of the squared distances."
           ],
           "learned": "The mean and the variance both came out as 5, by coincidence. The square root of the variance is about 2.2, which is a typical distance from the mean.",
+          "example": {
+            "ask": "Find the mean and variance of 2, 4, 4 and 10.",
+            "steps": [
+              "Mean: (2 + 4 + 4 + 10) ÷ 4 = 5.",
+              "Distances from 5 are −3, −1, −1 and 5. Squared, they are 9, 1, 1 and 25.",
+              "Variance: (9 + 1 + 1 + 25) ÷ 4 = 9."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9339,6 +10585,13 @@
             "Divide 5! by 2! and 3!. The // sign divides and keeps a whole number."
           ],
           "learned": "There are 10 pairs. Choosing 3 items out of 5 also gives 10, because picking 3 to keep is the same as picking 2 to leave behind.",
+          "example": {
+            "ask": "How many ways can you choose 3 toppings from 6?",
+            "steps": [
+              "6! is 6 × 5 × 4 × 3 × 2 × 1 = 720, and 3! is 3 × 2 × 1 = 6.",
+              "Divide: 720 ÷ (6 × 6) = 20 ways."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9394,6 +10647,15 @@
             "Work out the function and print it."
           ],
           "learned": "The numbers fall to 2 and then rise again in a mirror image: 6, 3, 2, 3, 6. The bottom of that valley is the minimum.",
+          "example": {
+            "ask": "Where is f(x) = (x − 5)² + 1 lowest?",
+            "steps": [
+              "At x = 4: (4 − 5)² + 1 = 2.",
+              "At x = 5: (5 − 5)² + 1 = 1.",
+              "At x = 6: (6 − 5)² + 1 = 2.",
+              "The lowest value is 1, at x = 5."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9481,6 +10743,14 @@
             "Send the rule f to the drawing code above. No spaces at the start of this line."
           ],
           "learned": "The curve crosses the middle line at −2, 0 and 2. Those are the places where y is 0. Now change the equation, for example to math.sin(3 * x), and run it again.",
+          "example": {
+            "ask": "For y = x × x − 1, find y when x is 0, 1 and 2.",
+            "steps": [
+              "x = 0: 0 × 0 − 1 = −1.",
+              "x = 1: 1 × 1 − 1 = 0. The curve touches the middle line here.",
+              "x = 2: 2 × 2 − 1 = 3."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -9537,6 +10807,15 @@
             "Send the rule to the drawing code above, and the picture starts to grow. No spaces at the start of this line."
           ],
           "learned": "For c = 1 you got 1, 2, 5, so that point runs away. The dark shape is every point that stayed close for all 30 steps, which is a good picture of the Mandelbrot set. More steps would sharpen its edges. Now change the rule to z * z * z + c and run it again.",
+          "example": {
+            "ask": "Start with z = 0 and c = 2. Does that point run away?",
+            "steps": [
+              "First: 0 × 0 + 2 = 2.",
+              "Second: 2 × 2 + 2 = 6.",
+              "Third: 6 × 6 + 2 = 38.",
+              "It is already far more than 2 from the center, so yes, it runs away."
+            ]
+          },
           "sources": [
             {
               "name": "Wolfram MathWorld",
@@ -10751,6 +12030,13 @@
             "Use the height formula, which depends only on the upward part of the speed."
           ],
           "learned": "At 45° the distance is exactly four times the height. Without air, 45° is also the angle that throws a ball the farthest over flat ground.",
+          "example": {
+            "ask": "A ball is kicked at 10 m/s and 30°. How far and how high does it go?",
+            "steps": [
+              "Far: sin(2 × 30°) is about 0.866, so 10² × 0.866 ÷ 9.8 ≈ 8.84 meters.",
+              "High: sin(30°) is 0.5, so 10² × 0.5² ÷ (2 × 9.8) ≈ 1.28 meters."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -10804,6 +12090,13 @@
             "Turn the height lost into speed with v = √(2gh)."
           ],
           "learned": "Half way down it already has about 71% of its final speed, not 50%. Speed depends on the square root of the distance fallen.",
+          "example": {
+            "ask": "How fast is something moving after falling 10 meters?",
+            "steps": [
+              "Multiply: 2 × 9.8 × 10 = 196.",
+              "Take the square root: √196 = 14 meters per second."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -10858,6 +12151,14 @@
             "Ohm's law: current is voltage divided by resistance."
           ],
           "learned": "Together they act like 2 Ω, less than either one alone. The 6 Ω path carries 2 amps and the 3 Ω path carries 4, which adds up to your 6.",
+          "example": {
+            "ask": "An 8 volt battery feeds two 4 Ω resistors side by side.",
+            "steps": [
+              "Add the parts: 1 ÷ 4 + 1 ÷ 4 = 0.5.",
+              "Turn it over: 1 ÷ 0.5 = 2 ohms in total.",
+              "Current: 8 ÷ 2 = 4 amps."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -10912,6 +12213,13 @@
             "Rearrange PV = nRT to find the pressure."
           ],
           "learned": "Twice the kelvin temperature gave twice the pressure. That only works in kelvin: going from 10 °C to 20 °C does not double anything.",
+          "example": {
+            "ask": "Find the pressure of 2 moles of gas in 10 liters at 300 K.",
+            "steps": [
+              "Multiply n, R and T: 2 × 0.08206 × 300 = 49.236.",
+              "Divide by the volume: 49.236 ÷ 10 ≈ 4.92 atmospheres."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -10965,6 +12273,14 @@
             "Count the powers of ten with log10, then flip the sign."
           ],
           "learned": "The first solution has 40 times more hydrogen ions than the second, yet the pH differs by only 1.6. Small steps on this scale are big changes.",
+          "example": {
+            "ask": "Find the pH when the concentration is 0.01, then 0.0002.",
+            "steps": [
+              "0.01 is 10⁻², so its pH is 2.",
+              "For 0.0002, the logarithm is about −3.7, so its pH is about 3.7.",
+              "The second one is weaker, because a higher pH means less acid."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11022,6 +12338,14 @@
             "Run it backwards: log2 finds how many halvings leave 80%, then turn that into years."
           ],
           "learned": "Two half-lives left a quarter, not zero. The first 20% took only 1,845 years to go, because decay is fastest when there is the most left.",
+          "example": {
+            "ask": "How much carbon-14 is left after 17,190 years?",
+            "steps": [
+              "Count the half-lives: 17190 ÷ 5730 = 3.",
+              "Halve it 3 times: 0.5 × 0.5 × 0.5 = 0.125.",
+              "One eighth is left."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11079,6 +12403,14 @@
             "Print the carriers: one copy of each, which can happen in two ways."
           ],
           "learned": "Only 4% of people show the trait, but 32% carry it without knowing. For every person who shows it there are eight carriers.",
+          "example": {
+            "ask": "A recessive trait appears in 9% of a population. How many people are carriers?",
+            "steps": [
+              "Take the square root: q is √0.09 = 0.3.",
+              "The rest: p is 1 − 0.3 = 0.7.",
+              "Carriers: 2 × 0.7 × 0.3 = 0.42, so 42% of people."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11135,6 +12467,13 @@
             "T² = a³ is the same as raising the distance to the power 1.5."
           ],
           "learned": "Jupiter is about 5 times farther from the Sun than Earth, but its year is almost 12 times longer.",
+          "example": {
+            "ask": "A planet is 4 times as far from the Sun as Earth. How long is its year?",
+            "steps": [
+              "Cube the distance: 4 × 4 × 4 = 64.",
+              "Take the square root: √64 = 8. Its year lasts 8 Earth years."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11190,6 +12529,14 @@
             "Feed that result into the inverse to go back."
           ],
           "learned": "You started with 5, got 13, and came back to 5. Returning to the start is the test of a true inverse.",
+          "example": {
+            "ask": "For f(x) = 4x − 1, find f(3) and then undo it.",
+            "steps": [
+              "f(3) is 4 × 3 − 1 = 11.",
+              "To undo it, add 1 and divide by 4: (11 + 1) ÷ 4 = 3.",
+              "You are back at the 3 you started with."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11246,6 +12593,14 @@
             "Step right from the middle for the larger root."
           ],
           "learned": "Check them: 2 × 2 − 5 × 2 + 6 = 0, and 3 × 3 − 5 × 3 + 6 = 0. Both really do make the function zero.",
+          "example": {
+            "ask": "Find the roots of x² − 7x + 10.",
+            "steps": [
+              "Under the square root: 7 × 7 − 4 × 1 × 10 = 9, and √9 = 3.",
+              "Smaller root: (7 − 3) ÷ 2 = 2.",
+              "Larger root: (7 + 3) ÷ 2 = 5."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11301,6 +12656,14 @@
             "Print the hours, rounded to 3 decimals."
           ],
           "learned": "6400 is 64 times the start, and 2 × 2 × 2 × 2 × 2 × 2 = 64. That is six doublings, so six hours.",
+          "example": {
+            "ask": "50 cells double every hour. How many after 3 hours, and when are there 1600?",
+            "steps": [
+              "Double 3 times: 50 × 2 × 2 × 2 = 400.",
+              "How many times bigger is 1600? 1600 ÷ 50 = 32.",
+              "2 × 2 × 2 × 2 × 2 = 32. That is 5 doublings, so 5 hours."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11359,6 +12722,14 @@
             "Round the height and print it."
           ],
           "learned": "Going from 0° to 30° already took you half way up. The last 60° added only the other half.",
+          "example": {
+            "ask": "Find sin(150°).",
+            "steps": [
+              "150° is 30° short of a half turn: 180 − 150 = 30.",
+              "So the point is at the same height as it is at 30°, on the other side of the circle.",
+              "sin(30°) is 0.5, so sin(150°) is 0.5 too."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11415,6 +12786,15 @@
             "Work out the term and print it."
           ],
           "learned": "The distance to 1 went 0.5, 0.2, 0.1, 0.01. Name any tiny distance you like, and a large enough n will get closer than that.",
+          "example": {
+            "ask": "What does 1/n settle down to?",
+            "steps": [
+              "n = 2: 1 ÷ 2 = 0.5.",
+              "n = 10: 1 ÷ 10 = 0.1.",
+              "n = 1000: 1 ÷ 1000 = 0.001.",
+              "It gets as close to 0 as you like, so the limit is 0."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11470,6 +12850,13 @@
             "Average the x values, then average the y values."
           ],
           "learned": "The steps were 3 across and 4 up, which gives exactly 5. Builders use a 3-4-5 triangle to check that a corner is perfectly square.",
+          "example": {
+            "ask": "For (0, 0) and (6, 8), find the distance and the midpoint.",
+            "steps": [
+              "Distance: √(6² + 8²) = 10.",
+              "Midpoint: (0 + 6) ÷ 2 = 3 and (0 + 8) ÷ 2 = 4, so it is (3, 4)."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11527,6 +12914,14 @@
             "Round it and print it."
           ],
           "learned": "3.9 and 3.99 came up from below, 4.01 and 4.1 came down from above. Both sides point to 4, so the limit is 4.",
+          "example": {
+            "ask": "What does (x² − 9) / (x − 3) get close to near x = 3?",
+            "steps": [
+              "x = 2.9: (8.41 − 9) ÷ (2.9 − 3) = 5.9.",
+              "x = 3.1: (9.61 − 9) ÷ (3.1 − 3) = 6.1.",
+              "Both sides close in on 6, so the limit is 6."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11583,6 +12978,14 @@
             "Round it and print it."
           ],
           "learned": "The slopes 7, 6.1 and 6.01 are each exactly 6 + h. Let h shrink to nothing and only 6 is left, which is 2x at x = 3.",
+          "example": {
+            "ask": "Find the slope of x² at x = 5 using h = 0.1 and 0.01.",
+            "steps": [
+              "h = 0.1: (26.01 − 25) ÷ 0.1 = 10.1.",
+              "h = 0.01: (25.1001 − 25) ÷ 0.01 = 10.01.",
+              "The slope is heading for 10, which is 2 × 5."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11638,6 +13041,13 @@
             "Print the check, rounded to 3 decimals."
           ],
           "learned": "Both ways gave 8. The rule took one line and no tiny steps, which is why it is worth learning.",
+          "example": {
+            "ask": "Find the derivative of x² + 5x at x = 3.",
+            "steps": [
+              "x² becomes 2x, and 5x becomes 5. So the derivative is 2x + 5.",
+              "At x = 3: 2 × 3 + 5 = 11."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11694,6 +13104,14 @@
             "Print the check, rounded to 3 decimals."
           ],
           "learned": "Both ways gave 54. If you forget the inside's rate of 2, you get 27, which is the most common mistake with this rule.",
+          "example": {
+            "ask": "Find the derivative of (3x + 1)² at x = 1.",
+            "steps": [
+              "Outside: 2(3x + 1). Inside: 3.",
+              "Multiply them: 6(3x + 1).",
+              "At x = 1: 6 × (3 × 1 + 1) = 24."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11753,6 +13171,14 @@
             "Print the winner once every width has been tried."
           ],
           "learned": "The best rectangle is 10 by 10, a square. For a fixed amount of fence, a square always holds more than any other rectangle.",
+          "example": {
+            "ask": "What is the largest rectangle you can make with 24 meters of fence?",
+            "steps": [
+              "The width and height add up to half the fence: 24 ÷ 2 = 12.",
+              "The area is 12x − x², and its slope 12 − 2x is zero at x = 6.",
+              "So the best is 6 by 6: 6 × 6 = 36. Compare 4 × 8 = 32."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11813,6 +13239,14 @@
             "Work out the velocity at that moment and print it."
           ],
           "learned": "Velocity reached 0 at 2 seconds. That is the top, where the ball stops for an instant. It then comes down as fast as it went up, 20 m/s.",
+          "example": {
+            "ask": "A ball's height is 30t − 5t². How fast is it moving at 1 second and at 3 seconds?",
+            "steps": [
+              "The derivative is 30 − 10t.",
+              "At 1 second: 30 − 10 × 1 = 20 meters per second, still rising.",
+              "At 3 seconds: 30 − 10 × 3 = 0. It is at the top."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11867,6 +13301,14 @@
             "Square x, then add the starting height C."
           ],
           "learned": "The jumps between your answers, starting from 5, were 1, 3 and 5. They keep growing because the slope 2x keeps growing.",
+          "example": {
+            "ask": "F has slope 2x and F(0) = 2. Find F(4).",
+            "steps": [
+              "An antiderivative of 2x is x² + C.",
+              "F(0) = 2 means C is 2.",
+              "So F(4) is 4 × 4 + 2 = 18."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11923,6 +13365,14 @@
             "Print the exact answer from calculus to compare."
           ],
           "learned": "Four rectangles gave 21, within 2% of the exact 21.333. With 100 strips you could hardly tell them apart.",
+          "example": {
+            "ask": "Estimate the area under x² from 0 to 2 with 2 strips.",
+            "steps": [
+              "The middles of the strips are 0.5 and 1.5.",
+              "Add the heights: 0.5² + 1.5² = 2.5. Each strip is 1 wide, so the area is 2.5.",
+              "The exact area is 2³ ÷ 3 ≈ 2.667, so the estimate is close."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -11982,6 +13432,13 @@
             "Print the total to compare."
           ],
           "learned": "One subtraction gave the same 8 as adding 200 rectangles. That shortcut is why this theorem is called fundamental.",
+          "example": {
+            "ask": "Find the area under 2x from 2 to 4.",
+            "steps": [
+              "An antiderivative of 2x is x².",
+              "Subtract the ends: 4² − 2² = 12."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12041,6 +13498,14 @@
             "Print the check, rounded to 3 decimals."
           ],
           "learned": "Both ways gave 2.333, which is 7/3. Notice that the limits changed as well: x went from 0 to 1, but u went from 1 to 2.",
+          "example": {
+            "ask": "Find the integral of 3x²(x³ + 1) from 0 to 1.",
+            "steps": [
+              "Let u = x³ + 1. Its derivative is 3x², so the integral becomes u.",
+              "When x goes from 0 to 1, u goes from 1 to 2.",
+              "An antiderivative of u is u²/2: 2² ÷ 2 − 1² ÷ 2 = 1.5."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12098,6 +13563,14 @@
             "Print the area, rounded to 4 decimals."
           ],
           "learned": "0.1667 is 1/6. The curves meet at x = 0 and x = 1, and those crossing points are what set the edges of the area.",
+          "example": {
+            "ask": "Find the area between y = 2x and y = x² from 0 to 2.",
+            "steps": [
+              "The gap is 2x − x². Its antiderivative is x² − x³/3.",
+              "At x = 2: 2² − 2³ ÷ 3 ≈ 1.333. At x = 0 it is 0.",
+              "The area is about 1.333."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12155,6 +13628,13 @@
             "Print the new size."
           ],
           "learned": "Your 337.5 is below the exact 448, because each step ignored the growth that happened during the year. Shorter steps would fix that.",
+          "example": {
+            "ask": "Start with y = 200 and rate 0.1 × y. Take two one-year steps.",
+            "steps": [
+              "Year 1 grows by 0.1 × 200 = 20: 200 + 20 = 220.",
+              "Year 2 grows by 0.1 × 220 = 22: 220 + 22 = 242."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12213,6 +13693,15 @@
             "The third part uses only the first and second numbers."
           ],
           "learned": "Test it with a dot product: 1 × (−6) + 2 × 6 + 2 × (−3) = 0. Zero means the new arrow really is at right angles to a.",
+          "example": {
+            "ask": "Find the length of (2, 3, 6), then (1, 0, 0) × (0, 1, 0).",
+            "steps": [
+              "Length: √(2² + 3² + 6²) = 7.",
+              "First part: 0 × 0 − 0 × 1 = 0. Second part: 0 × 0 − 1 × 0 = 0.",
+              "Third part: 1 × 1 − 0 × 0 = 1.",
+              "The cross product is (0, 0, 1). It points straight up from the other two."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12268,6 +13757,13 @@
             "Nudge only y, and leave x alone. That gives the y-slope."
           ],
           "learned": "The x-slope is 20 and the y-slope is 7. Here a small change in x matters almost three times as much as the same change in y.",
+          "example": {
+            "ask": "For f(x, y) = xy² at (3, 2), find both slopes.",
+            "steps": [
+              "Hold y still: the x-slope is y², which is 2 × 2 = 4.",
+              "Hold x still: the y-slope is 2xy, which is 2 × 3 × 2 = 12."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12324,6 +13820,14 @@
             "Print the total volume."
           ],
           "learned": "400 small columns added up to 9, the same as 2 × 4.5 from the exact method.",
+          "example": {
+            "ask": "Find the volume under z = xy for x from 0 to 1 and y from 0 to 4.",
+            "steps": [
+              "The x part: 1² ÷ 2 = 0.5.",
+              "The y part: 4² ÷ 2 = 8.",
+              "Multiply: 0.5 × 8 = 4."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12385,6 +13889,13 @@
             "Curl subtracts the two changes that make it turn."
           ],
           "learned": "Divergence 9 is positive, so the flow is spreading out here. Curl −2 is negative, so a paddle wheel would turn clockwise.",
+          "example": {
+            "ask": "For the field (x², xy) at the point (1, 4), find the divergence and the curl.",
+            "steps": [
+              "Divergence: the x-slope of x² is 2x, and the y-slope of xy is x. 2 × 1 + 1 = 3.",
+              "Curl: the x-slope of xy is y, and the y-slope of x² is 0. 4 − 0 = 4."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12450,6 +13961,13 @@
             "Print the work along the curve."
           ],
           "learned": "Two different routes took the same work, 6. That is what makes a force conservative.",
+          "example": {
+            "ask": "Find the work done by the force (y, x) from (1, 1) to (4, 5).",
+            "steps": [
+              "Only the ends matter, because this force is the slope of xy.",
+              "End minus start: 4 × 5 − 1 × 1 = 19."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12510,6 +14028,13 @@
             "Print the total from walking around the edge."
           ],
           "learned": "Both gave 8. Divide by 2 and you get 4, the area of the square, found using nothing but its corners.",
+          "example": {
+            "ask": "For the field (−y, x), find the trip around a 3 by 5 rectangle.",
+            "steps": [
+              "The area is 3 × 5 = 15.",
+              "The curl is 2 everywhere, so the trip is 2 × 15 = 30."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12566,6 +14091,14 @@
             "Print the total distance."
           ],
           "learned": "The three seconds covered 5, 12 and 13 meters, which adds up to 30.",
+          "example": {
+            "ask": "Speeds read once a second are 0, 6 and 8 meters per second. How far did it go?",
+            "steps": [
+              "First second: (0 + 6) ÷ 2 = 3 meters.",
+              "Next second: (6 + 8) ÷ 2 = 7 meters.",
+              "Altogether: 3 + 7 = 10 meters."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12620,6 +14153,14 @@
             "Run it backwards with a logarithm to find the time."
           ],
           "learned": "It lost about 44 degrees in the first 10 minutes, or 4.4 a minute. The next 5.75 degrees took 2.5 minutes, only 2.3 a minute.",
+          "example": {
+            "ask": "Tea starts at 80°C in a 20°C room with k = 0.1. How hot is it after 5 minutes?",
+            "steps": [
+              "It starts 80 − 20 = 60 degrees above the room.",
+              "e^(−0.1 × 5) is about 0.6065, so about 61% of that is left.",
+              "Temperature: 20 + 60 × 0.6065 = 56.39 degrees."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12675,6 +14216,14 @@
             "Print the height."
           ],
           "learned": "The height is exactly twice the radius, so the best can is as tall as it is wide. Real cans are often taller, because they are easier to hold and stack.",
+          "example": {
+            "ask": "Find the best radius and height for a 500 cm³ can.",
+            "steps": [
+              "r³ should be 500 ÷ (2 × 3.1416) ≈ 79.58.",
+              "The number that cubes to that is about 4.3, so the radius is about 4.3 cm.",
+              "The height is twice the radius: 2 × 4.3 = 8.6 cm."
+            ]
+          },
           "sources": [
             {
               "name": "Lamar University",
@@ -12733,6 +14282,14 @@
             "Turn that energy into speed with v = √(2 × energy / mass)."
           ],
           "learned": "The spring stored 1 joule and launched the ball at 10 m/s. Squeezing it twice as far would store four times the energy.",
+          "example": {
+            "ask": "A spring with k = 100 is squeezed 0.2 m and launches a 0.01 kg ball.",
+            "steps": [
+              "Energy: 0.5 × 100 × 0.2² = 2 joules.",
+              "Inside the square root: 2 × 2 ÷ 0.01 = 400.",
+              "Speed: √400 = 20 meters per second."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12789,6 +14346,13 @@
             "The area from 10 onward: the chance of waiting more than 10."
           ],
           "learned": "Most people, 63%, wait less than the average. A few very long waits pull the average up, and about 1 person in 7 waits more than twice as long.",
+          "example": {
+            "ask": "Waits average 10 minutes. What is the chance of waiting less than 5?",
+            "steps": [
+              "e^(−5/10) is about 0.6065. That is the chance of waiting longer.",
+              "The rest: 1 − 0.6065 = 0.3935, so about 39%."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",
@@ -12844,6 +14408,14 @@
             "Print the new population, rounded to 2 decimals."
           ],
           "learned": "Without the limit you would have reached 33.75 instead of 28.91. The brake is already working, and it gets stronger as P nears 100.",
+          "example": {
+            "ask": "With the same rule, start with P = 50. What is P after one year?",
+            "steps": [
+              "How much room is left: 1 − 50 ÷ 100 = 0.5.",
+              "Growth: 0.5 × 50 × 0.5 = 12.5.",
+              "New population: 50 + 12.5 = 62.5."
+            ]
+          },
           "sources": [
             {
               "name": "OpenStax, Rice University",

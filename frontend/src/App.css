@@ -2040,6 +2040,28 @@
   font-size: 13px;
   line-height: 1.45;
 }
+.worked-example {
+  margin: 8px 10px 12px;
+  padding: 10px 14px;
+  border-left: 3px solid #5a8fc4;
+  border-radius: 0 6px 6px 0;
+  background: #1d2733;
+  color: #d3dfea;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.worked-example p {
+  margin: 0 0 6px;
+  color: #f0f5fa;
+  font-weight: 600;
+}
+.worked-example ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.worked-example li {
+  padding: 2px 0;
+}
 .lesson-links {
   margin: 6px 10px 12px;
   padding: 0;
@@ -3996,6 +4018,9 @@
     font-size: 16px;
   }
   .code-result .learned {
+    font-size: 15px;
+  }
+  .m-guide .worked-example {
     font-size: 15px;
   }
   .m-guide .guide .why {
