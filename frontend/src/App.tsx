@@ -264,11 +264,6 @@ export default function App() {
     lessonLocale !== "en" &&
     (!lessonTranslation?.title || !lessonTranslation?.description);
   const displayLesson = { ...lesson, title: lessonTitle, description: lessonDescription };
-  const mathCodeSnippet =
-    lesson.kind === "math"
-      ? // Only what is left to type: the starter lines are already in the editor.
-        lesson.hints.join("\n")
-      : "";
   const starter = saved[lesson.id]?.sketch ?? lesson.codeTemplate.starter;
 
   // ---- Track organisation: phases belong to tracks; progress rolls up by track ----
@@ -293,6 +288,8 @@ export default function App() {
   const feedbackBaselineRef = useRef<Set<number> | null>(null);
   const feedbackRestoreRef = useRef(restoreCount);
   const feedbackPromptedRef = useRef(false);
+  const openLessonRef = useRef(lessonId);
+  openLessonRef.current = lessonId;
   useEffect(() => {
     if (feedbackBaselineRef.current === null || feedbackRestoreRef.current !== restoreCount) {
       feedbackRestoreRef.current = restoreCount;
@@ -311,7 +308,12 @@ export default function App() {
     if (isNew) {
       feedbackPromptedRef.current = true;
       // Let the learner enjoy the result before asking about it.
-      window.setTimeout(() => setFeedbackPrompt((n) => n + 1), 4000);
+      const finished = openLessonRef.current;
+      window.setTimeout(() => {
+        // Already on to the next lesson: do not interrupt, ask after a later one.
+        if (openLessonRef.current === finished) setFeedbackPrompt((n) => n + 1);
+        else feedbackPromptedRef.current = false;
+      }, 4000);
     }
   }, [completedIds, restoreCount]);
   const activeTrackInfo = data.tracks.find((t) => t.id === activeTrack);
@@ -1510,10 +1512,23 @@ export default function App() {
               {lesson.kind === "math" ? (
                 <>
                   <div className="panel-label">{subject} Guide</div>
-                  <h4>The idea</h4>
-                  <p className="why">
-                    {lesson.math?.theory ?? lessonDescription}
-                  </p>
+                  <h4>{lessonTitle}</h4>
+                  <h5>What it is</h5>
+                  <p className="why">{lessonDescription}</p>
+                  {lesson.math?.theory && (
+                    <>
+                      <h5>How it works</h5>
+                      <p className="why">{lesson.math.theory}</p>
+                    </>
+                  )}
+                  {lesson.math?.concept && (
+                    <>
+                      <h5>Why it works</h5>
+                      <p className="why">{lesson.math.concept.why}</p>
+                      <h5>Where it is used</h5>
+                      <p className="why">{lesson.math.concept.use}</p>
+                    </>
+                  )}
                   <h5>1. {isGuidedMath ? "Solve and choose your answer" : "Work it out"}</h5>
                   <p className={`math-problem${mathRunId ? " math-problem-result" : ""}`}>
                     {lesson.math?.problem ?? lessonDescription}
@@ -1585,9 +1600,14 @@ export default function App() {
                               The first lines are already in the editor. Type these below the last # line. (A line
                               that starts with # is only a note, so Python skips it.)
                             </p>
-                            <pre className="math-code-snippet">
-                              <code>{mathCodeSnippet}</code>
-                            </pre>
+                            <ol className="code-lines">
+                              {lesson.hints.map((hint, i) => (
+                                <li key={hint}>
+                                  <code>{hint}</code>
+                                  <span>{lesson.math?.concept?.lines[i]}</span>
+                                </li>
+                              ))}
+                            </ol>
                             <h5>3. Run it</h5>
                             <p className="why">
                               Your code does the same math. The result shows above your code.
@@ -1667,6 +1687,9 @@ export default function App() {
               {lesson.kind === "math" && mathFeedback && mathAnswerFeedback !== "invalid" && (
                 <div className={`code-result${mathCodeWorks ? " passed" : ""}`}>
                   {mathFeedback}
+                  {mathCodeWorks && lesson.math?.concept && (
+                    <p className="learned">{lesson.math.concept.learned}</p>
+                  )}
                   {isCompact && mathCodeWorks && nextLessonButton}
                 </div>
               )}
@@ -1740,6 +1763,9 @@ export default function App() {
                         {typedHints[i] ? "✓" : (HINT_LABELS[i] ?? "•")}
                       </span>
                       <code>{hint}</code>
+                      {i === nextHint && lesson.math?.concept && (
+                        <span className="line-meaning">{lesson.math.concept.lines[i]}</span>
+                      )}
                     </div>
                   ))
                 )}

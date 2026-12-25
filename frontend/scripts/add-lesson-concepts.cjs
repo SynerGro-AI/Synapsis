@@ -1,0 +1,488 @@
+// Idempotently add the teaching text to every math, calculus and science lesson.
+// Run last: the other authoring scripts rewrite these lessons without it.
+//
+// Each entry: why it works, where it is used, what each line to type does (one
+// per hint, in order), and what the learner's own result shows.
+const fs = require("fs");
+const path = require("path");
+
+const FE = path.join(__dirname, "..", "public", "data", "lessons.json");
+const BE = path.join(__dirname, "..", "..", "backend", "Synapsys.Api", "Data", "lessons.json");
+
+const concepts = {
+  // ---------- University mathematics ----------
+  713: {
+    why: "Think of each list as an arrow. When both arrows are big in the same positions, the products are big and the total is large. If they point in opposite directions the total is negative, and if they are at right angles it is exactly zero. So one number tells you how much two arrows agree.",
+    use: "Search engines and AI turn words into lists of numbers and use the dot product to find similar meanings. Video games use it to work out how brightly light hits a surface.",
+    lines: [
+      "Repeat once for each position. len(a) is 3, so i becomes 0, 1 and 2. Python counts from 0.",
+      "a[i] is the number at position i. Multiply the pair and add the result to the running total.",
+      "This starts at the left edge, so it runs once, after the loop has finished.",
+    ],
+    learned: "The most these two lists could ever score is about 56.5, so 56 means they point in almost the same direction.",
+  },
+  714: {
+    why: "Each new term is half of the gap that is left before 2. Adding half of what remains always gets you closer, but it always leaves something, so the total never reaches 2. That is what it means for an endless sum to have a limit.",
+    use: "The same idea gives the total effect of a repeated medicine dose, the value of payments that go on forever, and the way computers calculate sin and square roots.",
+    lines: [
+      "Repeat five times, once for each term.",
+      "Add the current term to the running total.",
+      "Print inside the loop, so you see the total after every step.",
+      "Make the next term half as big.",
+    ],
+    learned: "The gap to 2 went 1, 0.5, 0.25, 0.125, 0.0625. It halves every time, so you can get as close to 2 as you like.",
+  },
+  715: {
+    why: "Squaring multiplies a number by itself, so a bigger x is multiplied by something bigger. Each step up is larger than the one before: 1, then 3, 5, 7 and 9. Because the climb keeps growing, the graph curves upward instead of making a straight line.",
+    use: "Thrown balls, satellite dishes and car headlights all follow this shape. A car's stopping distance also grows with the square of its speed.",
+    lines: [
+      "Give x the values 0, 1, 2, 3, 4 and 5. range(6) stops before 6.",
+      "Work out x squared and print it. Each printed number becomes a dot on the graph.",
+    ],
+    learned: "When x doubled from 2 to 4, the result went from 4 to 16. Doubling the input makes a square four times bigger.",
+  },
+  716: {
+    why: "Zoom in far enough on a smooth curve and it looks like a straight line. A tiny step keeps you inside that nearly straight part, so rise over run gives the steepness right where you are standing. The smaller the step, the less the curve can bend in between.",
+    use: "Speed is the slope of distance. Phones, engines and self-driving cars measure slopes like this all the time to see how fast something is changing.",
+    lines: [
+      "Find how much the height changed over the tiny step, then divide by the size of the step.",
+      "Print the slope, rounded to 3 decimals.",
+    ],
+    learned: "You got 6.001, and the exact slope is 6. The extra 0.001 is the size of your step h. A smaller h would get closer.",
+  },
+  717: {
+    why: "Nobody has a simple formula for the area of a curved shape, but everyone knows the area of a rectangle. Cover the shape with thin rectangles and add them up. The gaps along the top are the only mistake, and they shrink as the rectangles get thinner.",
+    use: "This turns speed into distance, power into energy used, and rainfall readings into total rain.",
+    lines: [
+      "Visit the left edge of each strip: x is 0, 1, 2 and 3.",
+      "Add one rectangle: height x times x, width 1.",
+      "Print the area collected so far.",
+    ],
+    learned: "The total of 14 is below the true area of about 21.3, because each rectangle fits under the rising curve. Thinner rectangles would close that gap.",
+  },
+  718: {
+    why: "Simply adding up the distances from the mean always gives zero, because the highs cancel the lows. Squaring makes every distance positive so nothing cancels. It also makes far-away values count for more.",
+    use: "Factories use it to check that parts come out the same, investors use it to measure risk, and scientists use it to decide whether a result could be luck.",
+    lines: [
+      "Add the data and divide by how many values there are. This is the balance point.",
+      "Look at each value in the list, one at a time.",
+      "Find its distance from the mean, square it, and add it to the total.",
+      "Print the mean, then the average of the squared distances.",
+    ],
+    learned: "The mean and the variance both came out as 5, by coincidence. The square root of the variance is about 2.2, which is a typical distance from the mean.",
+  },
+  719: {
+    why: "You have 5 ways to pick the first item and 4 to pick the second, which makes 20. But picking A then B gives the same pair as B then A, so every pair was counted twice. Dividing by the number of orders removes the repeats.",
+    use: "It gives the odds in card games and lotteries, the number of games in a league, and how many combinations a tester has to try.",
+    lines: ["Divide 5! by 2! and 3!. The // sign divides and keeps a whole number."],
+    learned: "There are 10 pairs. Choosing 3 items out of 5 also gives 10, because picking 3 to keep is the same as picking 2 to leave behind.",
+  },
+  720: {
+    why: "A square can never be negative. So (x − 3)² is smallest when it is zero, and that happens only at x = 3. The + 2 lifts the whole curve, which makes 2 the lowest value it can reach.",
+    use: "Finding the lowest point is how delivery companies plan cheap routes and how AI learns: it adjusts itself until its error is as small as possible.",
+    lines: ["Try x = 1, 2, 3, 4 and 5. range(1, 6) stops before 6.", "Work out the function and print it."],
+    learned: "The numbers fall to 2 and then rise again in a mirror image: 6, 3, 2, 3, 6. The bottom of that valley is the minimum.",
+  },
+
+  // ---------- University science ----------
+  901: {
+    why: "Gravity pulls down but not sideways. So the sideways speed never changes, while the upward speed drops by 9.8 m/s every second until the ball falls back. The upward speed decides how long the ball is in the air, and the sideways speed decides how far it goes in that time.",
+    use: "Coaches, firefighters aiming hoses and engineers launching rockets all start with this model, then add air resistance.",
+    lines: [
+      "Use the distance formula. Multiplying the angle by 2 accounts for the trip up and the trip down.",
+      "Use the height formula, which depends only on the upward part of the speed.",
+    ],
+    learned: "At 45° the distance is exactly four times the height. Without air, 45° is also the angle that throws a ball the farthest over flat ground.",
+  },
+  902: {
+    why: "Lifting something stores energy in its height. As it falls, that energy is not lost, it turns into motion. A heavier object has more energy to give, but it also needs more energy to speed up. Those two effects cancel, which is why mass drops out.",
+    use: "Roller coasters, hydroelectric dams and pole vaulters all trade height for speed, or speed for height.",
+    lines: ["Check two moments: after falling 2.5 m, and after falling 5 m.", "Turn the height lost into speed with v = √(2gh)."],
+    learned: "Half way down it already has about 71% of its final speed, not 50%. Speed depends on the square root of the distance fallen.",
+  },
+  903: {
+    why: "Voltage pushes charge around the circuit and resistance holds it back. Side by side, both resistors feel the full 12 volts and each carries its own current. Opening a second path lets more charge through, just as opening a second checkout lets more people through a store.",
+    use: "Every home is wired this way. It is also why plugging in too many devices at once can trip a breaker: each one adds its own current.",
+    lines: [
+      "Add up how easily each path lets current through, then flip the answer back into a resistance.",
+      "Print the combined resistance.",
+      "Ohm's law: current is voltage divided by resistance.",
+    ],
+    learned: "Together they act like 2 Ω, less than either one alone. The 6 Ω path carries 2 amps and the 3 Ω path carries 4, which adds up to your 6.",
+  },
+  904: {
+    why: "Temperature measures how much energy the moving particles have. In a sealed container they cannot spread out, so hotter particles hit the walls harder and more often. Kelvin starts at absolute zero, where that motion is as low as it can go, so doubling kelvin really does double the energy.",
+    use: "It explains why tires gain pressure on a hot road, why spray cans must stay away from fire, and how car engines push their pistons.",
+    lines: ["Try both temperatures, given in kelvin.", "Rearrange PV = nRT to find the pressure."],
+    learned: "Twice the kelvin temperature gave twice the pressure. That only works in kelvin: going from 10 °C to 20 °C does not double anything.",
+  },
+  905: {
+    why: "Hydrogen ion concentrations run from about 1 down to 0.00000000000001. A logarithm counts the powers of ten, which turns that awkward range into a scale of roughly 0 to 14. The minus sign makes the numbers positive, so more acid means a lower pH.",
+    use: "Your blood has to stay very close to pH 7.4. Farmers, swimming pool owners and food makers all test pH.",
+    lines: ["Try both concentrations.", "Count the powers of ten with log10, then flip the sign."],
+    learned: "The first solution has 40 times more hydrogen ions than the second, yet the pH differs by only 1.6. Small steps on this scale are big changes.",
+  },
+  906: {
+    why: "Nobody can say when one particular atom will decay, but each has the same chance every year. In a huge crowd of atoms, that means the same fraction goes in every equal stretch of time. Half are gone after 5,730 years, then half of what is left, and so on.",
+    use: "It dates bones, wood and cloth. Doctors use the same math to work out how long a medicine or a scan tracer stays in the body.",
+    lines: [
+      "Divide the years by the half-life to count the halvings, then multiply by one half that many times.",
+      "Run it backwards: log2 finds how many halvings leave 80%, then turn that into years.",
+    ],
+    learned: "Two half-lives left a quarter, not zero. The first 20% took only 1,845 years to go, because decay is fastest when there is the most left.",
+  },
+  907: {
+    why: "Each child gets one copy of the gene from each parent. If a share q of all copies are the recessive kind, the chance of getting two is q × q. You can be a carrier in two ways, with the copy coming from either parent, which is where the 2 in 2pq comes from.",
+    use: "Doctors use it to estimate how many people carry an inherited condition, and biologists use it to spot when evolution is changing a population.",
+    lines: [
+      "The trait needs two copies, so q² is the share who show it. The square root gives q.",
+      "Every copy is one kind or the other, so the two shares add up to 1.",
+      "Print the share of the recessive gene.",
+      "Print the share of the other gene.",
+      "Print the carriers: one copy of each, which can happen in two ways.",
+    ],
+    learned: "Only 4% of people show the trait, but 32% carry it without knowing. For every person who shows it there are eight carriers.",
+  },
+  908: {
+    why: "A planet farther out has a longer path to travel. It also moves more slowly, because the Sun's pull gets weaker with distance. Those two effects multiply together, so the year grows faster than the distance does.",
+    use: "Engineers use it to place satellites. Astronomers use it to find how far planets are from other stars, just by timing them.",
+    lines: ["Try the distance of Mars, then of Jupiter.", "T² = a³ is the same as raising the distance to the power 1.5."],
+    learned: "Jupiter is about 5 times farther from the Sun than Earth, but its year is almost 12 times longer.",
+  },
+
+  // ---------- Precalculus ----------
+  1001: {
+    why: "A function is a set of steps done in order. To get back, you undo the last step first, like taking off your shoes before your socks. Each step needs an opposite: adding undoes subtracting, and dividing undoes multiplying.",
+    use: "Inverses turn Celsius back into Fahrenheit, unlock encrypted messages, and work out what you need to put in to get the result you want.",
+    lines: [
+      "Name the new function and its input.",
+      "Undo the steps in reverse: subtract 3 first, then divide by 2.",
+      "Run the function forwards.",
+      "Feed that result into the inverse to go back.",
+    ],
+    learned: "You started with 5, got 13, and came back to 5. Returning to the start is the test of a true inverse.",
+  },
+  1002: {
+    why: "A parabola is symmetrical, so its two roots sit the same distance on either side of the middle, −b / (2a). The square root part is that distance. That is why the formula has ±: go left for one root and right for the other.",
+    use: "It finds when a ball lands, where a business breaks even, and how long a braking car takes to stop.",
+    lines: [
+      "Work out the square root part. It measures how far apart the roots are.",
+      "Step left from the middle for the smaller root.",
+      "Step right from the middle for the larger root.",
+    ],
+    learned: "Check them: 2 × 2 − 5 × 2 + 6 = 0, and 3 × 3 − 5 × 3 + 6 = 0. Both really do make the function zero.",
+  },
+  1003: {
+    why: "Doubling adds more each time because there is more to double. An exponent counts how many doublings have happened. A logarithm turns that question around and asks how many doublings are needed, which is why the two undo each other.",
+    use: "They describe savings with interest, the spread of disease, the loudness of sound and the strength of earthquakes.",
+    lines: [
+      "Double 100 five times. ** means to the power of.",
+      "Find how many times bigger the target is, then ask how many doublings that takes.",
+      "Print the hours, rounded to 3 decimals.",
+    ],
+    learned: "6400 is 64 times the start, and 2 × 2 × 2 × 2 × 2 × 2 = 64. That is six doublings, so six hours.",
+  },
+  1004: {
+    why: "As a point goes around a circle, its height is set by the angle alone. It changes quickly when the point is moving straight up, at 0°, and barely at all near the top, at 90°. That uneven pace is what gives a sine wave its smooth, rounded shape.",
+    use: "Sound, radio, household electricity, tides and heartbeats are all described with sine waves.",
+    lines: [
+      "Go through the angles one at a time.",
+      "Convert degrees to radians, then find the height on the circle.",
+      "Round the height and print it.",
+    ],
+    learned: "Going from 0° to 30° already took you half way up. The last 60° added only the other half.",
+  },
+  1005: {
+    why: "n / (n + 1) is always 1 minus a small piece: 1 / (n + 1). As n gets larger that piece shrinks toward zero, so the whole thing closes in on 1. It never arrives, because the piece is never exactly zero.",
+    use: "Limits are how calculus deals with speed at a single instant, and how programmers tell which program stays fast when there is much more data.",
+    lines: ["Try four values of n, each larger than the last.", "Work out the term and print it."],
+    learned: "The distance to 1 went 0.5, 0.2, 0.1, 0.01. Name any tiny distance you like, and a large enough n will get closer than that.",
+  },
+  1006: {
+    why: "The sideways and upward steps between two points make the two short sides of a right triangle, and the straight line between them is the long side. The Pythagorean theorem then gives its length. The midpoint is simply the average position.",
+    use: "Maps, games and delivery apps use it to find what is closest. Phones use distances like these to work out where you are.",
+    lines: [
+      "Square the sideways and upward steps, add them, and take the square root.",
+      "Print the distance.",
+      "Average the x values, then average the y values.",
+    ],
+    learned: "The steps were 3 across and 4 up, which gives exactly 5. That 3-4-5 triangle has been used to mark out square corners for thousands of years.",
+  },
+
+  // ---------- Differential calculus ----------
+  1007: {
+    why: "x² − 4 is the same as (x − 2)(x + 2). Everywhere except x = 2 you can cancel the (x − 2), which leaves x + 2. The function has a single missing point, but the points around it still show clearly where it was heading.",
+    use: "Speed at one instant is distance divided by time when both are zero. Limits are what make that question possible to answer.",
+    lines: [
+      "Come close to 2 from below and from above, without ever using 2 itself.",
+      "Work out the fraction at that x.",
+      "Round it and print it.",
+    ],
+    learned: "3.9 and 3.99 came up from below, 4.01 and 4.1 came down from above. Both sides point to 4, so the limit is 4.",
+  },
+  1008: {
+    why: "Two points on a curve always give a line, and its slope is an average over the gap between them. As the gap closes, that average is taken over less and less, until it describes a single point. What it settles on is the derivative.",
+    use: "Any question that asks how fast something is changing right now is a derivative: speed, growth, cooling or profit.",
+    lines: [
+      "Try three gaps, each ten times smaller than the last.",
+      "Rise over run between the two points.",
+      "Round it and print it.",
+    ],
+    learned: "The slopes 7, 6.1 and 6.01 are each exactly 6 + h. Let h shrink to nothing and only 6 is left, which is 2x at x = 3.",
+  },
+  1009: {
+    why: "Picture x² as a square. Make each side a tiny bit longer and it grows along two edges, each x long, so its rate of growth is 2x. A cube grows across three faces, each x², which gives 3x². The power tells you how many sides are growing.",
+    use: "It is the rule used most in calculus. Engineers use it for motion and strength, and economists use it for cost and profit.",
+    lines: [
+      "Use the rule: x³ becomes 3x², and 4x becomes 4.",
+      "Check it by stepping a tiny bit to each side and measuring the slope.",
+      "Print the check, rounded to 3 decimals.",
+    ],
+    learned: "Both ways gave 8. The rule took one line and no tiny steps, which is why it is worth learning.",
+  },
+  1010: {
+    why: "Imagine two gears. If the first turns the second twice as fast, and the second turns a third three times as fast, the third turns six times as fast. Rates that pass through each other multiply, and nested functions work the same way.",
+    use: "An AI model is thousands of functions inside each other. Training it means using the chain rule to find how each part affected the mistake.",
+    lines: [
+      "Work out the inside first, 2x + 1.",
+      "The outside gives 3 × inside², and the inside changes at a rate of 2.",
+      "Check it with a tiny step to each side.",
+      "Print the check, rounded to 3 decimals.",
+    ],
+    learned: "Both ways gave 54. If you forget the inside's rate of 2, you get 27, which is the most common mistake with this rule.",
+  },
+  1011: {
+    why: "While the area is still growing, its slope is positive, and once it is shrinking, the slope is negative. To go from one to the other it has to pass through zero. So the best point is where the slope is zero: the top of the hill is flat.",
+    use: "Companies use it to set prices, engineers use it to save material, and navigation apps use the same idea to find the quickest route.",
+    lines: [
+      "Try every width from 1 to 19.",
+      "The two sides add up to 20, so the length is 20 − x. Multiply to get the area.",
+      "Is this the largest area so far?",
+      "If it is, remember the area.",
+      "Remember the width that gave it, too.",
+      "Print the winner once every width has been tried.",
+    ],
+    learned: "The best rectangle is 10 by 10, a square. For a fixed amount of fence, a square always holds more than any other rectangle.",
+  },
+  1012: {
+    why: "Velocity is how much the position changes each second, which is the slope of the height graph. Gravity takes away the same amount of velocity every second, so the velocity falls in a straight line even though the ball's height follows a curve.",
+    use: "Speedometers, airbag sensors and the step counter in your phone all depend on rates of change like this.",
+    lines: ["Check each second from 0 to 4.", "Work out the velocity at that moment and print it."],
+    learned: "Velocity reached 0 at 2 seconds. That is the top, where the ball stops for an instant. It then comes down as fast as it went up, 20 m/s.",
+  },
+
+  // ---------- Integral calculus ----------
+  1013: {
+    why: "Sliding a curve up or down does not change how steep it is anywhere. So a slope alone cannot tell you the height, and many curves share the same slope. One known point fixes the height and leaves only one curve.",
+    use: "It turns acceleration into speed and speed into position. That is how a submarine or spacecraft can track where it is without GPS.",
+    lines: ["Try x = 1, 2 and 3.", "Square x, then add the starting height C."],
+    learned: "The jumps between your answers, starting from 5, were 1, 3 and 5. They keep growing because the slope 2x keeps growing.",
+  },
+  1014: {
+    why: "Under a rising curve, a rectangle that uses the middle height is a little too tall on the left of its strip and a little too short on the right. Those two mistakes nearly cancel, so even a few rectangles come close.",
+    use: "Computers use sums like this whenever there is no exact formula: for the lift on a wing, the dose in a scan, or energy use over a day.",
+    lines: [
+      "Go through the 4 strips.",
+      "Find the x in the middle of this strip.",
+      "Add height times width to the area.",
+      "Print the estimate.",
+      "Print the exact answer from calculus to compare.",
+    ],
+    learned: "Four rectangles gave 21, within 2% of the exact 21.333. With 100 strips you could hardly tell them apart.",
+  },
+  1015: {
+    why: "Let the area grow as you slide to the right. At each moment you are adding a thin strip as tall as the curve, so the area grows at a rate equal to the curve's height. That means the area is a function whose slope is the curve, which is exactly what an antiderivative is.",
+    use: "This is the bridge between the two halves of calculus. It lets engineers find a total in one step instead of adding millions of pieces.",
+    lines: [
+      "Use the theorem: the value at the end minus the value at the start.",
+      "Now the slow way: go through 200 thin rectangles.",
+      "Find the middle of this rectangle, starting from x = 1.",
+      "Add its height, 2x, times its width.",
+      "Print the total to compare.",
+    ],
+    learned: "One subtraction gave the same 8 as adding 200 rectangles. That shortcut is why this theorem is called fundamental.",
+  },
+  1016: {
+    why: "Spot a function and its own derivative in the same problem, and the chain rule has been here before you. The 2x is there because x² + 1 changes at a rate of 2x. Calling the inside u absorbs that part and leaves a simple power.",
+    use: "It is the first method to try on a hard integral. Physics and probability problems are solved with it every day.",
+    lines: [
+      "u goes from 1 to 2, and the antiderivative of u² is u³ / 3.",
+      "Check it with 1000 thin rectangles.",
+      "Find the middle of this rectangle.",
+      "Add the original function's height times the width.",
+      "Print the check, rounded to 3 decimals.",
+    ],
+    learned: "Both ways gave 2.333, which is 7/3. Notice that the limits changed as well: x went from 0 to 1, but u went from 1 to 2.",
+  },
+  1017: {
+    why: "At each x, the gap between the curves is top minus bottom, and that gap is the height of a thin strip. Adding up the strips gives the space between. Anything below both curves cancels out in the subtraction.",
+    use: "It measures how unequal incomes are, how much two signals differ, and how much material is left after cutting out a curved shape.",
+    lines: [
+      "Go through 1000 thin strips.",
+      "Find the x in the middle of this strip.",
+      "Top minus bottom gives the height. Multiply by the width and add it.",
+      "Print the area, rounded to 4 decimals.",
+    ],
+    learned: "0.1667 is 1/6. The curves meet at x = 0 and x = 1, and those crossing points are what set the edges of the area.",
+  },
+  1018: {
+    why: "A rate tells you which way to go right now. Follow it for a short time, look again, and follow the new rate. This is how you would walk through fog, using only what you can see near your feet. Smaller steps mean you check your direction more often.",
+    use: "Weather forecasts, disease models and spacecraft paths are all worked out by taking millions of small steps like these.",
+    lines: [
+      "Take three steps, one for each year.",
+      "Add this year's growth: the rate times the length of the step.",
+      "Print the new size.",
+    ],
+    learned: "Your 337.5 is below the exact 448, because each step ignored the growth that happened during the year. Shorter steps would fix that.",
+  },
+
+  // ---------- Multivariable calculus ----------
+  1019: {
+    why: "Two arrows lie flat on one tilted surface, and only one line sticks straight out of it. The cross product finds that line. Its length is the area of the slanted box the two arrows make, so arrows that point the same way give zero.",
+    use: "It tells a mechanic how hard a wrench turns a bolt, and tells a game which way a wall is facing so it can be lit correctly.",
+    lines: [
+      "Square each part, add them, and take the square root to get the length.",
+      "The first part uses only the second and third numbers.",
+      "The second part uses only the third and first numbers.",
+      "The third part uses only the first and second numbers.",
+    ],
+    learned: "Test it with a dot product: 1 × (−6) + 2 × 6 + 2 × (−3) = 0. Zero means the new arrow really is at right angles to a.",
+  },
+  1020: {
+    why: "Picture standing on a hill. How steep it is depends on which way you walk. Partial derivatives measure the steepness going exactly east and exactly north. Together, those two numbers are enough to work out the slope in any direction.",
+    use: "They answer questions like how much sales would change if only the price changed. AI training calculates millions of them at once.",
+    lines: [
+      "Nudge only x, and leave y alone. Rise over run gives the x-slope.",
+      "Nudge only y, and leave x alone. That gives the y-slope.",
+    ],
+    learned: "The x-slope is 20 and the y-slope is 7. Here a small change in x matters almost three times as much as the same change in y.",
+  },
+  1021: {
+    why: "Under a curve you add thin rectangles. Under a surface you add thin columns, each standing on a small square of floor. You need two directions to cover a floor, so you need two loops, one inside the other.",
+    use: "It gives the water in a lake from depth readings, the total rain over a region, and the mass of an object that is thicker in some places.",
+    lines: [
+      "Go across the floor in the x direction.",
+      "For each x, go all the way along the y direction.",
+      "Find the middle of this square in x.",
+      "Find the middle of this square in y.",
+      "Add one column: its height, x times y, times the area of its base.",
+      "Print the total volume.",
+    ],
+    learned: "400 small columns added up to 9, the same as 2 × 4.5 from the exact method.",
+  },
+  1022: {
+    why: "Imagine a tiny box in flowing water. If more flows out than in, the flow is spreading, and divergence is positive. Now imagine a tiny paddle wheel. If the water is faster on one side it turns, and curl measures how much.",
+    use: "Weather maps use both to find rising air and spinning storms. The laws of electricity and magnetism are written with them.",
+    lines: [
+      "How P changes as you move in x.",
+      "How P changes as you move in y.",
+      "How Q changes as you move in x.",
+      "How Q changes as you move in y.",
+      "Divergence adds the two changes that point outward.",
+      "Curl subtracts the two changes that make it turn.",
+    ],
+    learned: "Divergence 9 is positive, so the flow is spreading out here. Curl −2 is negative, so a paddle wheel would turn clockwise.",
+  },
+  1023: {
+    why: "Work is force times distance in the direction you move. On a curved route the direction keeps changing, so you add up many tiny straight steps. For a force that comes from the slope of a height, any route between two points climbs the same total height.",
+    use: "It is why climbing a mountain takes the same energy against gravity by the steep path or the winding one.",
+    lines: [
+      "Split the trip into 1000 tiny steps.",
+      "t runs from 0 at the start to 1 at the end.",
+      "On the straight line x = 2t and y = 3t. Add force times step.",
+      "On the curve x = 2t and y = 3t². Add force times step again.",
+      "Print the work along the straight line.",
+      "Print the work along the curve.",
+    ],
+    learned: "Two different routes took the same work, 6. That is what makes a force conservative.",
+  },
+  1024: {
+    why: "Fill the shape with tiny whirlpools that all turn the same way. Where two of them touch, they move in opposite directions and cancel. Only the outer edges have no neighbor to cancel them, so all the spin inside shows up on the boundary.",
+    use: "Surveyors and map software find the area of land from its corners this way. A tool called a planimeter does it by tracing the outline.",
+    lines: [
+      "The inside: a curl of 2 times an area of 2 × 2.",
+      "Visit each of the four corners.",
+      "Find the next corner. The % sign wraps the last corner back to the first.",
+      "Add this side's share, using the two corners at its ends.",
+      "Print the total from walking around the edge.",
+    ],
+    learned: "Both gave 8. Divide by 2 and you get 4, the area of the square, found using nothing but its corners.",
+  },
+
+  // ---------- Applied calculus ----------
+  1025: {
+    why: "Distance is speed times time, but the speed kept changing. Between two readings a few moments apart, it probably changed smoothly, so the average of the two is a fair guess. More readings make the guess better.",
+    use: "Fitness watches, electricity meters and flight recorders all turn a list of readings into a total like this.",
+    lines: [
+      "Go through each pair of neighbors. Four readings make three pairs.",
+      "Add the average of the two readings. Each gap lasts one second.",
+      "Print the total distance.",
+    ],
+    learned: "The three seconds covered 5, 12 and 13 meters, which adds up to 30.",
+  },
+  1026: {
+    why: "Heat moves faster when the difference in temperature is bigger. Hot coffee in a cool room loses heat quickly, but as it nears room temperature there is less difference to drive it. So the cooling slows down and never quite finishes.",
+    use: "Investigators use it to estimate a time of death, cooks use it for food safety, and engineers use it to keep computers cool.",
+    lines: [
+      "Shrink the starting difference by e to the power −kt, then add the room temperature back.",
+      "Run it backwards with a logarithm to find the time.",
+    ],
+    learned: "It lost about 44 degrees in the first 10 minutes, or 4.4 a minute. The next 5.75 degrees took 2.5 minutes, only 2.3 a minute.",
+  },
+  1027: {
+    why: "A tall, thin can uses a lot of metal on its side. A short, wide one uses a lot on its top and bottom. Somewhere between them, making it wider starts to cost as much as it saves. That turning point is where the derivative is zero.",
+    use: "Package designers do this to save millions of dollars in material. The same method shapes pipes, tanks and boxes.",
+    lines: [
+      "Solve r³ = 1000 / (2π). The power 1/3 is a cube root.",
+      "Work out the height that makes the volume 1000.",
+      "Print the radius.",
+      "Print the height.",
+    ],
+    learned: "The height is exactly twice the radius, so the best can is as tall as it is wide. Real cans are often taller, because they are easier to hold and stack.",
+  },
+  1028: {
+    why: "The force starts at zero and grows as you squeeze, so you cannot just multiply force by distance. Add up many tiny pushes instead. The force graph is a triangle, and the area of a triangle is half its base times its height, which is where the ½ comes from.",
+    use: "Car suspensions, trampolines, wind-up toys and archery bows all store energy this way.",
+    lines: [
+      "Split the squeeze into 100 tiny distances.",
+      "Go through each small piece.",
+      "Add force times distance. The force is k times how far it is already squeezed.",
+      "Print the stored energy.",
+      "Turn that energy into speed with v = √(2 × energy / mass).",
+    ],
+    learned: "The spring stored 1 joule and launched the ball at 10 m/s. Squeezing it twice as far would store four times the energy.",
+  },
+  1029: {
+    why: "The chance of waiting exactly 5 minutes, to the last split second, is zero, so we ask about a range instead. The chance of landing in a range is the area under the curve there. All the possibilities together have an area of 1, which is why you can subtract from 1.",
+    use: "Call centers use it to decide how many people to hire, and engineers use it to predict when parts will fail.",
+    lines: [
+      "The area from 0 to 5: the chance of waiting less than 5 minutes.",
+      "The area from 10 onward: the chance of waiting more than 10.",
+    ],
+    learned: "Most people, 63%, wait less than the average. A few very long waits pull the average up, and about 1 person in 7 waits more than twice as long.",
+  },
+  1030: {
+    why: "A small group has plenty of room, so it grows in proportion to its size. As it fills the space, the part in brackets shrinks and slows it down. Growth is fastest at half the limit, where there are many to multiply and still plenty of room.",
+    use: "It describes yeast in bread, fish in a lake, the spread of a rumor, and how a new product sells.",
+    lines: [
+      "Take three steps, one for each year.",
+      "Add this year's growth, reduced by how full the space already is.",
+      "Print the new population, rounded to 2 decimals.",
+    ],
+    learned: "Without the limit you would have reached 33.75 instead of 28.91. The brake is already working, and it gets stronger as P nears 100.",
+  },
+};
+
+const data = JSON.parse(fs.readFileSync(BE, "utf8"));
+const lessons = data.lessons.filter((lesson) => lesson.kind === "math");
+for (const lesson of lessons) {
+  const concept = concepts[lesson.id];
+  if (!concept) throw new Error(`Lesson ${lesson.id} "${lesson.title}" has no teaching text`);
+  if (concept.lines.length !== lesson.hints.length)
+    throw new Error(`Lesson ${lesson.id} has ${lesson.hints.length} lines to type but ${concept.lines.length} explanations`);
+  lesson.math.concept = concept;
+}
+const serialized = JSON.stringify(data, null, 2) + "\n";
+fs.writeFileSync(FE, serialized);
+fs.writeFileSync(BE, serialized);
+console.log(`Added teaching text to ${lessons.length} math, calculus and science lessons.`);

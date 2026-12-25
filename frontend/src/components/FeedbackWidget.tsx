@@ -40,6 +40,16 @@ export default function FeedbackWidget({ context, promptSignal = 0, promptMessag
     }
   }
 
+  // An unanswered prompt should not follow the learner and cover the next lesson.
+  const [seenContext, setSeenContext] = useState(context);
+  if (context !== seenContext) {
+    setSeenContext(context);
+    if (prompted && open && (status === "sent" || (!rating && !comment.trim()))) {
+      setOpen(false);
+      setPrompted(false);
+    }
+  }
+
   function resetForm() {
     setRating(0);
     setHover(0);

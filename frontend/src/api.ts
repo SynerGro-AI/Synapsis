@@ -70,6 +70,8 @@ export interface Lesson {
     problem: string;
     /** The numbers a correct program prints; the learner's real output is checked against them. */
     expected?: number[];
+    /** Teaching text: why it works, where it is used, each typed line, and the result. */
+    concept?: { why: string; use: string; lines: string[]; learned: string };
     answer?: number[];
     choices?: { label: string; values: number[] }[];
     visual?: {

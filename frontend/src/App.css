@@ -1974,6 +1974,57 @@
   color: #b9f0b9;
   font-weight: 700;
 }
+.code-result .learned {
+  margin: 5px 0 0;
+  color: #dcebdc;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.code-lines {
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.code-lines li {
+  padding: 8px 12px;
+  border: 1px solid #3d4652;
+  border-bottom: 0;
+  background: #111820;
+}
+.code-lines li:first-child {
+  border-radius: 6px 6px 0 0;
+}
+.code-lines li:last-child {
+  border-bottom: 1px solid #3d4652;
+  border-radius: 0 0 6px 6px;
+}
+.code-lines code {
+  display: block;
+  overflow-x: auto;
+  color: #c8e6c9;
+  font: 12px/1.6 "Cascadia Code", Consolas, monospace;
+  white-space: pre;
+}
+.code-lines span {
+  display: block;
+  color: #b9c2cc;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.hint .line-meaning {
+  flex-basis: 100%;
+  padding-left: 22px;
+  color: #e6d3ac;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hint:has(.line-meaning) {
+  flex-wrap: wrap;
+}
+.hint:has(.line-meaning) code {
+  flex: 1;
+  min-width: 0;
+}
 .code-result ~ .python-indent-note,
 .code-result.passed ~ .hints {
   display: none;
@@ -3872,6 +3923,13 @@
   }
   .code-result .math-answer-feedback {
     font-size: 16px;
+  }
+  .code-result .learned {
+    font-size: 15px;
+  }
+  .m-guide .guide .why {
+    font-size: 15px;
+    line-height: 1.55;
   }
   .code-result .next-lesson {
     display: block;

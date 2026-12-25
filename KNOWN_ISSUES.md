@@ -45,6 +45,12 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **Math, calculus and science lessons gave a rule but did not teach it.** All 46
+  now explain what the idea is, how and why it works, where it is used, what each
+  line of code does, and what the result means. The text lives in
+  `frontend/scripts/add-lesson-concepts.cjs`, which must run last.
+- **The rating pop-up could cover the next lesson.** It now closes when the
+  learner moves on, and does not open if they already have.
 - **Running math code sent phone users to another tab to see if it worked.** Run
   now stays in the code window and marks the lesson there. Working code is enough
   to finish; the learner's own answer is optional.
