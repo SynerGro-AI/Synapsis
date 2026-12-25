@@ -710,14 +710,15 @@
       "name": "University: Scientific Foundations",
       "range": "27-34",
       "concepts": [
-        "Experimental methods",
-        "Advanced biology",
-        "Advanced chemistry",
-        "Classical and modern physics",
-        "Earth and climate systems",
-        "Scientific computing"
+        "Motion",
+        "Energy",
+        "Electric circuits",
+        "Gases",
+        "Acids and bases",
+        "Radioactive dating",
+        "Population genetics",
+        "Planetary orbits"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "science_9_12"
       ]
@@ -779,14 +780,13 @@
       "name": "Multivariable Calculus",
       "range": "19-24",
       "concepts": [
-        "Vectors and 3D geometry",
+        "Vectors in 3D",
         "Partial derivatives",
-        "Multiple integrals",
-        "Vector fields",
-        "Line and surface integrals",
-        "Green, Stokes, and divergence theorems"
+        "Double integrals",
+        "Divergence and curl",
+        "Line integrals",
+        "Green's theorem"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "calculus_integral"
       ]
@@ -797,14 +797,13 @@
       "name": "Calculus in Models & Applications",
       "range": "25-30",
       "concepts": [
-        "Numerical approximation",
-        "Differential equation models",
-        "Optimization in context",
-        "Physics applications",
-        "Probability applications",
-        "Computational exploration"
+        "Working with real data",
+        "Cooling",
+        "Design optimization",
+        "Energy and motion",
+        "Probability",
+        "Population growth"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "calculus_integral"
       ]
@@ -9673,6 +9672,283 @@
       }
     },
     {
+      "id": 901,
+      "phase": "science_university",
+      "title": "Where Will the Ball Land?",
+      "description": "A thrown ball moves sideways at a steady speed while gravity pulls it down. Those two simple motions together make its curved path.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Launched at speed v and angle θ, a ball lands v² · sin(2θ) / g away and rises to v² · sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
+        "problem": "A ball leaves the ground at 20 m/s and 45°. How far does it travel, and how high does it go, in meters? Round to 2 decimals: ____, ____",
+        "expected": [
+          40.82,
+          10.2
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nv = 20\ng = 9.8\nangle = math.radians(45)\n# Print the distance, then the greatest height.\n"
+      },
+      "hints": [
+        "print(round(v ** 2 * math.sin(2 * angle) / g, 2))",
+        "print(round(v ** 2 * math.sin(angle) ** 2 / (2 * g), 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 902,
+      "phase": "science_university",
+      "title": "Energy Never Disappears",
+      "description": "A falling object trades height for speed, but its total energy stays the same. That one rule answers questions that would be hard any other way.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Stored energy mgh becomes motion energy ½mv². Setting them equal gives v = √(2gh). The mass cancels out, so without air a hammer and a feather land together. Astronauts showed this on the Moon in 1971.",
+        "problem": "Something is dropped from 5 meters. Find its speed after falling half way, then as it reaches the ground, in m/s. Round to 2 decimals: ____, ____",
+        "expected": [
+          7,
+          9.9
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\ng = 9.8\n# Print the speed after falling 2.5 m, then after falling 5 m.\n"
+      },
+      "hints": [
+        "for fallen in [2.5, 5]:",
+        "    print(round(math.sqrt(2 * g * fallen), 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 903,
+      "phase": "science_university",
+      "title": "Two Paths for Current",
+      "description": "Add a second resistor beside the first and more current flows, not less. The electricity now has two ways to go.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For resistors side by side, 1/R = 1/R₁ + 1/R₂, so the total is always smaller than either one. Ohm's law then gives the current: I = V / R. Homes are wired this way so each lamp works on its own.",
+        "problem": "A 12 volt battery feeds a 6 Ω and a 3 Ω resistor side by side. Find the total resistance in ohms, then the total current in amps: ____, ____",
+        "expected": [
+          2,
+          6
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "volts = 12\nr1 = 6\nr2 = 3\n# Print the combined resistance, then the current.\n"
+      },
+      "hints": [
+        "total = 1 / (1 / r1 + 1 / r2)",
+        "print(round(total, 3))",
+        "print(round(volts / total, 3))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 904,
+      "phase": "science_university",
+      "title": "Heat a Sealed Container",
+      "description": "Gas particles hit the walls of their container, and that is pressure. Warm the gas and they hit harder and more often.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The ideal gas law is PV = nRT. With P in atmospheres and V in liters, R is 0.08206. T must be in kelvin, which is °C + 273.15. If the volume cannot change, doubling the kelvin temperature doubles the pressure.",
+        "problem": "One mole of gas is sealed in 22.4 liters. Find its pressure at 273.15 K, then at 546.3 K, in atmospheres. Round to 2 decimals: ____, ____",
+        "expected": [
+          1,
+          2
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "n = 1\nR = 0.08206\nvolume = 22.4\n# Print the pressure at 273.15 K, then at 546.3 K.\n"
+      },
+      "hints": [
+        "for kelvin in [273.15, 546.3]:",
+        "    print(round(n * R * kelvin / volume, 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 905,
+      "phase": "science_university",
+      "title": "What pH Really Measures",
+      "description": "The pH scale squeezes an enormous range of acid strengths into small numbers. Each step down means ten times more acid.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "pH = −log₁₀(hydrogen ion concentration in moles per liter). A concentration of 0.001 is 10⁻³, so its pH is 3. Because the scale is logarithmic, pH 3 is ten times more acidic than pH 4.",
+        "problem": "Find the pH when the hydrogen ion concentration is 0.001, then when it is 0.000025. Round to 2 decimals: ____, ____",
+        "expected": [
+          3,
+          4.6
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\n# Print the pH for 0.001, then for 0.000025.\n"
+      },
+      "hints": [
+        "for ions in [0.001, 0.000025]:",
+        "    print(round(-math.log10(ions), 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 906,
+      "phase": "science_university",
+      "title": "Read the Age of a Fossil",
+      "description": "Living things keep taking in carbon-14. When they die, it slowly decays like a clock that has just been started.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Half of any carbon-14 is gone after 5730 years, so the fraction left is 0.5^(years / 5730). Working backwards, years = 5730 · log₂(1 / fraction). The method works up to about 50,000 years, after which too little is left to measure.",
+        "problem": "What fraction of the carbon-14 is left after 11,460 years? And how many years old is a sample with 80% left, to the nearest year? ____, ____",
+        "expected": [
+          0.25,
+          1845
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nhalf_life = 5730\n# Print the fraction after 11460 years, then the age with 0.8 left.\n"
+      },
+      "hints": [
+        "print(0.5 ** (11460 / half_life))",
+        "print(round(half_life * math.log2(1 / 0.8)))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 907,
+      "phase": "science_university",
+      "title": "Hidden Genes in a Population",
+      "description": "Many more people carry a gene than show it. The Hardy-Weinberg rule estimates how many carriers there are.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Suppose a recessive trait needs two copies of a gene. If its share of the gene pool is q, then q² of people show it. With p = 1 − q, the carriers are 2pq. This assumes a large population that mates at random with no natural selection.",
+        "problem": "A recessive trait appears in 4% of a population. Find q, then p, then the fraction who are carriers. Round to 2 decimals: ____, ____, ____",
+        "expected": [
+          0.2,
+          0.8,
+          0.32
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nshow_trait = 0.04\n# Print q, then p, then the fraction of carriers.\n"
+      },
+      "hints": [
+        "q = math.sqrt(show_trait)",
+        "p = 1 - q",
+        "print(round(q, 2))",
+        "print(round(p, 2))",
+        "print(round(2 * p * q, 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 908,
+      "phase": "science_university",
+      "title": "How Long Is a Year on Mars?",
+      "description": "Planets farther from the Sun take much longer to go around it. Kepler published the exact pattern in 1619, before anyone could explain it.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Kepler's third law says T² = a³, where T is in Earth years and a is the average distance from the Sun in astronomical units (Earth is 1). So T = a^1.5. Newton later showed that gravity is the reason.",
+        "problem": "Mars is 1.524 units from the Sun and Jupiter is 5.203. Find the length of each planet's year in Earth years, rounded to 2 decimals: ____, ____",
+        "expected": [
+          1.88,
+          11.87
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the year length for Mars, then for Jupiter.\n"
+      },
+      "hints": [
+        "for distance in [1.524, 5.203]:",
+        "    print(round(distance ** 1.5, 2))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
       "id": 1001,
       "phase": "calculus_precalc",
       "title": "Functions and Their Inverses",
@@ -10318,6 +10594,439 @@
         "for year in range(3):",
         "    y = y + 0.5 * y * step",
         "    print(y)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1019,
+      "phase": "calculus_multivariable",
+      "title": "Vectors in Three Dimensions",
+      "description": "The cross product takes two vectors and builds a third one that points at right angles to both. Engineers use it for turning forces, and games use it to light surfaces.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The length of (a₁, a₂, a₃) is √(a₁² + a₂² + a₃²). The cross product a × b is (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁). Each part leaves out its own direction.",
+        "problem": "For a = (1, 2, 2) and b = (2, 1, −2), find the length of a, then the three parts of a × b: ____, ____, ____, ____",
+        "expected": [
+          3,
+          -6,
+          6,
+          -3
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\na = [1, 2, 2]\nb = [2, 1, -2]\n# Print the length of a, then the three parts of a x b.\n"
+      },
+      "hints": [
+        "print(math.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2))",
+        "print(a[1] * b[2] - a[2] * b[1])",
+        "print(a[2] * b[0] - a[0] * b[2])",
+        "print(a[0] * b[1] - a[1] * b[0])"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1020,
+      "phase": "calculus_multivariable",
+      "title": "Change One Thing at a Time",
+      "description": "When a result depends on two inputs, a partial derivative measures the effect of changing just one of them while the other stays still.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For f(x, y) = x²y + 3y, treat y as a fixed number to get the x-slope: 2xy. Treat x as fixed to get the y-slope: x² + 3. Nudging one input at a time checks both.",
+        "problem": "For f(x, y) = x²y + 3y at (2, 5), find the x-slope and then the y-slope: ____, ____",
+        "expected": [
+          20,
+          7
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def f(x, y):\n    return x * x * y + 3 * y\n\nx = 2\ny = 5\nh = 0.001\n# Nudge x, then nudge y. Round each slope to 3 decimals.\n"
+      },
+      "hints": [
+        "print(round((f(x + h, y) - f(x - h, y)) / (2 * h), 3))",
+        "print(round((f(x, y + h) - f(x, y - h)) / (2 * h), 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1021,
+      "phase": "calculus_multivariable",
+      "title": "Volume Under a Surface",
+      "description": "A double integral adds up thin columns standing on a grid. The total is the volume between the floor and a surface.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "To integrate xy over x from 0 to 2 and y from 0 to 3, do one direction at a time. The x part gives 2²/2 = 2 and the y part gives 3²/2 = 4.5. Because the function is a product, multiply them.",
+        "problem": "Find the volume under z = xy for x from 0 to 2 and y from 0 to 3. Round to 3 decimals: ____",
+        "expected": [
+          9
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "n = 20\ndx = 2 / n\ndy = 3 / n\nvolume = 0\n# Add height * dx * dy for every square of the grid.\n"
+      },
+      "hints": [
+        "for i in range(n):",
+        "    for j in range(n):",
+        "        x = (i + 0.5) * dx",
+        "        y = (j + 0.5) * dy",
+        "        volume = volume + x * y * dx * dy",
+        "print(round(volume, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1022,
+      "phase": "calculus_multivariable",
+      "title": "Spreading and Spinning",
+      "description": "A vector field gives every point an arrow, like wind on a weather map. Divergence measures how much the flow spreads out, and curl measures how much it spins.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For a field (P, Q), divergence is the x-slope of P plus the y-slope of Q. Curl is the x-slope of Q minus the y-slope of P. With P = xy and Q = y², divergence is y + 2y and curl is 0 − x.",
+        "problem": "For the field (xy, y²) at the point (2, 3), find the divergence and then the curl: ____, ____",
+        "expected": [
+          9,
+          -2
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def P(x, y):\n    return x * y\n\ndef Q(x, y):\n    return y * y\n\nx = 2\ny = 3\nh = 0.001\n# Print the divergence, then the curl, rounded to 3 decimals.\n"
+      },
+      "hints": [
+        "Px = (P(x + h, y) - P(x - h, y)) / (2 * h)",
+        "Py = (P(x, y + h) - P(x, y - h)) / (2 * h)",
+        "Qx = (Q(x + h, y) - Q(x - h, y)) / (2 * h)",
+        "Qy = (Q(x, y + h) - Q(x, y - h)) / (2 * h)",
+        "print(round(Px + Qy, 3))",
+        "print(round(Qx - Py, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1023,
+      "phase": "calculus_multivariable",
+      "title": "Work Along a Path",
+      "description": "A line integral adds up a force along the route you travel. For some forces, the route makes no difference at all.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The force (y, x) is the slope of the function xy, so the work from (0, 0) to (2, 3) depends only on the ends: 2 · 3 − 0 = 6. Forces like this, including gravity, are called conservative.",
+        "problem": "Find the work done by the force (y, x) from (0, 0) to (2, 3) along a straight line, then along the curve y = 3t² with x = 2t. Round to 3 decimals: ____, ____",
+        "expected": [
+          6,
+          6
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "n = 1000\ndt = 1 / n\nline = 0\ncurve = 0\n# At each step add (force x * step x) + (force y * step y).\n"
+      },
+      "hints": [
+        "for i in range(n):",
+        "    t = (i + 0.5) * dt",
+        "    line = line + (3 * t * 2 + 2 * t * 3) * dt",
+        "    curve = curve + (3 * t * t * 2 + 2 * t * 6 * t) * dt",
+        "print(round(line, 3))",
+        "print(round(curve, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1024,
+      "phase": "calculus_multivariable",
+      "title": "Green's Theorem",
+      "description": "Walk around the edge of a shape and you can learn what is inside it. Surveyors use this idea to find the area of land from its corners.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Green's theorem says the trip around the boundary equals the total curl inside. The field (−y, x) has curl 2 everywhere, so the trip equals twice the area. Along each straight side it adds x₁y₂ − x₂y₁.",
+        "problem": "For the field (−y, x) and a square with sides of length 2, find curl times area. Then add up the four sides: ____, ____",
+        "expected": [
+          8,
+          8
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "xs = [0, 2, 2, 0]\nys = [0, 0, 2, 2]\ntotal = 0\n# Print curl * area, then the sum around the four sides.\n"
+      },
+      "hints": [
+        "print(2 * 2 * 2)",
+        "for i in range(4):",
+        "    j = (i + 1) % 4",
+        "    total = total + xs[i] * ys[j] - xs[j] * ys[i]",
+        "print(total)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1025,
+      "phase": "calculus_applications",
+      "title": "Distance from a Speedometer",
+      "description": "Real data comes as readings, not formulas. The trapezoid rule turns a list of speeds into the distance travelled.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Between two readings, use their average. Speeds of 0 and 10 average 5, so one second at that pace covers 5 meters. Adding every average times its time step estimates the area under the speed curve.",
+        "problem": "A car's speed is read once a second: 0, 10, 14 and 12 meters per second. About how far does it travel? ____",
+        "expected": [
+          30
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "speeds = [0, 10, 14, 12]\ndistance = 0\n# Add the average of each pair of neighbouring readings.\n"
+      },
+      "hints": [
+        "for i in range(len(speeds) - 1):",
+        "    distance = distance + (speeds[i] + speeds[i + 1]) / 2",
+        "print(distance)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1026,
+      "phase": "calculus_applications",
+      "title": "How Fast Does Coffee Cool?",
+      "description": "Hot things cool quickly at first and then more slowly. One differential equation describes coffee, engines and even forensic science.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Cooling is proportional to the difference from the room, so T(t) = room + (start − room) · e^(−kt). To find when it reaches a target, solve for t: t = ln((start − room) / (target − room)) / k.",
+        "problem": "Coffee starts at 90°C in a 20°C room with k = 0.1 per minute. Find its temperature after 10 minutes, then the minutes until it reaches 40°C. Round to 2 decimals: ____, ____",
+        "expected": [
+          45.75,
+          12.53
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nroom = 20\nstart = 90\nk = 0.1\n# Print the temperature at 10 minutes, then the time to reach 40.\n"
+      },
+      "hints": [
+        "print(round(room + (start - room) * math.exp(-k * 10), 2))",
+        "print(round(math.log((start - room) / (40 - room)) / k, 2))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1027,
+      "phase": "calculus_applications",
+      "title": "Design a Can with Less Metal",
+      "description": "Which shape of can holds the most using the least metal? Setting a derivative to zero gives the answer.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A can holding 1000 cm³ has surface area 2πr² + 2000/r. Its derivative, 4πr − 2000/r², is zero when r³ = 1000 / (2π). At that radius the height comes out exactly twice the radius.",
+        "problem": "Find the best radius and height, in centimeters, for a 1000 cm³ can. Round to 2 decimals: ____, ____",
+        "expected": [
+          5.42,
+          10.84
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nvolume = 1000\n# Solve for the radius, then use it to find the height.\n"
+      },
+      "hints": [
+        "r = (volume / (2 * math.pi)) ** (1 / 3)",
+        "h = volume / (math.pi * r ** 2)",
+        "print(round(r, 2))",
+        "print(round(h, 2))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1028,
+      "phase": "calculus_applications",
+      "title": "Launch a Ball with a Spring",
+      "description": "A spring pushes harder the more you squeeze it. Integrate that changing force to find the energy it stores and the speed it gives a ball.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The force is kx, so the stored energy is the integral of kx, which is ½kx². When the spring lets go, that energy becomes motion: ½mv². Solving for speed gives v = √(2 · energy / m).",
+        "problem": "A spring with k = 200 is squeezed 0.1 m, then launches a 0.02 kg ball. Find the energy in joules and the speed in meters per second: ____, ____",
+        "expected": [
+          1,
+          10
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nk = 200\nsqueeze = 0.1\nmass = 0.02\nn = 100\nenergy = 0\n# Add force * distance in 100 small steps, then find the speed.\n"
+      },
+      "hints": [
+        "dx = squeeze / n",
+        "for i in range(n):",
+        "    energy = energy + k * (i + 0.5) * dx * dx",
+        "print(round(energy, 3))",
+        "print(round(math.sqrt(2 * energy / mass), 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1029,
+      "phase": "calculus_applications",
+      "title": "The Chance of a Long Wait",
+      "description": "When outcomes can be any number, probability becomes area under a curve. Calculus tells you how likely a long wait really is.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "If waits average 5 minutes, a common model is the curve (1/5)e^(−t/5). Its integral from 0 to T is 1 − e^(−T/5), the chance of waiting less than T. The chance of waiting longer is what is left: e^(−T/5).",
+        "problem": "Waits average 5 minutes. Find the chance of waiting less than 5 minutes, then the chance of waiting more than 10. Round to 3 decimals: ____, ____",
+        "expected": [
+          0.632,
+          0.135
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\naverage = 5\n# Print P(less than 5), then P(more than 10).\n"
+      },
+      "hints": [
+        "print(round(1 - math.exp(-5 / average), 3))",
+        "print(round(math.exp(-10 / average), 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1030,
+      "phase": "calculus_applications",
+      "title": "Capstone: Growth with a Limit",
+      "description": "Nothing grows forever. The logistic model starts out like exponential growth, then slows as space and food run out.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The rate is 0.5 · P · (1 − P / 100). When P is small the bracket is close to 1 and growth is fast. As P nears 100 the bracket nears 0 and growth stops. Euler's method steps the population forward one year at a time.",
+        "problem": "Start with P = 10. Take three one-year steps and find P after each one, rounded to 2 decimals: ____, ____, ____",
+        "expected": [
+          14.5,
+          20.7,
+          28.91
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "P = 10\nlimit = 100\n# Take three Euler steps, printing P after each one.\n"
+      },
+      "hints": [
+        "for year in range(3):",
+        "    P = P + 0.5 * P * (1 - P / limit)",
+        "    print(round(P, 2))"
       ],
       "output": {
         "initial": "Run your calculus program to see the result.",

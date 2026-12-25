@@ -244,6 +244,7 @@ export default function App() {
 
   const lesson = data.lessons.find((l) => l.id === lessonId) ?? data.lessons[0];
   const isGuidedMath = lesson.kind === "math" && lesson.phase === "math_k2";
+  const subject = lesson.phase.startsWith("science_") ? "Science" : "Math";
   const lessonTranslation = lesson.translations?.[lessonLocale];
   const lessonTitle = lessonTranslation?.title ?? lesson.title;
   const lessonDescription = lessonTranslation?.description ?? lesson.description;
@@ -329,6 +330,13 @@ export default function App() {
         .map((trackLesson, index) => [trackLesson.id, index + 1]),
     );
   }, [activeTrack, trackLessons]);
+  // Show the numbers learners actually see, not the roadmap's planned positions.
+  const phaseRange = (phase: { id: string; range: string }) => {
+    const numbers = trackLessons.flatMap((l) => (l.phase === phase.id ? (courseLessonNumbers.get(l.id) ?? []) : []));
+    if (!numbers.length) return phase.range;
+    const [first, last] = [Math.min(...numbers), Math.max(...numbers)];
+    return first === last ? String(first) : `${first}-${last}`;
+  };
   const displayedLessonNumber = courseLessonNumbers.get(lesson.id) ?? lesson.id;
 
   const selectTrack = (id: string) => {
@@ -1047,7 +1055,7 @@ export default function App() {
               sidebarPhases.map((phase) => (
                 <div key={phase.id}>
                   <div className="phase-header">
-                    {phase.name} ({phase.range})
+                    {phase.name} ({phaseRange(phase)})
                   </div>
                   <ul>
                     {data.lessons
@@ -1255,7 +1263,7 @@ export default function App() {
               {lesson.kind === "math" ? (
                 <>
                   <div className="panel-label">
-                    {isGuidedMath ? "Math activity" : "Math workspace"}
+                    {isGuidedMath ? "Math activity" : `${subject} workspace`}
                   </div>
                   {isGuidedMath ? (
                     <div className="kindergarten-math-board">
@@ -1410,7 +1418,7 @@ export default function App() {
             <div className="guide">
               {lesson.kind === "math" ? (
                 <>
-                  <div className="panel-label">Math Guide</div>
+                  <div className="panel-label">{subject} Guide</div>
                   <h4>Lesson theory</h4>
                   <p className="why">
                     {lesson.math?.theory ?? lessonDescription}
@@ -1560,7 +1568,7 @@ export default function App() {
               <div className="panel-label editor-bar">
                 <span>
                   {lesson.kind === "math"
-                    ? "Code IDE — Math with Python"
+                    ? `Code IDE — ${subject} with Python`
                     : lesson.kind === "python"
                       ? "Code IDE — Python (RPi.GPIO)"
                     : lesson.kind === "serial"

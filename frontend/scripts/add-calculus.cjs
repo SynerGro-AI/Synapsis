@@ -1,4 +1,4 @@
-// Idempotently publish single-variable Calculus (lessons 1001-1018).
+// Idempotently publish Calculus (lessons 1001-1030).
 // Run after add-math-k2-pilot.cjs, which resets the calculus roadmap phases.
 const fs = require("fs");
 const path = require("path");
@@ -20,14 +20,20 @@ const phases = {
     range: "13-18",
     concepts: ["Antiderivatives", "Definite integrals", "Fundamental Theorem of Calculus", "Substitution", "Area between curves", "Differential equations"],
   },
-  calculus_multivariable: { range: "19-24" },
-  calculus_applications: { range: "25-30" },
+  calculus_multivariable: {
+    range: "19-24",
+    concepts: ["Vectors in 3D", "Partial derivatives", "Double integrals", "Divergence and curl", "Line integrals", "Green's theorem"],
+  },
+  calculus_applications: {
+    range: "25-30",
+    concepts: ["Working with real data", "Cooling", "Design optimization", "Energy and motion", "Probability", "Population growth"],
+  },
 };
 for (const [id, changes] of Object.entries(phases)) {
   const phase = data.phases.find((item) => item.id === id);
   if (!phase) throw new Error(`Missing phase ${id}`);
   Object.assign(phase, changes);
-  if (changes.concepts) delete phase.status;
+  delete phase.status;
 }
 
 const credit =
@@ -215,6 +221,126 @@ const lessons = [
     starter: "y = 100\nstep = 1\n# Take three Euler steps, printing y after each one.\n",
     hints: ["for year in range(3):", "    y = y + 0.5 * y * step", "    print(y)"],
   },
+  {
+    phase: "calculus_multivariable",
+    title: "Vectors in Three Dimensions",
+    description: "The cross product takes two vectors and builds a third one that points at right angles to both. Engineers use it for turning forces, and games use it to light surfaces.",
+    theory: "The length of (a₁, a₂, a₃) is √(a₁² + a₂² + a₃²). The cross product a × b is (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁). Each part leaves out its own direction.",
+    problem: "For a = (1, 2, 2) and b = (2, 1, −2), find the length of a, then the three parts of a × b: ____, ____, ____, ____",
+    expected: [3, -6, 6, -3],
+    starter: "import math\na = [1, 2, 2]\nb = [2, 1, -2]\n# Print the length of a, then the three parts of a x b.\n",
+    hints: ["print(math.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2))", "print(a[1] * b[2] - a[2] * b[1])", "print(a[2] * b[0] - a[0] * b[2])", "print(a[0] * b[1] - a[1] * b[0])"],
+  },
+  {
+    phase: "calculus_multivariable",
+    title: "Change One Thing at a Time",
+    description: "When a result depends on two inputs, a partial derivative measures the effect of changing just one of them while the other stays still.",
+    theory: "For f(x, y) = x²y + 3y, treat y as a fixed number to get the x-slope: 2xy. Treat x as fixed to get the y-slope: x² + 3. Nudging one input at a time checks both.",
+    problem: "For f(x, y) = x²y + 3y at (2, 5), find the x-slope and then the y-slope: ____, ____",
+    expected: [20, 7],
+    starter: "def f(x, y):\n    return x * x * y + 3 * y\n\nx = 2\ny = 5\nh = 0.001\n# Nudge x, then nudge y. Round each slope to 3 decimals.\n",
+    hints: ["print(round((f(x + h, y) - f(x - h, y)) / (2 * h), 3))", "print(round((f(x, y + h) - f(x, y - h)) / (2 * h), 3))"],
+  },
+  {
+    phase: "calculus_multivariable",
+    title: "Volume Under a Surface",
+    description: "A double integral adds up thin columns standing on a grid. The total is the volume between the floor and a surface.",
+    theory: "To integrate xy over x from 0 to 2 and y from 0 to 3, do one direction at a time. The x part gives 2²/2 = 2 and the y part gives 3²/2 = 4.5. Because the function is a product, multiply them.",
+    problem: "Find the volume under z = xy for x from 0 to 2 and y from 0 to 3. Round to 3 decimals: ____",
+    expected: [9],
+    starter: "n = 20\ndx = 2 / n\ndy = 3 / n\nvolume = 0\n# Add height * dx * dy for every square of the grid.\n",
+    hints: ["for i in range(n):", "    for j in range(n):", "        x = (i + 0.5) * dx", "        y = (j + 0.5) * dy", "        volume = volume + x * y * dx * dy", "print(round(volume, 3))"],
+  },
+  {
+    phase: "calculus_multivariable",
+    title: "Spreading and Spinning",
+    description: "A vector field gives every point an arrow, like wind on a weather map. Divergence measures how much the flow spreads out, and curl measures how much it spins.",
+    theory: "For a field (P, Q), divergence is the x-slope of P plus the y-slope of Q. Curl is the x-slope of Q minus the y-slope of P. With P = xy and Q = y², divergence is y + 2y and curl is 0 − x.",
+    problem: "For the field (xy, y²) at the point (2, 3), find the divergence and then the curl: ____, ____",
+    expected: [9, -2],
+    starter: "def P(x, y):\n    return x * y\n\ndef Q(x, y):\n    return y * y\n\nx = 2\ny = 3\nh = 0.001\n# Print the divergence, then the curl, rounded to 3 decimals.\n",
+    hints: ["Px = (P(x + h, y) - P(x - h, y)) / (2 * h)", "Py = (P(x, y + h) - P(x, y - h)) / (2 * h)", "Qx = (Q(x + h, y) - Q(x - h, y)) / (2 * h)", "Qy = (Q(x, y + h) - Q(x, y - h)) / (2 * h)", "print(round(Px + Qy, 3))", "print(round(Qx - Py, 3))"],
+  },
+  {
+    phase: "calculus_multivariable",
+    title: "Work Along a Path",
+    description: "A line integral adds up a force along the route you travel. For some forces, the route makes no difference at all.",
+    theory: "The force (y, x) is the slope of the function xy, so the work from (0, 0) to (2, 3) depends only on the ends: 2 · 3 − 0 = 6. Forces like this, including gravity, are called conservative.",
+    problem: "Find the work done by the force (y, x) from (0, 0) to (2, 3) along a straight line, then along the curve y = 3t² with x = 2t. Round to 3 decimals: ____, ____",
+    expected: [6, 6],
+    starter: "n = 1000\ndt = 1 / n\nline = 0\ncurve = 0\n# At each step add (force x * step x) + (force y * step y).\n",
+    hints: ["for i in range(n):", "    t = (i + 0.5) * dt", "    line = line + (3 * t * 2 + 2 * t * 3) * dt", "    curve = curve + (3 * t * t * 2 + 2 * t * 6 * t) * dt", "print(round(line, 3))", "print(round(curve, 3))"],
+  },
+  {
+    phase: "calculus_multivariable",
+    title: "Green's Theorem",
+    description: "Walk around the edge of a shape and you can learn what is inside it. Surveyors use this idea to find the area of land from its corners.",
+    theory: "Green's theorem says the trip around the boundary equals the total curl inside. The field (−y, x) has curl 2 everywhere, so the trip equals twice the area. Along each straight side it adds x₁y₂ − x₂y₁.",
+    problem: "For the field (−y, x) and a square with sides of length 2, find curl times area. Then add up the four sides: ____, ____",
+    expected: [8, 8],
+    starter: "xs = [0, 2, 2, 0]\nys = [0, 0, 2, 2]\ntotal = 0\n# Print curl * area, then the sum around the four sides.\n",
+    hints: ["print(2 * 2 * 2)", "for i in range(4):", "    j = (i + 1) % 4", "    total = total + xs[i] * ys[j] - xs[j] * ys[i]", "print(total)"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "Distance from a Speedometer",
+    description: "Real data comes as readings, not formulas. The trapezoid rule turns a list of speeds into the distance travelled.",
+    theory: "Between two readings, use their average. Speeds of 0 and 10 average 5, so one second at that pace covers 5 meters. Adding every average times its time step estimates the area under the speed curve.",
+    problem: "A car's speed is read once a second: 0, 10, 14 and 12 meters per second. About how far does it travel? ____",
+    expected: [30],
+    starter: "speeds = [0, 10, 14, 12]\ndistance = 0\n# Add the average of each pair of neighbouring readings.\n",
+    hints: ["for i in range(len(speeds) - 1):", "    distance = distance + (speeds[i] + speeds[i + 1]) / 2", "print(distance)"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "How Fast Does Coffee Cool?",
+    description: "Hot things cool quickly at first and then more slowly. One differential equation describes coffee, engines and even forensic science.",
+    theory: "Cooling is proportional to the difference from the room, so T(t) = room + (start − room) · e^(−kt). To find when it reaches a target, solve for t: t = ln((start − room) / (target − room)) / k.",
+    problem: "Coffee starts at 90°C in a 20°C room with k = 0.1 per minute. Find its temperature after 10 minutes, then the minutes until it reaches 40°C. Round to 2 decimals: ____, ____",
+    expected: [45.75, 12.53],
+    starter: "import math\nroom = 20\nstart = 90\nk = 0.1\n# Print the temperature at 10 minutes, then the time to reach 40.\n",
+    hints: ["print(round(room + (start - room) * math.exp(-k * 10), 2))", "print(round(math.log((start - room) / (40 - room)) / k, 2))"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "Design a Can with Less Metal",
+    description: "Which shape of can holds the most using the least metal? Setting a derivative to zero gives the answer.",
+    theory: "A can holding 1000 cm³ has surface area 2πr² + 2000/r. Its derivative, 4πr − 2000/r², is zero when r³ = 1000 / (2π). At that radius the height comes out exactly twice the radius.",
+    problem: "Find the best radius and height, in centimeters, for a 1000 cm³ can. Round to 2 decimals: ____, ____",
+    expected: [5.42, 10.84],
+    starter: "import math\nvolume = 1000\n# Solve for the radius, then use it to find the height.\n",
+    hints: ["r = (volume / (2 * math.pi)) ** (1 / 3)", "h = volume / (math.pi * r ** 2)", "print(round(r, 2))", "print(round(h, 2))"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "Launch a Ball with a Spring",
+    description: "A spring pushes harder the more you squeeze it. Integrate that changing force to find the energy it stores and the speed it gives a ball.",
+    theory: "The force is kx, so the stored energy is the integral of kx, which is ½kx². When the spring lets go, that energy becomes motion: ½mv². Solving for speed gives v = √(2 · energy / m).",
+    problem: "A spring with k = 200 is squeezed 0.1 m, then launches a 0.02 kg ball. Find the energy in joules and the speed in meters per second: ____, ____",
+    expected: [1, 10],
+    starter: "import math\nk = 200\nsqueeze = 0.1\nmass = 0.02\nn = 100\nenergy = 0\n# Add force * distance in 100 small steps, then find the speed.\n",
+    hints: ["dx = squeeze / n", "for i in range(n):", "    energy = energy + k * (i + 0.5) * dx * dx", "print(round(energy, 3))", "print(round(math.sqrt(2 * energy / mass), 3))"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "The Chance of a Long Wait",
+    description: "When outcomes can be any number, probability becomes area under a curve. Calculus tells you how likely a long wait really is.",
+    theory: "If waits average 5 minutes, a common model is the curve (1/5)e^(−t/5). Its integral from 0 to T is 1 − e^(−T/5), the chance of waiting less than T. The chance of waiting longer is what is left: e^(−T/5).",
+    problem: "Waits average 5 minutes. Find the chance of waiting less than 5 minutes, then the chance of waiting more than 10. Round to 3 decimals: ____, ____",
+    expected: [0.632, 0.135],
+    starter: "import math\naverage = 5\n# Print P(less than 5), then P(more than 10).\n",
+    hints: ["print(round(1 - math.exp(-5 / average), 3))", "print(round(math.exp(-10 / average), 3))"],
+  },
+  {
+    phase: "calculus_applications",
+    title: "Capstone: Growth with a Limit",
+    description: "Nothing grows forever. The logistic model starts out like exponential growth, then slows as space and food run out.",
+    theory: "The rate is 0.5 · P · (1 − P / 100). When P is small the bracket is close to 1 and growth is fast. As P nears 100 the bracket nears 0 and growth stops. Euler's method steps the population forward one year at a time.",
+    problem: "Start with P = 10. Take three one-year steps and find P after each one, rounded to 2 decimals: ____, ____, ____",
+    expected: [14.5, 20.7, 28.91],
+    starter: "P = 10\nlimit = 100\n# Take three Euler steps, printing P after each one.\n",
+    hints: ["for year in range(3):", "    P = P + 0.5 * P * (1 - P / limit)", "    print(round(P, 2))"],
+  },
 ].map(({ phase, title, description, theory, problem, expected, starter, hints }, index) => {
   if (problem.split("____").length - 1 !== expected.length) throw new Error(`Blank count mismatch in "${title}"`);
   return {
@@ -233,9 +359,9 @@ const lessons = [
   };
 });
 
-data.lessons = [...data.lessons.filter((item) => item.id < 1001 || item.id > 1018), ...lessons].sort((a, b) => a.id - b.id);
+data.lessons = [...data.lessons.filter((item) => item.id < 1001 || item.id > 1030), ...lessons].sort((a, b) => a.id - b.id);
 
 const serialized = JSON.stringify(data, null, 2) + "\n";
 fs.writeFileSync(FE, serialized);
 fs.writeFileSync(BE, serialized);
-console.log(`Published Calculus lessons 1001-1018; catalog now has ${data.lessons.length} lessons.`);
+console.log(`Published Calculus lessons 1001-1030; catalog now has ${data.lessons.length} lessons.`);
