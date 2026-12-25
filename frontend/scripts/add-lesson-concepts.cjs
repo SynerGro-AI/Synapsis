@@ -10,6 +10,146 @@ const FE = path.join(__dirname, "..", "public", "data", "lessons.json");
 const BE = path.join(__dirname, "..", "..", "backend", "Synapsys.Api", "Data", "lessons.json");
 
 const concepts = {
+  // ---------- Grades 6-8 ----------
+  601: {
+    why: "The boxes hold different amounts, so their prices alone cannot tell you which is cheaper. Dividing shares the price out equally over every ounce. Now both numbers describe the same thing, one ounce, and you can compare them.",
+    use: "Many stores print the unit price on the shelf label. The same idea, an amount for one of something, gives you miles per hour and pay per hour.",
+    lines: [
+      "Divide the small box's price by its ounces and show the answer.",
+      "Do the same for the big box.",
+    ],
+    learned: "One ounce costs 25 cents in the small box and 20 cents in the big box. The big box is the better buy, even though you pay $1 more for it. Bigger is not always cheaper, so it is worth checking.",
+  },
+  602: {
+    why: "3 ÷ 2 is 1.5, so every cup of blue needs 1.5 cups of yellow. That number stays the same however much you make, and that is why the color stays the same too. If you added 2 extra cups of each instead, the mix would change and so would the green.",
+    use: "Cooks use ratios to make a recipe bigger, and maps use them to turn inches into miles.",
+    lines: [
+      "Give blue the values 2, 4, 6 and 8, one at a time.",
+      "Work out the yellow for this amount of blue and print it. Each number becomes a dot on the graph.",
+    ],
+    learned: "The dots make a straight line, and each step adds 3. When the blue doubled from 4 to 8, the yellow doubled too, from 6 to 12.",
+  },
+  603: {
+    why: "Think of the $40 as four $10 bills. 25% is 25 out of 100, which is the same as 1 out of 4, so you keep one of the four bills. The rule price × percent ÷ 100 does the same thing for any price and any percent.",
+    use: "Sales, tips, sales tax, test scores and the battery level on a phone are all percents.",
+    lines: [
+      "Find 25% of the price and store it under the name discount.",
+      "Show how much you save.",
+      "Take the discount away from the price and show what is left to pay.",
+    ],
+    learned: "You save $10 and pay $30. A second 25% off would not take off another $10. It would be 25% of $30, which is $7.50, because the percent is always taken from the price you have now.",
+  },
+  604: {
+    why: "Picture a thermometer. Zero is just a mark that you pass on the way. Starting at −6, the first 6 degrees of the rise bring you to 0, and the other 4 take you above it.",
+    use: "Negative numbers show temperatures below zero, places below sea level, and money that is owed.",
+    lines: [
+      "Go through the three changes: none, up 10, then down 7.",
+      "Add this change to the temperature. Adding −7 makes it go down.",
+      "Show the new temperature. The spaces keep this line inside the loop, so it runs all three times.",
+    ],
+    learned: "Falling 7 is the same as adding −7. From 4, the first 4 degrees take you down to 0, and the other 3 take you to −3. You can see the line cross zero on the graph.",
+  },
+  605: {
+    why: "Long division leaves a remainder at every step. If the remainder reaches 0, the decimal stops. If you get a remainder you have already seen, the same digits start over and repeat forever. With 1 ÷ 3 the remainder is 1 every time, so you get 3 after 3 after 3.",
+    use: "If three people split $10, each pays $3.33 and one cent is left over. Computers also have to cut off decimals that never end, which is why tiny rounding errors sometimes show up.",
+    lines: [
+      "Divide 3 by 8. This decimal stops, so it needs no rounding.",
+      "Divide 1 by 3 and keep 3 digits after the point.",
+      "Divide 2 by 11 and keep 3 digits after the point.",
+    ],
+    learned: "3/8 is exactly 0.375. The other two were cut short: 1/3 is really 0.333333… and 2/11 is 0.181818…, with the 18 repeating. A fraction made of whole numbers always does one of these two things: it stops, or it repeats.",
+  },
+  606: {
+    why: "3 × 4 is short for 4 + 4 + 4, so 2 + 3 × 4 means 2 + 4 + 4 + 4, which is 14. If everyone picked their own order, the same line would mean different things to different people. Brackets let you say \"do this part first\".",
+    use: "Spreadsheets and programming languages follow this order. Some simple calculators do not. They just work through the buttons in the order you press them.",
+    lines: [
+      "Multiply first, then add.",
+      "The brackets make the adding go first.",
+      "The power goes first: 3 × 3. Then multiply by 2.",
+    ],
+    learned: "The first two lines use the same numbers, but the brackets changed 14 into 20. In the last line, 3 × 3 is 9, and 2 × 9 is 18. It is not 6 × 6, which would be 36.",
+  },
+  607: {
+    why: "Think of an equation as a balanced scale. If you do the same thing to both sides, it stays balanced. Taking 4 from both sides leaves 3x = 15, and dividing both sides by 3 leaves x = 5.",
+    use: "This works any time you know the result but not one of the parts. If a $4 delivery fee and 3 equal lunches cost $19, each lunch costs $5.",
+    lines: [
+      "Undo the + 4 first, then undo the × 3. The brackets make the subtracting go first.",
+      "Show x.",
+      "Put x back into 3x + 4. If it gives 19, your answer is right.",
+    ],
+    learned: "x is 5, and putting it back gives 19, so it is right. You can check any equation this way, without an answer key.",
+  },
+  608: {
+    why: "Each extra mile adds the same $2, so every step along the graph climbs by the same amount. Equal steps make a straight line. A higher price per mile would make a steeper line, and a higher starting fee would lift the whole line up.",
+    use: "Phone plans, plumbers and gyms often charge this way: a fixed amount, plus so much for each one you use.",
+    lines: [
+      "Give miles the values 0, 1, 2, 3, 4 and 5. range(6) stops before 6.",
+      "Work out the fare and print it. Each fare becomes a dot on the graph.",
+    ],
+    learned: "The line starts at 3, not 0, because you pay $3 before the taxi moves. Then it climbs 2 for every mile, so the slope is 2.",
+  },
+  609: {
+    why: "Every point on a line is one possible bill: visits across, dollars up. The point where two lines cross is on both of them, so there the visits match and the cost matches. Plan A starts $12 higher, but plan B climbs $4 more on every visit, so it catches up after 12 ÷ 4 = 3 visits.",
+    use: "Businesses use the same picture to find the break-even point, where the money coming in matches the money going out.",
+    lines: [
+      "def starts a new rule. This one is called plan_a, and x is the number of visits.",
+      "Plan A costs $12 to join, plus $2 for each visit.",
+      "Start a second rule, called plan_b.",
+      "Plan B costs $6 for each visit.",
+      "Send both rules to the drawing code above. No spaces at the start of this line.",
+    ],
+    learned: "The lines cross at 3 visits, where both plans cost $18. For fewer visits the orange line, plan B, is lower, so it is cheaper. For more visits the blue line, plan A, is cheaper.",
+  },
+  610: {
+    why: "Cut a circle into many thin slices and lay them side by side, pointing up, then down, then up. They almost make a rectangle. Its height is the radius, and its width is half the distance around the circle, which is π × radius. So the area is π × radius × radius.",
+    use: "It tells you how much paint a round table needs, how much water fits in a pipe, and which pizza to order.",
+    lines: [
+      "Try a radius of 5, then a radius of 10.",
+      "Work out π × radius × radius, round it to 1 decimal place, and print it.",
+    ],
+    learned: "The big pizza is only twice as wide, but it has 4 times as much pizza. It grew 2 times across and 2 times up, and 2 × 2 is 4. So two 10-inch pizzas are only half as much as one 20-inch pizza.",
+  },
+  611: {
+    why: "Draw a square on each side of the triangle. The two smaller squares together have exactly the same area as the biggest one. So take the 5 × 5 square away from the 13 × 13 square, and what is left is the square on the pole. Its square root is the height.",
+    use: "Builders use it to make square corners, and maps and games use it to find the straight-line distance between two points.",
+    lines: [
+      "Square the wire, take away the ground squared, then take the square root.",
+      "Draw from the bottom of the pole to the wire's end, up the wire to the top, and back down the pole.",
+      "Show the drawing.",
+      "Print the height.",
+    ],
+    learned: "The pole is exactly 12 feet tall. Check it: 5² is 25 and 12² is 144. Together they make 169, which is 13².",
+  },
+  612: {
+    why: "After a quarter turn to the left, \"across\" points up, so the old x becomes the new y. What used to be \"up\" now points left. Left is the negative direction, so the old y becomes −y. Every corner follows the same rule, so the shape keeps its size.",
+    use: "Video games, animation and drawing apps turn pictures this way, by moving every corner with a rule.",
+    lines: [
+      "def starts a new rule. This one is called move, and a corner's x and y go into it.",
+      "Hand back the new corner: −y across, x up.",
+      "Send the rule to the drawing code above. No spaces at the start of this line.",
+    ],
+    learned: "The corner (4, 1) landed on (−1, 4). The orange triangle is the same size as the blue one, only turned around the white dot at (0, 0). Now change the rule to return -x, y for a mirror image, or return x + 3, y to slide it.",
+  },
+  613: {
+    why: "The mean uses the size of every number, so one very long walk pulls it up. The median only cares about who is in the middle. If the 28 became 100, the median would still be 3.",
+    use: "Reports about pay often give the median, because a few very high earners would pull the mean up and make a typical person look richer.",
+    lines: [
+      "Add all the times, divide by how many there are, and print the mean.",
+      "Make a new list with the times in order, smallest first.",
+      "Print the middle one. Python counts from 0, so [2] is the third of the five.",
+    ],
+    learned: "The mean is 8 minutes, but four of the five friends walk 4 minutes or less. The median, 3, describes them better. When someone says \"average\", ask which one they mean.",
+  },
+  614: {
+    why: "Only 1 + 1 makes 2, so a total of 2 is rare. But 7 works with every number on the first die: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 and 6 + 1. The more ways there are to make a total, the more often it turns up.",
+    use: "Board game designers count this way to see which rolls players will get most often. Counting the ways something can happen is the starting point for working out its chance.",
+    lines: [
+      "Give total the values 5, 6, 7, 8 and 9. range(5, 10) stops before 10.",
+      "Count the ways to make this total and print the number.",
+    ],
+    learned: "7 is at the top with 6 ways out of 36, which is 1 roll in every 6 on average. Now change the numbers to range(2, 13) and run it again to see the whole mountain.",
+  },
+  // ---------- Living Equations ----------
   722: {
     why: "Every point on the curve answers one question: for this x, what is y? The computer asks that 121 times and joins the answers. When x is small, −4 × x is the stronger part and pulls the curve one way. When x is large, x × x × x takes over and pulls it the other way, so the curve bends twice.",
     use: "Engineers draw equations to see where something breaks even, runs out or reaches its highest point. Those answers are often easier to spot on a curve than in the equation.",
@@ -495,6 +635,62 @@ const concepts = {
 
 // Published sources each lesson was checked against on 2026-12-25, shown to learners.
 const sources = {
+  601: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Unit_price"],
+  ],
+  602: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Ratio"],
+  ],
+  603: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Percentage"],
+  ],
+  604: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/3-2-add-integers"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Negative_number"],
+  ],
+  605: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/5-3-decimals-and-fractions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Repeating_decimal"],
+  ],
+  606: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Order_of_operations"],
+  ],
+  607: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/8-3-solve-equations-with-variables-and-constants-on-both-sides"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Equation_solving"],
+  ],
+  608: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/11-4-understand-slope-of-a-line"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Slope"],
+  ],
+  609: [
+    ["OpenStax, Rice University", "https://openstax.org/books/elementary-algebra-2e/pages/5-1-solve-systems-of-equations-by-graphing"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/System_of_linear_equations"],
+  ],
+  610: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Area_of_a_circle"],
+  ],
+  611: [
+    ["OpenStax, Rice University", "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Pythagorean_theorem"],
+  ],
+  612: [
+    ["OpenStax, Rice University", "https://openstax.org/books/contemporary-mathematics/pages/10-5-tessellations"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Rotation_matrix"],
+  ],
+  613: [
+    ["OpenStax, Rice University", "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Median"],
+  ],
+  614: [
+    ["OpenStax, Rice University", "https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Probability"],
+  ],
   722: [
     ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/5-3-graphs-of-polynomial-functions"],
     ["Wikipedia", "https://en.wikipedia.org/wiki/Cubic_function"],

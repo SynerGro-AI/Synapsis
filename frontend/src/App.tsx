@@ -1195,7 +1195,8 @@ export default function App() {
                 {roadmapPhases.map((phase) => (
                   <article key={phase.id}>
                     <strong>{phase.name}</strong>
-                    <span>{phase.range}</span>
+                    {/* Planned positions would clash with the numbers of the open lessons. */}
+                    {courseLessonNumbers.size === 0 && <span>{phase.range}</span>}
                     <p>{phase.concepts.join(" · ")}</p>
                     {phase.prerequisites?.length ? (
                       <small>

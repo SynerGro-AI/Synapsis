@@ -494,10 +494,6 @@
         "Linear relationships",
         "Geometry and transformations",
         "Statistics and probability"
-      ],
-      "status": "coming-soon",
-      "prerequisites": [
-        "math_3_5"
       ]
     },
     {
@@ -8207,6 +8203,783 @@
       "output": {
         "initial": "Camera: waiting",
         "status": "Run the complete pixel-based response loop..."
+      }
+    },
+    {
+      "id": 601,
+      "phase": "math_6_8",
+      "title": "Which Is the Better Buy?",
+      "description": "Two boxes, two sizes, two prices. To compare them fairly, work out what one ounce costs in each. That is called the unit price.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Divide the price by the number of ounces, and you get the cost of 1 ounce. The box with the lower unit price gives you more for your money. In code, / means divide, and print shows the answer on the screen.",
+        "problem": "A 12-ounce box costs $3. A 20-ounce box costs $4. How many dollars does 1 ounce cost in each box? ____, ____",
+        "expected": [
+          0.25,
+          0.2
+        ],
+        "concept": {
+          "why": "The boxes hold different amounts, so their prices alone cannot tell you which is cheaper. Dividing shares the price out equally over every ounce. Now both numbers describe the same thing, one ounce, and you can compare them.",
+          "use": "Many stores print the unit price on the shelf label. The same idea, an amount for one of something, gives you miles per hour and pay per hour.",
+          "lines": [
+            "Divide the small box's price by its ounces and show the answer.",
+            "Do the same for the big box."
+          ],
+          "learned": "One ounce costs 25 cents in the small box and 20 cents in the big box. The big box is the better buy, even though you pay $1 more for it. Bigger is not always cheaper, so it is worth checking.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Unit_price"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the cost of 1 ounce from the small box, then from the big box.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(3 / 12)",
+        "print(4 / 20)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 602,
+      "phase": "math_6_8",
+      "title": "Mix the Same Green",
+      "description": "To make one shade of green, you mix 2 cups of blue paint with 3 cups of yellow. A ratio tells you how to make more without changing the color.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The ratio of blue to yellow is 2 to 3. For any amount of blue, multiply by 3 and divide by 2 to get the yellow. In code, * means multiply.",
+        "problem": "How many cups of yellow go with 2, 4, 6 and 8 cups of blue? ____, ____, ____, ____",
+        "expected": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "concept": {
+          "why": "3 ÷ 2 is 1.5, so every cup of blue needs 1.5 cups of yellow. That number stays the same however much you make, and that is why the color stays the same too. If you added 2 extra cups of each instead, the mix would change and so would the green.",
+          "use": "Cooks use ratios to make a recipe bigger, and maps use them to turn inches into miles.",
+          "lines": [
+            "Give blue the values 2, 4, 6 and 8, one at a time.",
+            "Work out the yellow for this amount of blue and print it. Each number becomes a dot on the graph."
+          ],
+          "learned": "The dots make a straight line, and each step adds 3. When the blue doubled from 4 to 8, the yellow doubled too, from 6 to 12.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ratio"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the yellow paint needed for 2, 4, 6 and 8 cups of blue.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for blue in [2, 4, 6, 8]:",
+        "    print(blue * 3 / 2)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 603,
+      "phase": "math_6_8",
+      "title": "25% Off",
+      "description": "Percent means \"out of 100\". A sale sign tells you what part of the price to take off, and one line of code turns that into dollars.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "25% is 25 out of every 100. To find 25% of a price, multiply the price by 25 and divide by 100. That is the discount. Take it away from the price to see what you pay.",
+        "problem": "A $40 game is 25% off. How many dollars do you save, and how many do you pay? ____, ____",
+        "expected": [
+          10,
+          30
+        ],
+        "concept": {
+          "why": "Think of the $40 as four $10 bills. 25% is 25 out of 100, which is the same as 1 out of 4, so you keep one of the four bills. The rule price × percent ÷ 100 does the same thing for any price and any percent.",
+          "use": "Sales, tips, sales tax, test scores and the battery level on a phone are all percents.",
+          "lines": [
+            "Find 25% of the price and store it under the name discount.",
+            "Show how much you save.",
+            "Take the discount away from the price and show what is left to pay."
+          ],
+          "learned": "You save $10 and pay $30. A second 25% off would not take off another $10. It would be 25% of $30, which is $7.50, because the percent is always taken from the price you have now.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/6-3-solve-sales-tax-commission-and-discount-applications"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Percentage"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "price = 40\npercent = 25\n# Print the money you save, then the price you pay.\n# Type your code here:\n"
+      },
+      "hints": [
+        "discount = price * percent / 100",
+        "print(discount)",
+        "print(price - discount)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 604,
+      "phase": "math_6_8",
+      "title": "Below Zero",
+      "description": "Numbers do not stop at zero. Negative numbers count the other way, like the temperature on a freezing night.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Adding a positive number moves you up, and adding a negative number moves you down. So a fall of 7 degrees is written as adding −7.",
+        "problem": "The temperature is −6 degrees. It rises 10 degrees, then falls 7. What is it at the start, after the rise, and after the fall? ____, ____, ____",
+        "expected": [
+          -6,
+          4,
+          -3
+        ],
+        "concept": {
+          "why": "Picture a thermometer. Zero is just a mark that you pass on the way. Starting at −6, the first 6 degrees of the rise bring you to 0, and the other 4 take you above it.",
+          "use": "Negative numbers show temperatures below zero, places below sea level, and money that is owed.",
+          "lines": [
+            "Go through the three changes: none, up 10, then down 7.",
+            "Add this change to the temperature. Adding −7 makes it go down.",
+            "Show the new temperature. The spaces keep this line inside the loop, so it runs all three times."
+          ],
+          "learned": "Falling 7 is the same as adding −7. From 4, the first 4 degrees take you down to 0, and the other 3 take you to −3. You can see the line cross zero on the graph.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/3-2-add-integers"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Negative_number"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "temperature = -6\n# Print the temperature at the start, after it rises 10, and after it falls 7.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for change in [0, 10, -7]:",
+        "    temperature = temperature + change",
+        "    print(temperature)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 605,
+      "phase": "math_6_8",
+      "title": "Decimals That Never End",
+      "description": "Every fraction can be written as a decimal. Some decimals stop after a few digits, and others repeat forever.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A fraction is a division: 3/8 means 3 ÷ 8. In code, round(number, 3) keeps 3 digits after the decimal point, which helps when a decimal never ends.",
+        "problem": "Write 3/8, 1/3 and 2/11 as decimals with 3 digits after the point: ____, ____, ____",
+        "expected": [
+          0.375,
+          0.333,
+          0.182
+        ],
+        "concept": {
+          "why": "Long division leaves a remainder at every step. If the remainder reaches 0, the decimal stops. If you get a remainder you have already seen, the same digits start over and repeat forever. With 1 ÷ 3 the remainder is 1 every time, so you get 3 after 3 after 3.",
+          "use": "If three people split $10, each pays $3.33 and one cent is left over. Computers also have to cut off decimals that never end, which is why tiny rounding errors sometimes show up.",
+          "lines": [
+            "Divide 3 by 8. This decimal stops, so it needs no rounding.",
+            "Divide 1 by 3 and keep 3 digits after the point.",
+            "Divide 2 by 11 and keep 3 digits after the point."
+          ],
+          "learned": "3/8 is exactly 0.375. The other two were cut short: 1/3 is really 0.333333… and 2/11 is 0.181818…, with the 18 repeating. A fraction made of whole numbers always does one of these two things: it stops, or it repeats.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/5-3-decimals-and-fractions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Repeating_decimal"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print 3/8, then 1/3 and 2/11 rounded to 3 decimal places.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(3 / 8)",
+        "print(round(1 / 3, 3))",
+        "print(round(2 / 11, 3))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 606,
+      "phase": "math_6_8",
+      "title": "Which Goes First?",
+      "description": "The same numbers can give different answers if you do the steps in a different order. Math has one agreed order, and your computer follows it too.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Brackets go first, then powers, then multiply and divide, and last add and subtract. In code, ** means \"to the power of\", so 3 ** 2 is 3 × 3.",
+        "problem": "Work out 2 + 3 × 4, then (2 + 3) × 4, then 2 × 3²: ____, ____, ____",
+        "expected": [
+          14,
+          20,
+          18
+        ],
+        "concept": {
+          "why": "3 × 4 is short for 4 + 4 + 4, so 2 + 3 × 4 means 2 + 4 + 4 + 4, which is 14. If everyone picked their own order, the same line would mean different things to different people. Brackets let you say \"do this part first\".",
+          "use": "Spreadsheets and programming languages follow this order. Some simple calculators do not. They just work through the buttons in the order you press them.",
+          "lines": [
+            "Multiply first, then add.",
+            "The brackets make the adding go first.",
+            "The power goes first: 3 × 3. Then multiply by 2."
+          ],
+          "learned": "The first two lines use the same numbers, but the brackets changed 14 into 20. In the last line, 3 × 3 is 9, and 2 × 9 is 18. It is not 6 × 6, which would be 36.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Order_of_operations"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print 2 + 3 x 4, then (2 + 3) x 4, then 2 x 3 squared.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(2 + 3 * 4)",
+        "print((2 + 3) * 4)",
+        "print(2 * 3 ** 2)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 607,
+      "phase": "math_6_8",
+      "title": "Find the Mystery Number",
+      "description": "An equation can hide a number behind a letter. Undo each step in reverse and the number comes out.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "In 3x + 4 = 19, x was multiplied by 3 and then 4 was added. Undo the last step first: take away 4, then divide by 3. Put your answer back into 3x + 4 to check it.",
+        "problem": "Solve 3x + 4 = 19 for x. Then put your x into 3x + 4 to check: ____, ____",
+        "expected": [
+          5,
+          19
+        ],
+        "concept": {
+          "why": "Think of an equation as a balanced scale. If you do the same thing to both sides, it stays balanced. Taking 4 from both sides leaves 3x = 15, and dividing both sides by 3 leaves x = 5.",
+          "use": "This works any time you know the result but not one of the parts. If a $4 delivery fee and 3 equal lunches cost $19, each lunch costs $5.",
+          "lines": [
+            "Undo the + 4 first, then undo the × 3. The brackets make the subtracting go first.",
+            "Show x.",
+            "Put x back into 3x + 4. If it gives 19, your answer is right."
+          ],
+          "learned": "x is 5, and putting it back gives 19, so it is right. You can check any equation this way, without an answer key.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/8-3-solve-equations-with-variables-and-constants-on-both-sides"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Equation_solving"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Undo the steps to find x. Print x, then check it in 3x + 4.\n# Type your code here:\n"
+      },
+      "hints": [
+        "x = (19 - 4) / 3",
+        "print(x)",
+        "print(3 * x + 4)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 608,
+      "phase": "math_6_8",
+      "title": "The Taxi Fare",
+      "description": "A taxi charges $3 to start and $2 for every mile. When something grows by the same amount each time, its graph is a straight line.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The fare is 3 + 2 × miles. The 3 is where the line starts, and the 2 is how much it climbs for each mile. That climb is called the slope.",
+        "problem": "What is the fare for 0, 1, 2, 3, 4 and 5 miles? ____, ____, ____, ____, ____, ____",
+        "expected": [
+          3,
+          5,
+          7,
+          9,
+          11,
+          13
+        ],
+        "concept": {
+          "why": "Each extra mile adds the same $2, so every step along the graph climbs by the same amount. Equal steps make a straight line. A higher price per mile would make a steeper line, and a higher starting fee would lift the whole line up.",
+          "use": "Phone plans, plumbers and gyms often charge this way: a fixed amount, plus so much for each one you use.",
+          "lines": [
+            "Give miles the values 0, 1, 2, 3, 4 and 5. range(6) stops before 6.",
+            "Work out the fare and print it. Each fare becomes a dot on the graph."
+          ],
+          "learned": "The line starts at 3, not 0, because you pay $3 before the taxi moves. Then it climbs 2 for every mile, so the slope is 2.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/11-4-understand-slope-of-a-line"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Slope"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the fare for each whole number of miles from 0 to 5.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for miles in range(6):",
+        "    print(3 + 2 * miles)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 609,
+      "phase": "math_6_8",
+      "title": "When Do Two Plans Cost the Same?",
+      "description": "Plan A costs $12 to join and $2 a visit. Plan B is free to join but costs $6 a visit. Draw both, and the place where the lines cross settles it.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Plan A costs 12 + 2x for x visits, and plan B costs 6x. They cost the same when 12 + 2x = 6x. Take 2x from both sides to get 12 = 4x, then divide by 4.",
+        "problem": "After how many visits do the plans cost the same, and how many dollars is that? ____, ____",
+        "expected": [
+          3,
+          18
+        ],
+        "concept": {
+          "why": "Every point on a line is one possible bill: visits across, dollars up. The point where two lines cross is on both of them, so there the visits match and the cost matches. Plan A starts $12 higher, but plan B climbs $4 more on every visit, so it catches up after 12 ÷ 4 = 3 visits.",
+          "use": "Businesses use the same picture to find the break-even point, where the money coming in matches the money going out.",
+          "lines": [
+            "def starts a new rule. This one is called plan_a, and x is the number of visits.",
+            "Plan A costs $12 to join, plus $2 for each visit.",
+            "Start a second rule, called plan_b.",
+            "Plan B costs $6 for each visit.",
+            "Send both rules to the drawing code above. No spaces at the start of this line."
+          ],
+          "learned": "The lines cross at 3 visits, where both plans cost $18. For fewer visits the orange line, plan B, is lower, so it is cheaper. For more visits the blue line, plan A, is cheaper.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/elementary-algebra-2e/pages/5-1-solve-systems-of-equations-by-graphing"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/System_of_linear_equations"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import matplotlib.pyplot as plt\n\n# This draws both plans and finds where they cost the same.\ndef draw(a, b):\n    visits = [0, 1, 2, 3, 4, 5, 6]\n    plt.plot(visits, [a(x) for x in visits])\n    plt.plot(visits, [b(x) for x in visits])\n    plt.xlabel(\"visits\")\n    plt.ylabel(\"dollars\")\n    plt.show()\n    for x in visits:\n        if a(x) == b(x):\n            print(x, a(x))\n\n# Type your code here:\n"
+      },
+      "hints": [
+        "def plan_a(x):",
+        "    return 12 + 2 * x",
+        "def plan_b(x):",
+        "    return 6 * x",
+        "draw(plan_a, plan_b)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 610,
+      "phase": "math_6_8",
+      "title": "Is a Bigger Pizza a Better Deal?",
+      "description": "A 20-inch pizza is twice as wide as a 10-inch pizza. Find the area of each one to see how much more pizza you really get.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The area of a circle is π × radius × radius. The radius is half the width, and π (pi) is about 3.14. In code, math.pi is π and radius ** 2 is radius × radius.",
+        "problem": "Find the area of a pizza with a radius of 5 inches, then 10 inches, to 1 decimal place: ____, ____",
+        "expected": [
+          78.5,
+          314.2
+        ],
+        "concept": {
+          "why": "Cut a circle into many thin slices and lay them side by side, pointing up, then down, then up. They almost make a rectangle. Its height is the radius, and its width is half the distance around the circle, which is π × radius. So the area is π × radius × radius.",
+          "use": "It tells you how much paint a round table needs, how much water fits in a pipe, and which pizza to order.",
+          "lines": [
+            "Try a radius of 5, then a radius of 10.",
+            "Work out π × radius × radius, round it to 1 decimal place, and print it."
+          ],
+          "learned": "The big pizza is only twice as wide, but it has 4 times as much pizza. It grew 2 times across and 2 times up, and 2 × 2 is 4. So two 10-inch pizzas are only half as much as one 20-inch pizza.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Area_of_a_circle"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\n# Print the area for a radius of 5, then a radius of 10.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for radius in [5, 10]:",
+        "    print(round(math.pi * radius ** 2, 1))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 611,
+      "phase": "math_6_8",
+      "title": "How Tall Is the Pole?",
+      "description": "A 13-foot wire runs from the top of a flagpole to the ground, 5 feet from the pole. You can work out the height without climbing it.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The pole, the ground and the wire make a triangle with a square corner. In any triangle like that, side² + side² = longest side². So height² = 13² − 5², and the square root turns height² back into height.",
+        "problem": "The wire is 13 feet long and meets the ground 5 feet from the pole. How many feet tall is the pole? ____",
+        "expected": [
+          12
+        ],
+        "concept": {
+          "why": "Draw a square on each side of the triangle. The two smaller squares together have exactly the same area as the biggest one. So take the 5 × 5 square away from the 13 × 13 square, and what is left is the square on the pole. Its square root is the height.",
+          "use": "Builders use it to make square corners, and maps and games use it to find the straight-line distance between two points.",
+          "lines": [
+            "Square the wire, take away the ground squared, then take the square root.",
+            "Draw from the bottom of the pole to the wire's end, up the wire to the top, and back down the pole.",
+            "Show the drawing.",
+            "Print the height."
+          ],
+          "learned": "The pole is exactly 12 feet tall. Check it: 5² is 25 and 12² is 144. Together they make 169, which is 13².",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pythagorean_theorem"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nimport matplotlib.pyplot as plt\nwire = 13\nground = 5\nplt.axis(\"equal\")\n# Find the height, draw the triangle, then print the height.\n# Type your code here:\n"
+      },
+      "hints": [
+        "height = math.sqrt(wire ** 2 - ground ** 2)",
+        "plt.plot([0, ground, 0, 0], [0, 0, height, 0])",
+        "plt.show()",
+        "print(height)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 612,
+      "phase": "math_6_8",
+      "title": "Turn a Shape",
+      "description": "A rule for one corner can move a whole shape. Your rule will spin a triangle a quarter turn, and the graph shows it before and after.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A point is written (x, y): how far across, then how far up. A quarter turn to the left around the center (0, 0) sends every point (x, y) to (−y, x).",
+        "problem": "Turn the corner (4, 1) a quarter turn to the left around (0, 0). Where does it land? ____, ____",
+        "expected": [
+          -1,
+          4
+        ],
+        "concept": {
+          "why": "After a quarter turn to the left, \"across\" points up, so the old x becomes the new y. What used to be \"up\" now points left. Left is the negative direction, so the old y becomes −y. Every corner follows the same rule, so the shape keeps its size.",
+          "use": "Video games, animation and drawing apps turn pictures this way, by moving every corner with a rule.",
+          "lines": [
+            "def starts a new rule. This one is called move, and a corner's x and y go into it.",
+            "Hand back the new corner: −y across, x up.",
+            "Send the rule to the drawing code above. No spaces at the start of this line."
+          ],
+          "learned": "The corner (4, 1) landed on (−1, 4). The orange triangle is the same size as the blue one, only turned around the white dot at (0, 0). Now change the rule to return -x, y for a mirror image, or return x + 3, y to slide it.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/contemporary-mathematics/pages/10-5-tessellations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rotation_matrix"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import matplotlib.pyplot as plt\n\n# This draws a triangle, then draws it again after your rule moves each corner.\ndef draw(move):\n    xs = [1, 4, 4, 1]\n    ys = [1, 1, 3, 1]\n    new_xs = []\n    new_ys = []\n    for i in range(len(xs)):\n        x, y = move(xs[i], ys[i])\n        new_xs.append(x)\n        new_ys.append(y)\n    plt.axis(\"equal\")\n    plt.plot(xs, ys)\n    plt.plot(new_xs, new_ys)\n    # The center of the turn:\n    plt.plot([0], [0], \"wo\")\n    plt.show()\n    print(new_xs[1], new_ys[1])\n\n# Type your code here:\n"
+      },
+      "hints": [
+        "def move(x, y):",
+        "    return -y, x",
+        "draw(move)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 613,
+      "phase": "math_6_8",
+      "title": "One Unusual Number",
+      "description": "\"Average\" can mean two different things. The mean shares everything out equally, and the median is the one in the middle. One unusual number can pull them far apart.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For the mean, add all the numbers and divide by how many there are. For the median, put them in order and take the middle one. In code, sum adds, len counts and sorted puts them in order.",
+        "problem": "Five friends take 3, 28, 2, 4 and 3 minutes to walk to school. Find the mean, then the median: ____, ____",
+        "expected": [
+          8,
+          3
+        ],
+        "concept": {
+          "why": "The mean uses the size of every number, so one very long walk pulls it up. The median only cares about who is in the middle. If the 28 became 100, the median would still be 3.",
+          "use": "Reports about pay often give the median, because a few very high earners would pull the mean up and make a typical person look richer.",
+          "lines": [
+            "Add all the times, divide by how many there are, and print the mean.",
+            "Make a new list with the times in order, smallest first.",
+            "Print the middle one. Python counts from 0, so [2] is the third of the five."
+          ],
+          "learned": "The mean is 8 minutes, but four of the five friends walk 4 minutes or less. The median, 3, describes them better. When someone says \"average\", ask which one they mean.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Median"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "times = [3, 28, 2, 4, 3]\n# Print the mean, then the median.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(sum(times) / len(times))",
+        "ordered = sorted(times)",
+        "print(ordered[2])"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 614,
+      "phase": "math_6_8",
+      "title": "Why Two Dice Love 7",
+      "description": "Roll two dice and add them. Some totals come up more often than others, and you can find out why by counting.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Two dice can land in 6 × 6 = 36 ways, and each way is equally likely. The chance of a total is the number of ways to make it, out of 36. The code above your lines counts the ways by trying every pair.",
+        "problem": "How many ways can two dice add up to 5, 6, 7, 8 and 9? ____, ____, ____, ____, ____",
+        "expected": [
+          4,
+          5,
+          6,
+          5,
+          4
+        ],
+        "concept": {
+          "why": "Only 1 + 1 makes 2, so a total of 2 is rare. But 7 works with every number on the first die: 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 and 6 + 1. The more ways there are to make a total, the more often it turns up.",
+          "use": "Board game designers count this way to see which rolls players will get most often. Counting the ways something can happen is the starting point for working out its chance.",
+          "lines": [
+            "Give total the values 5, 6, 7, 8 and 9. range(5, 10) stops before 10.",
+            "Count the ways to make this total and print the number."
+          ],
+          "learned": "7 is at the top with 6 ways out of 36, which is 1 roll in every 6 on average. Now change the numbers to range(2, 13) and run it again to see the whole mountain.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/contemporary-mathematics/pages/7-5-basic-concepts-of-probability"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Probability"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# This tries all 36 pairs and counts the ones that make the total.\ndef ways(total):\n    count = 0\n    for first in range(1, 7):\n        for second in range(1, 7):\n            if first + second == total:\n                count = count + 1\n    return count\n\n# Print the number of ways to make each total from 5 to 9.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for total in range(5, 10):",
+        "    print(ways(total))"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
       }
     },
     {

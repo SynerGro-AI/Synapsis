@@ -280,7 +280,7 @@ type Stmt =
   | { k: "augassign"; target: Expr; op: string; value: Expr }
   | { k: "if"; branches: { cond: Expr; body: Stmt[] }[]; elseBody: Stmt[] | null }
   | { k: "while"; cond: Expr; body: Stmt[] }
-  | { k: "for"; varName: string; iter: Expr; body: Stmt[] }
+  | { k: "for"; target: Expr; iter: Expr; body: Stmt[] }
   | { k: "break" }
   | { k: "continue" }
   | { k: "pass" }
@@ -618,7 +618,7 @@ class Parser {
       }
       if (t.v === "return") {
         this.p++;
-        const e = this.peek().t === "NEWLINE" ? null : this.parseExpr();
+        const e = this.peek().t === "NEWLINE" ? null : this.parseExprList();
         return this.finishSimple({ k: "return", e });
       }
       if (t.v === "import") return this.finishSimple(this.parseImport());
@@ -645,7 +645,7 @@ class Parser {
     const op = this.peek();
     if (op.t === "OP" && op.v === "=") {
       this.p++;
-      const value = this.parseExpr();
+      const value = this.parseExprList();
       return this.finishSimple({ k: "assign", target: assignmentTarget, value });
     }
     if (op.t === "OP" && typeof op.v === "string" && /^(\+|-|\*|\/|%|\*\*|\/\/)=$/.test(op.v)) {
@@ -686,13 +686,18 @@ class Parser {
 
   private parseFor(): Stmt {
     this.p++; // for
-    const v = this.next();
-    if (v.t !== "NAME") throw this.err("expected a loop variable after 'for'");
+    const names: Expr[] = [];
+    do {
+      if (names.length) this.p++; // the comma
+      const v = this.next();
+      if (v.t !== "NAME") throw this.err("expected a loop variable after 'for'");
+      names.push({ k: "name", name: String(v.v) });
+    } while (this.isOp(","));
     if (!this.isKw("in")) throw this.err("expected 'in' in for-loop");
     this.p++;
     const iter = this.parseExpr();
     const body = this.parseBlock();
-    return { k: "for", varName: String(v.v), iter, body };
+    return { k: "for", target: names.length > 1 ? { k: "tuple", items: names } : names[0], iter, body };
   }
 
   private parseDef(): Stmt {
@@ -781,6 +786,19 @@ class Parser {
       name += "." + this.importName();
     }
     return name;
+  }
+
+  /** One value, or several with commas between them, which Python packs into a tuple. */
+  private parseExprList(): Expr {
+    const first = this.parseExpr();
+    if (!this.isOp(",")) return first;
+    const items = [first];
+    while (this.isOp(",")) {
+      this.p++;
+      if (this.peek().t === "NEWLINE" || this.peek().t === "EOF") break;
+      items.push(this.parseExpr());
+    }
+    return { k: "tuple", items };
   }
 
   // ----- expression precedence ladder -----
@@ -1303,8 +1321,7 @@ export class PythonSim {
           let i = 0;
           return this.loop(() => {
             if (i >= items.length) return false;
-            this.scope.set(s.varName, items[i++]);
-            return this.loopBody(s.body);
+            return then(this.assign(s.target, items[i++]), () => this.loopBody(s.body));
           });
         });
       case "break":
@@ -1675,7 +1692,7 @@ export class PythonSim {
     if (callee.k === "attr")
       return then(this.evalExpr(callee.obj), (obj) => this.callMethod(obj, callee.name, args, kwargs));
     // Name calls: builtins or user functions.
-    if (callee.k === "name") return this.callNamed(callee.name, args);
+    if (callee.k === "name") return this.callNamed(callee.name, args, kwargs);
     return then(this.evalExpr(callee), (fn) => {
       if (isFunc(fn)) return this.callUser(fn, args);
       throw new PyError("TypeError", `'${typeName(fn)}' object is not callable`);
@@ -1709,7 +1726,7 @@ export class PythonSim {
     throw new PyError("AttributeError", `'${typeName(obj)}' object has no attribute '${name}'`);
   }
 
-  private callNamed(name: string, args: PyValue[]): Maybe<PyValue> {
+  private callNamed(name: string, args: PyValue[], kwargs: Map<string, PyValue>): Maybe<PyValue> {
     switch (name) {
       case "print":
         this.io.print(args.map((a) => pyStr(a)).join(" "));
@@ -1748,6 +1765,16 @@ export class PythonSim {
         const d = args.length > 1 ? Number(args[1]) : 0;
         const f = Math.pow(10, d);
         return Math.round(n * f) / f;
+      }
+      case "sorted": {
+        for (const key of kwargs.keys())
+          if (key !== "reverse")
+            throw new PyError("TypeError", `sorted() here understands only reverse, not '${key}'`);
+        const backwards = truthy(kwargs.get("reverse") ?? false);
+        return [...this.iterate(args[0] ?? null)].sort((a, b) => {
+          const order = this.compare("<", a, b) ? -1 : this.compare("<", b, a) ? 1 : 0;
+          return backwards ? -order : order;
+        });
       }
       case "min":
         return this.minmax(args, true);
