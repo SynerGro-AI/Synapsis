@@ -45,6 +45,13 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **A beginner could not tell how to finish a math lesson.** Only a button at the
+  bottom of the first tab completed it. Lessons now go Learn, Code, Run, Next
+  lesson, every Run button checks the answer, and messages say which part to fix.
+- **2·5 looked like 2.5.** Math, Calculus and Science lessons now use ×.
+- **Finishing a math lesson also marked the next one complete.** Results are now
+  tied to the lesson they came from. Lessons ticked by mistake before 2026-12-25
+  stay ticked for people who were signed in.
 - **Math answers could not be typed on an iPhone.** The answer box opened a number
   pad with no comma or minus sign. It now uses the normal keyboard.
 - **Phones used a desktop code editor that does not support them.** Touch devices

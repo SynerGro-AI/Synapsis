@@ -8201,12 +8201,12 @@
       "id": 713,
       "phase": "math_university",
       "title": "Vectors: The Dot Product",
-      "description": "A vector stores several numbers at once. The dot product multiplies matching components and adds the results — a foundation of linear algebra.",
+      "description": "A vector is a list of numbers. The dot product turns two lists into one number, and it is how search engines and AI measure how alike two things are.",
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "To find the dot product of two vectors, multiply their matching components and add every product. The result is one number that measures how strongly the vectors point the same way.",
-        "problem": "Find the dot product of [2, 3, 4] and [5, 6, 7]: (2·5) + (3·6) + (4·7) = ____",
+        "theory": "Line up the two lists. Multiply the numbers that share a position: first with first, second with second, third with third. Then add up the results. That total is the dot product.",
+        "problem": "Find the dot product of [2, 3, 4] and [5, 6, 7]: (2 × 5) + (3 × 6) + (4 × 7) = ____",
         "expected": [
           56
         ]
@@ -8219,7 +8219,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "a = [2, 3, 4]\nb = [5, 6, 7]\ntotal = 0\n# Add each pair's product, then print the dot product.\n"
+        "starter": "a = [2, 3, 4]\nb = [5, 6, 7]\ntotal = 0\n# Multiply each pair, add it to total, then print total.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(len(a)):",
@@ -8257,7 +8257,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "term = 1\ntotal = 0\n# Add each term to the total and print the running total five times.\n"
+        "starter": "term = 1\ntotal = 0\n# Add each term to the total and print the running total five times.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(5):",
@@ -8297,7 +8297,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Print f(x) = x*x for each whole number x from 0 to 5.\n"
+        "starter": "# Print f(x) = x*x for each whole number x from 0 to 5.\n# Type your code here:\n"
       },
       "hints": [
         "for x in range(6):",
@@ -8330,7 +8330,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "x = 3\nh = 0.001\n# Estimate the slope with (f(x+h)-f(x))/h and print it rounded to 3 decimals.\n"
+        "starter": "x = 3\nh = 0.001\n# Estimate the slope with (f(x+h)-f(x))/h and print it rounded to 3 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "slope = ((x + h) * (x + h) - x * x) / h",
@@ -8366,7 +8366,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "area = 0\n# For x = 0, 1, 2, 3 add x*x*1 to the area and print the running total.\n"
+        "starter": "area = 0\n# For x = 0, 1, 2, 3 add x*x*1 to the area and print the running total.\n# Type your code here:\n"
       },
       "hints": [
         "for x in range(4):",
@@ -8401,7 +8401,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "data = [4, 8, 6, 2]\nn = len(data)\ntotal = 0\n# Print the mean, then the variance (mean of squared deviations).\n"
+        "starter": "data = [4, 8, 6, 2]\nn = len(data)\ntotal = 0\n# Print the mean, then the variance (mean of squared deviations).\n# Type your code here:\n"
       },
       "hints": [
         "mean = sum(data) / n",
@@ -8422,8 +8422,8 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "A factorial n! multiplies every whole number from 1 to n. The number of ways to choose k items from n is n! / (k! · (n−k)!).",
-        "problem": "How many ways can you choose 2 items from 5? 5! / (2! · 3!) = ____",
+        "theory": "A factorial n! multiplies every whole number from 1 to n. The number of ways to choose k items from n is n! / (k! × (n−k)!).",
+        "problem": "How many ways can you choose 2 items from 5? 5! / (2! × 3!) = ____",
         "expected": [
           10
         ]
@@ -8436,7 +8436,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result = result * i\n    return result\nn = 5\nk = 2\n# Print n! / (k! * (n-k)!).\n"
+        "starter": "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result = result * i\n    return result\nn = 5\nk = 2\n# Print n! / (k! * (n-k)!).\n# Type your code here:\n"
       },
       "hints": [
         "print(factorial(n) // (factorial(k) * factorial(n - k)))"
@@ -8472,7 +8472,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Print f(x) = (x-3)**2 + 2 for each whole number x from 1 to 5.\n"
+        "starter": "# Print f(x) = (x-3)**2 + 2 for each whole number x from 1 to 5.\n# Type your code here:\n"
       },
       "hints": [
         "for x in range(1, 6):",
@@ -9679,7 +9679,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "Launched at speed v and angle θ, a ball lands v² · sin(2θ) / g away and rises to v² · sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
+        "theory": "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
         "problem": "A ball leaves the ground at 20 m/s and 45°. How far does it travel, and how high does it go, in meters? Round to 2 decimals: ____, ____",
         "expected": [
           40.82,
@@ -9694,7 +9694,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nv = 20\ng = 9.8\nangle = math.radians(45)\n# Print the distance, then the greatest height.\n"
+        "starter": "import math\nv = 20\ng = 9.8\nangle = math.radians(45)\n# Print the distance, then the greatest height.\n# Type your code here:\n"
       },
       "hints": [
         "print(round(v ** 2 * math.sin(2 * angle) / g, 2))",
@@ -9728,7 +9728,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\ng = 9.8\n# Print the speed after falling 2.5 m, then after falling 5 m.\n"
+        "starter": "import math\ng = 9.8\n# Print the speed after falling 2.5 m, then after falling 5 m.\n# Type your code here:\n"
       },
       "hints": [
         "for fallen in [2.5, 5]:",
@@ -9762,7 +9762,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "volts = 12\nr1 = 6\nr2 = 3\n# Print the combined resistance, then the current.\n"
+        "starter": "volts = 12\nr1 = 6\nr2 = 3\n# Print the combined resistance, then the current.\n# Type your code here:\n"
       },
       "hints": [
         "total = 1 / (1 / r1 + 1 / r2)",
@@ -9797,7 +9797,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "n = 1\nR = 0.08206\nvolume = 22.4\n# Print the pressure at 273.15 K, then at 546.3 K.\n"
+        "starter": "n = 1\nR = 0.08206\nvolume = 22.4\n# Print the pressure at 273.15 K, then at 546.3 K.\n# Type your code here:\n"
       },
       "hints": [
         "for kelvin in [273.15, 546.3]:",
@@ -9831,7 +9831,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\n# Print the pH for 0.001, then for 0.000025.\n"
+        "starter": "import math\n# Print the pH for 0.001, then for 0.000025.\n# Type your code here:\n"
       },
       "hints": [
         "for ions in [0.001, 0.000025]:",
@@ -9850,7 +9850,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "Half of any carbon-14 is gone after 5730 years, so the fraction left is 0.5^(years / 5730). Working backwards, years = 5730 · log₂(1 / fraction). The method works up to about 50,000 years, after which too little is left to measure.",
+        "theory": "Half of any carbon-14 is gone after 5730 years, so the fraction left is 0.5^(years / 5730). Working backwards, years = 5730 × log₂(1 / fraction). The method works up to about 50,000 years, after which too little is left to measure.",
         "problem": "What fraction of the carbon-14 is left after 11,460 years? And how many years old is a sample with 80% left, to the nearest year? ____, ____",
         "expected": [
           0.25,
@@ -9865,7 +9865,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nhalf_life = 5730\n# Print the fraction after 11460 years, then the age with 0.8 left.\n"
+        "starter": "import math\nhalf_life = 5730\n# Print the fraction after 11460 years, then the age with 0.8 left.\n# Type your code here:\n"
       },
       "hints": [
         "print(0.5 ** (11460 / half_life))",
@@ -9900,7 +9900,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nshow_trait = 0.04\n# Print q, then p, then the fraction of carriers.\n"
+        "starter": "import math\nshow_trait = 0.04\n# Print q, then p, then the fraction of carriers.\n# Type your code here:\n"
       },
       "hints": [
         "q = math.sqrt(show_trait)",
@@ -9937,7 +9937,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Print the year length for Mars, then for Jupiter.\n"
+        "starter": "# Print the year length for Mars, then for Jupiter.\n# Type your code here:\n"
       },
       "hints": [
         "for distance in [1.524, 5.203]:",
@@ -9971,7 +9971,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def f(x):\n    return 2 * x + 3\n\n# Write the inverse, then print f(5) and the inverse of f(5).\n"
+        "starter": "def f(x):\n    return 2 * x + 3\n\n# Write the inverse, then print f(5) and the inverse of f(5).\n# Type your code here:\n"
       },
       "hints": [
         "def inverse(x):",
@@ -10007,7 +10007,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\na = 1\nb = -5\nc = 6\n# Use the quadratic formula. Print the smaller root, then the larger one.\n"
+        "starter": "import math\na = 1\nb = -5\nc = 6\n# Use the quadratic formula. Print the smaller root, then the larger one.\n# Type your code here:\n"
       },
       "hints": [
         "root = math.sqrt(b * b - 4 * a * c)",
@@ -10027,7 +10027,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "If 100 cells double every hour, there are 100 · 2ᵗ cells after t hours. To find when they reach a target, divide by 100 and take the logarithm: t = log(target / 100) / log(2).",
+        "theory": "If 100 cells double every hour, there are 100 × 2ᵗ cells after t hours. To find when they reach a target, divide by 100 and take the logarithm: t = log(target / 100) / log(2).",
         "problem": "Start with 100 cells that double every hour. How many are there after 5 hours, and how many hours until there are 6400? ____, ____",
         "expected": [
           3200,
@@ -10042,7 +10042,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nstart = 100\n# Print the count after 5 hours, then the hours needed to reach 6400.\n"
+        "starter": "import math\nstart = 100\n# Print the count after 5 hours, then the hours needed to reach 6400.\n# Type your code here:\n"
       },
       "hints": [
         "print(start * 2 ** 5)",
@@ -10080,7 +10080,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nangles = [0, 30, 90, 180, 270]\n# Print the sine of each angle, rounded to 3 decimals.\n"
+        "starter": "import math\nangles = [0, 30, 90, 180, 270]\n# Print the sine of each angle, rounded to 3 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "for degrees in angles:",
@@ -10117,7 +10117,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Print n / (n + 1) for n = 1, 4, 9 and 99.\n"
+        "starter": "# Print n / (n + 1) for n = 1, 4, 9 and 99.\n# Type your code here:\n"
       },
       "hints": [
         "for n in [1, 4, 9, 99]:",
@@ -10152,7 +10152,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nx1 = 1\ny1 = 2\nx2 = 4\ny2 = 6\n# Print the distance, then the midpoint's x and y.\n"
+        "starter": "import math\nx1 = 1\ny1 = 2\nx2 = 4\ny2 = 6\n# Print the distance, then the midpoint's x and y.\n# Type your code here:\n"
       },
       "hints": [
         "distance = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)",
@@ -10189,7 +10189,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Approach x = 2 from both sides. Print each result rounded to 4 decimals.\n"
+        "starter": "# Approach x = 2 from both sides. Print each result rounded to 4 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "for x in [1.9, 1.99, 2.01, 2.1]:",
@@ -10225,7 +10225,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def f(x):\n    return x * x\n\nx = 3\n# Print the slope for h = 1, 0.1 and 0.01, rounded to 4 decimals.\n"
+        "starter": "def f(x):\n    return x * x\n\nx = 3\n# Print the slope for h = 1, 0.1 and 0.01, rounded to 4 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "for h in [1, 0.1, 0.01]:",
@@ -10245,7 +10245,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "The derivative of xⁿ is n · xⁿ⁻¹: bring the power down in front, then lower it by one. Take each term separately. For f(x) = x³ − 4x, the derivative is 3x² − 4.",
+        "theory": "The derivative of xⁿ is n × xⁿ⁻¹: bring the power down in front, then lower it by one. Take each term separately. For f(x) = x³ − 4x, the derivative is 3x² − 4.",
         "problem": "For f(x) = x³ − 4x, find the derivative at x = 2 with the power rule. Then check it with a tiny step, rounded to 3 decimals: ____, ____",
         "expected": [
           8,
@@ -10260,7 +10260,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def f(x):\n    return x ** 3 - 4 * x\n\nx = 2\nh = 0.001\n# Print the power rule answer, then a numerical check.\n"
+        "starter": "def f(x):\n    return x ** 3 - 4 * x\n\nx = 2\nh = 0.001\n# Print the power rule answer, then a numerical check.\n# Type your code here:\n"
       },
       "hints": [
         "print(3 * x ** 2 - 4)",
@@ -10295,7 +10295,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def f(x):\n    return (2 * x + 1) ** 3\n\nx = 1\nh = 0.001\n# Print the chain rule answer, then a numerical check.\n"
+        "starter": "def f(x):\n    return (2 * x + 1) ** 3\n\nx = 1\nh = 0.001\n# Print the chain rule answer, then a numerical check.\n# Type your code here:\n"
       },
       "hints": [
         "inside = 2 * x + 1",
@@ -10331,7 +10331,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "best_width = 0\nbest_area = 0\n# Test every width from 1 to 19. Print the best width, then its area.\n"
+        "starter": "best_width = 0\nbest_area = 0\n# Test every width from 1 to 19. Print the best width, then its area.\n# Type your code here:\n"
       },
       "hints": [
         "for x in range(1, 20):",
@@ -10372,7 +10372,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "# Height is 20t - 5t^2. Print the velocity for t = 0 to 4.\n"
+        "starter": "# Height is 20t - 5t^2. Print the velocity for t = 0 to 4.\n# Type your code here:\n"
       },
       "hints": [
         "for t in range(5):",
@@ -10407,7 +10407,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "C = 5\n# F(x) = x*x + C. Print F(1), F(2) and F(3).\n"
+        "starter": "C = 5\n# F(x) = x*x + C. Print F(1), F(2) and F(3).\n# Type your code here:\n"
       },
       "hints": [
         "for x in range(1, 4):",
@@ -10441,7 +10441,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "strips = 4\nwidth = 4 / strips\narea = 0\n# Add each rectangle's area. Print the estimate, then the exact area.\n"
+        "starter": "strips = 4\nwidth = 4 / strips\narea = 0\n# Add each rectangle's area. Print the estimate, then the exact area.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(strips):",
@@ -10478,7 +10478,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def F(x):\n    return x * x\n\nwidth = 0.01\ntotal = 0\n# Print F(3) - F(1), then add 200 rectangles from x = 1 to 3.\n"
+        "starter": "def F(x):\n    return x * x\n\nwidth = 0.01\ntotal = 0\n# Print F(3) - F(1), then add 200 rectangles from x = 1 to 3.\n# Type your code here:\n"
       },
       "hints": [
         "print(F(3) - F(1))",
@@ -10515,7 +10515,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "n = 1000\nwidth = 1 / n\ntotal = 0\n# Print the substitution answer, then the numerical check.\n"
+        "starter": "n = 1000\nwidth = 1 / n\ntotal = 0\n# Print the substitution answer, then the numerical check.\n# Type your code here:\n"
       },
       "hints": [
         "print(round(2 ** 3 / 3 - 1 ** 3 / 3, 3))",
@@ -10551,7 +10551,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "n = 1000\nwidth = 1 / n\narea = 0\n# Add up (top - bottom) * width for each strip, then print the area.\n"
+        "starter": "n = 1000\nwidth = 1 / n\narea = 0\n# Add up (top - bottom) * width for each strip, then print the area.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(n):",
@@ -10572,8 +10572,8 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "Suppose a population grows at half its own size each year: rate = 0.5 · y. Euler's method adds one step of growth at a time: new y = y + rate · step. Smaller steps are more accurate. The exact value after 3 years is about 448, so one-year steps come out too low.",
-        "problem": "Start with y = 100 and rate 0.5 · y. Take three one-year steps and find y after each: ____, ____, ____",
+        "theory": "Suppose a population grows at half its own size each year: rate = 0.5 × y. Euler's method adds one step of growth at a time: new y = y + rate × step. Smaller steps are more accurate. The exact value after 3 years is about 448, so one-year steps come out too low.",
+        "problem": "Start with y = 100 and rate 0.5 × y. Take three one-year steps and find y after each: ____, ____, ____",
         "expected": [
           150,
           225,
@@ -10588,7 +10588,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "y = 100\nstep = 1\n# Take three Euler steps, printing y after each one.\n"
+        "starter": "y = 100\nstep = 1\n# Take three Euler steps, printing y after each one.\n# Type your code here:\n"
       },
       "hints": [
         "for year in range(3):",
@@ -10625,7 +10625,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\na = [1, 2, 2]\nb = [2, 1, -2]\n# Print the length of a, then the three parts of a x b.\n"
+        "starter": "import math\na = [1, 2, 2]\nb = [2, 1, -2]\n# Print the length of a, then the three parts of a x b.\n# Type your code here:\n"
       },
       "hints": [
         "print(math.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2))",
@@ -10661,7 +10661,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def f(x, y):\n    return x * x * y + 3 * y\n\nx = 2\ny = 5\nh = 0.001\n# Nudge x, then nudge y. Round each slope to 3 decimals.\n"
+        "starter": "def f(x, y):\n    return x * x * y + 3 * y\n\nx = 2\ny = 5\nh = 0.001\n# Nudge x, then nudge y. Round each slope to 3 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "print(round((f(x + h, y) - f(x - h, y)) / (2 * h), 3))",
@@ -10694,7 +10694,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "n = 20\ndx = 2 / n\ndy = 3 / n\nvolume = 0\n# Add height * dx * dy for every square of the grid.\n"
+        "starter": "n = 20\ndx = 2 / n\ndy = 3 / n\nvolume = 0\n# Add height * dx * dy for every square of the grid.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(n):",
@@ -10732,7 +10732,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "def P(x, y):\n    return x * y\n\ndef Q(x, y):\n    return y * y\n\nx = 2\ny = 3\nh = 0.001\n# Print the divergence, then the curl, rounded to 3 decimals.\n"
+        "starter": "def P(x, y):\n    return x * y\n\ndef Q(x, y):\n    return y * y\n\nx = 2\ny = 3\nh = 0.001\n# Print the divergence, then the curl, rounded to 3 decimals.\n# Type your code here:\n"
       },
       "hints": [
         "Px = (P(x + h, y) - P(x - h, y)) / (2 * h)",
@@ -10755,7 +10755,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "The force (y, x) is the slope of the function xy, so the work from (0, 0) to (2, 3) depends only on the ends: 2 · 3 − 0 = 6. Forces like this, including gravity, are called conservative.",
+        "theory": "The force (y, x) is the slope of the function xy, so the work from (0, 0) to (2, 3) depends only on the ends: 2 × 3 − 0 = 6. Forces like this, including gravity, are called conservative.",
         "problem": "Find the work done by the force (y, x) from (0, 0) to (2, 3) along a straight line, then along the curve y = 3t² with x = 2t. Round to 3 decimals: ____, ____",
         "expected": [
           6,
@@ -10770,7 +10770,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "n = 1000\ndt = 1 / n\nline = 0\ncurve = 0\n# At each step add (force x * step x) + (force y * step y).\n"
+        "starter": "n = 1000\ndt = 1 / n\nline = 0\ncurve = 0\n# At each step add (force x * step x) + (force y * step y).\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(n):",
@@ -10808,7 +10808,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "xs = [0, 2, 2, 0]\nys = [0, 0, 2, 2]\ntotal = 0\n# Print curl * area, then the sum around the four sides.\n"
+        "starter": "xs = [0, 2, 2, 0]\nys = [0, 0, 2, 2]\ntotal = 0\n# Print curl * area, then the sum around the four sides.\n# Type your code here:\n"
       },
       "hints": [
         "print(2 * 2 * 2)",
@@ -10844,7 +10844,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "speeds = [0, 10, 14, 12]\ndistance = 0\n# Add the average of each pair of neighbouring readings.\n"
+        "starter": "speeds = [0, 10, 14, 12]\ndistance = 0\n# Add the average of each pair of neighbouring readings.\n# Type your code here:\n"
       },
       "hints": [
         "for i in range(len(speeds) - 1):",
@@ -10864,7 +10864,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "Cooling is proportional to the difference from the room, so T(t) = room + (start − room) · e^(−kt). To find when it reaches a target, solve for t: t = ln((start − room) / (target − room)) / k.",
+        "theory": "Cooling is proportional to the difference from the room, so T(t) = room + (start − room) × e^(−kt). To find when it reaches a target, solve for t: t = ln((start − room) / (target − room)) / k.",
         "problem": "Coffee starts at 90°C in a 20°C room with k = 0.1 per minute. Find its temperature after 10 minutes, then the minutes until it reaches 40°C. Round to 2 decimals: ____, ____",
         "expected": [
           45.75,
@@ -10879,7 +10879,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nroom = 20\nstart = 90\nk = 0.1\n# Print the temperature at 10 minutes, then the time to reach 40.\n"
+        "starter": "import math\nroom = 20\nstart = 90\nk = 0.1\n# Print the temperature at 10 minutes, then the time to reach 40.\n# Type your code here:\n"
       },
       "hints": [
         "print(round(room + (start - room) * math.exp(-k * 10), 2))",
@@ -10913,7 +10913,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nvolume = 1000\n# Solve for the radius, then use it to find the height.\n"
+        "starter": "import math\nvolume = 1000\n# Solve for the radius, then use it to find the height.\n# Type your code here:\n"
       },
       "hints": [
         "r = (volume / (2 * math.pi)) ** (1 / 3)",
@@ -10934,7 +10934,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "The force is kx, so the stored energy is the integral of kx, which is ½kx². When the spring lets go, that energy becomes motion: ½mv². Solving for speed gives v = √(2 · energy / m).",
+        "theory": "The force is kx, so the stored energy is the integral of kx, which is ½kx². When the spring lets go, that energy becomes motion: ½mv². Solving for speed gives v = √(2 × energy / m).",
         "problem": "A spring with k = 200 is squeezed 0.1 m, then launches a 0.02 kg ball. Find the energy in joules and the speed in meters per second: ____, ____",
         "expected": [
           1,
@@ -10949,7 +10949,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\nk = 200\nsqueeze = 0.1\nmass = 0.02\nn = 100\nenergy = 0\n# Add force * distance in 100 small steps, then find the speed.\n"
+        "starter": "import math\nk = 200\nsqueeze = 0.1\nmass = 0.02\nn = 100\nenergy = 0\n# Add force * distance in 100 small steps, then find the speed.\n# Type your code here:\n"
       },
       "hints": [
         "dx = squeeze / n",
@@ -10986,7 +10986,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "import math\naverage = 5\n# Print P(less than 5), then P(more than 10).\n"
+        "starter": "import math\naverage = 5\n# Print P(less than 5), then P(more than 10).\n# Type your code here:\n"
       },
       "hints": [
         "print(round(1 - math.exp(-5 / average), 3))",
@@ -11005,7 +11005,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "The rate is 0.5 · P · (1 − P / 100). When P is small the bracket is close to 1 and growth is fast. As P nears 100 the bracket nears 0 and growth stops. Euler's method steps the population forward one year at a time.",
+        "theory": "The rate is 0.5 × P × (1 − P / 100). When P is small the bracket is close to 1 and growth is fast. As P nears 100 the bracket nears 0 and growth stops. Euler's method steps the population forward one year at a time.",
         "problem": "Start with P = 10. Take three one-year steps and find P after each one, rounded to 2 decimals: ____, ____, ____",
         "expected": [
           14.5,
@@ -11021,7 +11021,7 @@
       },
       "codeTemplate": {
         "language": "python",
-        "starter": "P = 10\nlimit = 100\n# Take three Euler steps, printing P after each one.\n"
+        "starter": "P = 10\nlimit = 100\n# Take three Euler steps, printing P after each one.\n# Type your code here:\n"
       },
       "hints": [
         "for year in range(3):",

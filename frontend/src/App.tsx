@@ -70,6 +70,9 @@ type MathAnswerFeedback =
   | "invalid"
   | "no-result"
   | "unexpected-result"
+  | "answer-wrong"
+  | "code-wrong"
+  | "needs-answer"
   | "configuration-error";
 const EMPTY_CIRCUIT: CircuitState = { parts: [], wires: [] };
 const CodeEditor = lazy(() => import("./components/CodeEditor"));
@@ -115,6 +118,9 @@ export default function App() {
   const [mathRunId, setMathRunId] = useState(0);
   const [mathAnswer, setMathAnswer] = useState("");
   const [selectedMathChoice, setSelectedMathChoice] = useState<number | null>(null);
+  // Which lesson the results below belong to. For one render after switching lessons they
+  // are still the previous lesson's, and must not complete the new one.
+  const [workLessonId, setWorkLessonId] = useState<number | null>(null);
   const [mathAnswerFeedback, setMathAnswerFeedback] = useState<MathAnswerFeedback | null>(null);
   const [ledLevels, setLedLevels] = useState<Map<string, number>>(new Map());
   const [currentWires, setCurrentWires] = useState<Map<number, boolean>>(new Map());
@@ -260,15 +266,8 @@ export default function App() {
   const displayLesson = { ...lesson, title: lessonTitle, description: lessonDescription };
   const mathCodeSnippet =
     lesson.kind === "math"
-      ? [
-          lesson.codeTemplate.starter
-            .split("\n")
-            .filter((line) => line.trim() && !line.trim().startsWith("#"))
-            .join("\n"),
-          lesson.hints.join("\n"),
-        ]
-          .filter(Boolean)
-          .join("\n")
+      ? // Only what is left to type: the starter lines are already in the editor.
+        lesson.hints.join("\n")
       : "";
   const starter = saved[lesson.id]?.sketch ?? lesson.codeTemplate.starter;
 
@@ -407,6 +406,7 @@ export default function App() {
   // Changing lessons resets the workspace.
   useEffect(() => {
     stopSim();
+    setWorkLessonId(lesson.id);
     setSerial([]);
     setMathValues([]);
     setMathRunId(0);
@@ -824,9 +824,10 @@ export default function App() {
   const typedHints = lesson.hints.map((h) => codeNorm.includes(normalize(h)));
   const allTyped = lesson.hints.length > 0 && typedHints.every(Boolean);
   const lessonPassed =
-    lesson.kind === "math"
+    workLessonId === lesson.id &&
+    (lesson.kind === "math"
       ? mathAnswerFeedback === "correct" && (isGuidedMath || ranClean)
-      : allTyped && ranClean && circuitOk;
+      : allTyped && ranClean && circuitOk);
   const completed = Boolean(saved[lesson.id]?.completed) || lessonPassed;
 
   // Compact layout: each lesson is a row of steps you tap or swipe through.
@@ -853,11 +854,17 @@ export default function App() {
           { id: "canvas", label: "Workspace" },
           { id: "guide", label: t("tabGuide") },
         ]
-      : [
-          { id: "guide", label: t("tabGuide") },
-          { id: "editor", label: t("stepCode") },
-          { id: "console", label: t("stepRun"), done: lessonPassed },
-        ];
+      : lesson.kind === "math"
+        ? [
+            { id: "guide", label: "Learn", done: completed || parseMathAnswer(mathAnswer) !== null },
+            { id: "editor", label: t("stepCode"), done: completed || allTyped },
+            { id: "console", label: t("stepRun"), done: completed },
+          ]
+        : [
+            { id: "guide", label: t("tabGuide") },
+            { id: "editor", label: t("stepCode") },
+            { id: "console", label: t("stepRun"), done: lessonPassed },
+          ];
   const activeTab = lessonSteps.some((s) => s.id === mobileTab) ? mobileTab : lessonSteps[0].id;
   const goToStep = (id: MobileTab) => {
     const index = (target: MobileTab) => lessonSteps.findIndex((s) => s.id === target);
@@ -868,7 +875,7 @@ export default function App() {
     document.querySelector(".mobile-tabs")?.scrollIntoView({ block: "start" });
   };
   const runFromEditor = () => {
-    runSketch();
+    runLesson();
     if (isCompact) goToStep("console");
   };
 
@@ -922,23 +929,95 @@ export default function App() {
         setMathAnswerFeedback("no-result");
         return;
       }
-      const matches =
-        submitted.length === values.length &&
-        submitted.every(
-          (value, index) =>
-            Math.abs(value - values[index]) <=
-            1e-9 * Math.max(1, Math.abs(value), Math.abs(values[index])),
-        );
-      // A prediction that agrees with a wrong program is still wrong, so the program's
-      // own output must be right too (allowing for how many decimals were printed).
-      const expected = lesson.math?.expected;
-      const programIsRight =
-        !expected ||
-        (expected.length === values.length &&
-          expected.every((value, index) => Math.abs(value - values[index]) <= 6e-4 * Math.max(1, Math.abs(value))));
-      setMathAnswerFeedback(!matches ? "incorrect" : programIsRight ? "correct" : "unexpected-result");
+      // Allow for how many decimals were typed or printed.
+      const agree = (a: number[], b: number[]) =>
+        a.length === b.length &&
+        a.every((value, index) => Math.abs(value - b[index]) <= 6e-4 * Math.max(1, Math.abs(value)));
+      // Judge the answer and the program separately, so the learner knows which to fix.
+      const expected = lesson.math?.expected ?? values;
+      const answerIsRight = agree(expected, submitted);
+      const programIsRight = agree(expected, values);
+      setMathAnswerFeedback(
+        answerIsRight && programIsRight
+          ? "correct"
+          : programIsRight
+            ? "answer-wrong"
+            : answerIsRight
+              ? "code-wrong"
+              : agree(values, submitted)
+                ? "unexpected-result"
+                : "incorrect",
+      );
     });
   };
+
+  const mathBlanks = (lesson.math?.problem.split("____").length ?? 1) - 1;
+
+  /** Every Run button: math lessons are also checked, so running can finish the lesson. */
+  function runLesson() {
+    if (lesson.kind !== "math") runSketch();
+    else if (parseMathAnswer(mathAnswer)) checkMathAnswer();
+    else runSketch((values, failed) => setMathAnswerFeedback(failed || !values.length ? "no-result" : "needs-answer"));
+  }
+
+  const printed = mathValues.join(", ");
+  const mathFeedbackText: Record<MathAnswerFeedback, string> = isGuidedMath
+    ? {
+        correct: "That's right! Your answer is coming to life.",
+        incorrect: "Not quite. Look at the question and try another answer.",
+        invalid: "Choose one of the answer cards first.",
+        "configuration-error": "This activity is missing its answer key. Please let a teacher know.",
+        "no-result": "",
+        "unexpected-result": "",
+        "answer-wrong": "",
+        "code-wrong": "",
+        "needs-answer": "",
+      }
+    : {
+        correct: `Correct! Your code printed ${printed}, and your answer matches.`,
+        "answer-wrong": `Your code is right: it printed ${printed}. Your answer is different, so check your math in step 1.`,
+        "code-wrong": `Your answer is right, but your code printed ${printed}. Compare it with the lines in step 2.`,
+        incorrect: `Not there yet. Your code printed ${printed}. Compare it with the lines in step 2, then check your math in step 1.`,
+        "unexpected-result": "Your answer matches your code, but it is not the answer to this problem yet. Compare your code with the lines in step 2.",
+        "needs-answer": `Your code ran and printed ${printed}. Now type your answer in step 1 to finish.`,
+        "no-result": "Your code did not print a number yet. Look at the program output for an error, then compare your code with the lines in step 2.",
+        invalid: "Type a number for each blank, with a comma between them.",
+        "configuration-error": "This activity is missing its answer key. Please let a teacher know.",
+      };
+  const mathFeedback = mathAnswerFeedback && (
+    <p className={`math-answer-feedback ${mathAnswerFeedback}`} role="status" aria-live="polite">
+      {mathFeedbackText[mathAnswerFeedback]}
+    </p>
+  );
+  /** The step that needs attention after a check, for a one-tap way back on phones. */
+  const mathFixStep: { id: MobileTab; label: string } | null =
+    mathAnswerFeedback === "answer-wrong" || mathAnswerFeedback === "needs-answer" || mathAnswerFeedback === "invalid"
+      ? { id: "guide", label: "← Go to step 1" }
+      : mathAnswerFeedback && mathAnswerFeedback !== "correct"
+        ? { id: "editor", label: "← Go to step 2" }
+        : null;
+
+  // Keep the next line to type in view above the phone editor.
+  const nextHint = typedHints.indexOf(false);
+  useEffect(() => {
+    const row = document.querySelector<HTMLElement>(".hints > .hint.next");
+    const list = row?.parentElement;
+    if (isCompact && row && list) list.scrollTop = row.offsetTop - list.offsetTop - 34;
+  }, [isCompact, nextHint, activeTab, lesson.id]);
+
+  const nextLesson = trackLessons.filter((l) => l.id > lesson.id).sort((a, b) => a.id - b.id)[0];
+  const nextLessonButton = completed && nextLesson && (
+    <button
+      type="button"
+      className="next-lesson"
+      onClick={() => {
+        setLessonId(nextLesson.id);
+        window.scrollTo(0, 0);
+      }}
+    >
+      {t("nextLesson")} →
+    </button>
+  );
 
   useEffect(() => {
     if (lessonPassed && !saved[lesson.id]?.completed) {
@@ -1146,6 +1225,7 @@ export default function App() {
                 {t("lesson")} {displayedLessonNumber} — {lessonTitle}
               </h3>
               {completed && <span className="lesson-done">✓ {t("completed")}</span>}
+              {nextLessonButton}
               {offline && (
                 <span className="offline">{t("backendOffline")}</span>
               )}
@@ -1178,6 +1258,7 @@ export default function App() {
                 {t("lesson")} {displayedLessonNumber} — {lessonTitle}
               </h3>
               {completed && <span className="lesson-done">✓ {t("completed")}</span>}
+              {nextLessonButton}
               {offline && <span className="offline">{t("backendOffline")}</span>}
             </header>
             <ReactCourse
@@ -1203,6 +1284,7 @@ export default function App() {
                 {t("lesson")} {displayedLessonNumber} — {lessonTitle}
               </h3>
               {completed && <span className="lesson-done">✓ {t("completed")}</span>}
+              {nextLessonButton}
               {offline && <span className="offline">{t("backendOffline")}</span>}
             </header>
             <NumericalLab
@@ -1231,6 +1313,7 @@ export default function App() {
               {t("lesson")} {displayedLessonNumber} — {lessonTitle}
             </h3>
             {completed && <span className="lesson-done">✓ {t("completed")}</span>}
+              {nextLessonButton}
             {offline && (
               <span className="offline">{t("backendOffline")}</span>
             )}
@@ -1253,7 +1336,7 @@ export default function App() {
               >
                 {done !== undefined && (
                   <span className="step-mark" aria-label={done ? t("completed") : undefined}>
-                    {done ? "✓" : hasWiring ? index + 1 : "▶"}
+                    {done ? "✓" : hasWiring || lesson.kind === "math" ? index + 1 : "▶"}
                   </span>
                 )}
                 {label}
@@ -1423,11 +1506,11 @@ export default function App() {
               {lesson.kind === "math" ? (
                 <>
                   <div className="panel-label">{subject} Guide</div>
-                  <h4>Lesson theory</h4>
+                  <h4>The idea</h4>
                   <p className="why">
                     {lesson.math?.theory ?? lessonDescription}
                   </p>
-                  <h5>1. {isGuidedMath ? "Solve and choose your prediction" : "Solve and make a prediction"}</h5>
+                  <h5>1. {isGuidedMath ? "Solve and choose your answer" : "Work it out"}</h5>
                   <p className={`math-problem${mathRunId ? " math-problem-result" : ""}`}>
                     {lesson.math?.problem ?? lessonDescription}
                   </p>
@@ -1435,7 +1518,10 @@ export default function App() {
                     className="math-answer-form"
                     onSubmit={(event) => {
                       event.preventDefault();
-                      checkMathAnswer();
+                      if (!isCompact || isGuidedMath) runLesson();
+                      else if (!parseMathAnswer(mathAnswer)) setMathAnswerFeedback("invalid");
+                      else if (allTyped) runFromEditor();
+                      else goToStep("editor");
                     }}
                   >
                     {isGuidedMath ? (
@@ -1464,7 +1550,7 @@ export default function App() {
                       </>
                     ) : (
                       <>
-                        <label htmlFor="math-answer">Your prediction</label>
+                        <label htmlFor="math-answer">Your answer</label>
                         <div className="math-answer-controls">
                           <input
                             id="math-answer"
@@ -1474,7 +1560,7 @@ export default function App() {
                             autoCorrect="off"
                             spellCheck={false}
                             enterKeyHint="go"
-                            placeholder="Type your answer"
+                            placeholder={mathBlanks > 1 ? `${mathBlanks} numbers, with commas between` : "Type a number"}
                             value={mathAnswer}
                             onChange={(event) => {
                               setMathAnswer(event.target.value);
@@ -1482,54 +1568,35 @@ export default function App() {
                             }}
                           />
                         </div>
-                        {lesson.math?.problem.includes("____") &&
-                          lesson.math.problem.split("____").length > 2 && (
-                          <span className="math-answer-help">
-                            Enter answers in blank order, separated by commas.
-                          </span>
-                          )}
-                        <h5>2. Type the Python code in the editor</h5>
-                        <p className="why">
-                          {isCompact ? "Open the Code step." : "Use the code editor beside this guide."} Type these
-                          lines, then run the program to see what your code calculates.
-                        </p>
-                        <pre className="math-code-snippet">
-                          <code>{mathCodeSnippet}</code>
-                        </pre>
-                        <p className="why">
-                          The visual result is built from the numbers your program actually prints.
-                          Program Output and the graph update from the same run.
-                        </p>
-                        <button className="math-check-button" type="submit" disabled={running}>
-                          3. Run code and check prediction
-                        </button>
+                        <span className="math-answer-help">
+                          Not sure? Make your best guess. You can change it after your code runs.
+                        </span>
+                        {isCompact ? (
+                          <button className="math-check-button" type="submit" disabled={running}>
+                            {allTyped ? "Next: run it →" : "Next: type the code →"}
+                          </button>
+                        ) : (
+                          <>
+                            <h5>2. Type the code</h5>
+                            <p className="why">
+                              The first lines are already in the editor. Type these below the last # line. (A line
+                              that starts with # is only a note, so Python skips it.)
+                            </p>
+                            <pre className="math-code-snippet">
+                              <code>{mathCodeSnippet}</code>
+                            </pre>
+                            <h5>3. Run it</h5>
+                            <p className="why">
+                              Your code does the same math. The graph shows the numbers it prints.
+                            </p>
+                            <button className="math-check-button" type="submit" disabled={running}>
+                              Run and check my answer
+                            </button>
+                          </>
+                        )}
                       </>
                     )}
-                    {mathAnswerFeedback && (
-                      <p
-                        className={`math-answer-feedback ${mathAnswerFeedback}`}
-                        role="status"
-                        aria-live="polite"
-                      >
-                        {mathAnswerFeedback === "correct"
-                          ? isGuidedMath
-                            ? "That's right! Your answer is coming to life."
-                            : "Correct — your answer matches the result of your Python program."
-                          : mathAnswerFeedback === "incorrect"
-                            ? isGuidedMath
-                              ? "Not quite. Look at the question and try another answer."
-                              : "Not quite. Review the lesson theory or adjust your Python calculation, then try again."
-                            : mathAnswerFeedback === "invalid"
-                              ? isGuidedMath
-                                ? "Choose one of the answer cards first."
-                                : "Enter a number for each blank. Separate multiple answers with commas."
-                              : mathAnswerFeedback === "unexpected-result"
-                                ? "Your prediction matches your program, but that is not the answer to this problem yet. Compare your code with step 2 and try again."
-                              : mathAnswerFeedback === "configuration-error"
-                                ? "This activity is missing its answer key. Please let a teacher know."
-                                : "Your program must run successfully and print numeric results before the answer can be checked."}
-                      </p>
-                    )}
+                    {(!isCompact || isGuidedMath || mathAnswerFeedback === "invalid") && mathFeedback}
                     {!isGuidedMath && (
                       <MathVisualModel
                         key={`${lesson.id}:${mathRunId}`}
@@ -1635,8 +1702,14 @@ export default function App() {
                 </details>
               )}
               <div className="hints">
-                <div className="hints-title">{t("hintsTitle")}</div>
-                {lesson.kind === "math" ? (
+                <div className="hints-title">
+                  {lesson.kind !== "math"
+                    ? t("hintsTitle")
+                    : isCompact
+                      ? "Type these lines below. Spaces at the start are added for you."
+                      : "Type these below the last # line:"}
+                </div>
+                {lesson.kind === "math" && !isCompact ? (
                   <details className="math-hints">
                     <summary>Need a coding hint? Show steps.</summary>
                     {lesson.hints.map((hint, i) => (
@@ -1650,7 +1723,10 @@ export default function App() {
                   </details>
                 ) : (
                   lesson.hints.map((hint, i) => (
-                    <div className={typedHints[i] ? "hint done" : "hint"} key={hint}>
+                    <div
+                      className={typedHints[i] ? "hint done" : i === nextHint ? "hint next" : "hint"}
+                      key={hint}
+                    >
                       <span className="hint-label">
                         {typedHints[i] ? "✓" : (HINT_LABELS[i] ?? "•")}
                       </span>
@@ -1672,9 +1748,20 @@ export default function App() {
 
           <footer className="console">
             {!isGuidedMath && (
-              <button className={`run compact-run${running ? " stop" : ""}`} onClick={running ? stopSim : () => runSketch()}>
+              <button className={`run compact-run${running ? " stop" : completed ? " quiet" : ""}`} onClick={running ? stopSim : runLesson}>
                 {running ? t("stop") : t("run")}
               </button>
+            )}
+            {isCompact && (
+              <div className="run-result">
+                {!isGuidedMath && mathFeedback}
+                {mathFixStep && !running && (
+                  <button type="button" className="fix-step" onClick={() => goToStep(mathFixStep.id)}>
+                    {mathFixStep.label}
+                  </button>
+                )}
+                {nextLessonButton}
+              </div>
             )}
             <div className="console-pane">
               <p className="panel-label">
@@ -1697,10 +1784,10 @@ export default function App() {
                       : `${lesson.output.initial}\n${lesson.output.status}`}
               </pre>
             </div>
-            <div className="console-pane diagnostics">
+            {lesson.kind !== "math" && <div className="console-pane diagnostics">
               <p className="panel-label">{t("diagnostics")}</p>
               <div className="diag-list">
-                {lesson.kind === "math" ? null : lesson.kind === "vision" ? (
+                {lesson.kind === "vision" ? (
                   <div className="diag diag-ok">
                     <span className="diag-badge">✓ pixels</span>
                     {t("pixelDiagnostic")}
@@ -1717,7 +1804,7 @@ export default function App() {
                   ))
                 )}
               </div>
-            </div>
+            </div>}
           </footer>
         </main>
         )}

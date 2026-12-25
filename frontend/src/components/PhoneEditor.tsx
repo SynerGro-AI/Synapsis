@@ -35,6 +35,7 @@ export default function PhoneEditor({ starter, language = "cpp", handleRef, onCh
   useLayoutEffect(() => {
     if (!boxRef.current) return;
     boxRef.current.value = starter;
+    boxRef.current.setSelectionRange(starter.length, starter.length);
     previousRef.current = starter;
     setLineCount(starter.split("\n").length);
   }, [starter]);

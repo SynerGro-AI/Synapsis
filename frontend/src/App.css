@@ -325,6 +325,11 @@
   border-color: #444;
 }
 
+.hint.next {
+  border-color: #e8a33d;
+  background: #35290f;
+}
+
 .hint.done {
   border-color: #3f7a3f;
   background: #1c2a1c;
@@ -1770,6 +1775,9 @@
 .math-answer-feedback.incorrect,
 .math-answer-feedback.invalid,
 .math-answer-feedback.unexpected-result,
+.math-answer-feedback.answer-wrong,
+.math-answer-feedback.code-wrong,
+.math-answer-feedback.needs-answer,
 .math-answer-feedback.no-result {
   color: #f0b46f;
 }
@@ -1911,6 +1919,26 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.next-lesson {
+  flex: 0 0 auto;
+  margin-left: 14px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #2e7d32;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.next-lesson:hover {
+  background: #37923c;
+}
+.run-result {
+  display: none;
 }
 
 .phone-editor {
@@ -3785,6 +3813,71 @@
     border-top: 1px solid #353535;
     color: #cfe6f7;
     font-size: 14px;
+  }
+
+  .main:has(.mobile-tabs) .topbar .next-lesson {
+    display: none;
+  }
+  .run-result {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    gap: 8px;
+    width: calc(100% - 20px);
+    margin: 0 10px;
+  }
+  .run-result:not(:empty) {
+    margin-bottom: 10px;
+  }
+  .run-result .math-answer-feedback {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .run-result button,
+  .math-check-button {
+    min-height: 50px;
+    margin: 0;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  .run-result .fix-step {
+    border: 1px solid #e8a33d;
+    background: #35290f;
+    color: #ffd793;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .math-check-button {
+    width: 100%;
+  }
+  /* What to type sits directly above where you type it. */
+  .m-editor .editor-bar {
+    order: -2;
+  }
+  .m-editor .hints {
+    order: -1;
+    max-height: 40%;
+    border-top: 0;
+    border-bottom: 1px solid #444;
+  }
+  .m-editor .hints-title {
+    color: #c9c9c9;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .m-editor .python-indent-note {
+    display: none;
+  }
+  .compact-run.quiet {
+    border: 1px solid #4f8a4f;
+    background: transparent;
+    color: #9bd49b;
+  }
+  .m-editor .hint {
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .compact-run {

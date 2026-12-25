@@ -20,7 +20,7 @@ const lessons = [
   {
     title: "Where Will the Ball Land?",
     description: "A thrown ball moves sideways at a steady speed while gravity pulls it down. Those two simple motions together make its curved path.",
-    theory: "Launched at speed v and angle θ, a ball lands v² · sin(2θ) / g away and rises to v² · sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
+    theory: "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
     problem: "A ball leaves the ground at 20 m/s and 45°. How far does it travel, and how high does it go, in meters? Round to 2 decimals: ____, ____",
     expected: [40.82, 10.2],
     starter: "import math\nv = 20\ng = 9.8\nangle = math.radians(45)\n# Print the distance, then the greatest height.\n",
@@ -65,7 +65,7 @@ const lessons = [
   {
     title: "Read the Age of a Fossil",
     description: "Living things keep taking in carbon-14. When they die, it slowly decays like a clock that has just been started.",
-    theory: "Half of any carbon-14 is gone after 5730 years, so the fraction left is 0.5^(years / 5730). Working backwards, years = 5730 · log₂(1 / fraction). The method works up to about 50,000 years, after which too little is left to measure.",
+    theory: "Half of any carbon-14 is gone after 5730 years, so the fraction left is 0.5^(years / 5730). Working backwards, years = 5730 × log₂(1 / fraction). The method works up to about 50,000 years, after which too little is left to measure.",
     problem: "What fraction of the carbon-14 is left after 11,460 years? And how many years old is a sample with 80% left, to the nearest year? ____, ____",
     expected: [0.25, 1845],
     starter: "import math\nhalf_life = 5730\n# Print the fraction after 11460 years, then the age with 0.8 left.\n",
@@ -101,7 +101,7 @@ const lessons = [
     math: { theory, problem, expected },
     featuredComponent: "math",
     circuit: { palette: [], required: [], notes: "" },
-    codeTemplate: { language: "python", starter },
+    codeTemplate: { language: "python", starter: `${starter}# Type your code here:\n` },
     hints,
     output: { initial: "Run your program to see the result.", status: "Waiting for your Python..." },
   };
