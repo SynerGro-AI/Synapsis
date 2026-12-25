@@ -312,7 +312,7 @@ export default function NumericalLab({
               <input
                 className="lab-variable-value"
                 value={v.value}
-                inputMode="decimal"
+                autoComplete="off"
                 placeholder="0"
                 onChange={(event) => updateVariable(index, { value: event.target.value })}
               />
@@ -348,11 +348,11 @@ export default function NumericalLab({
             <>
               <label className="lab-field">
                 <span>from a</span>
-                <input value={aText} inputMode="decimal" onChange={(e) => setAText(e.target.value)} />
+                <input value={aText} autoComplete="off" onChange={(e) => setAText(e.target.value)} />
               </label>
               <label className="lab-field">
                 <span>to b</span>
-                <input value={bText} inputMode="decimal" onChange={(e) => setBText(e.target.value)} />
+                <input value={bText} autoComplete="off" onChange={(e) => setBText(e.target.value)} />
               </label>
             </>
           )}
@@ -376,7 +376,7 @@ export default function NumericalLab({
           {(mode === "derivative" || mode === "root") && (
             <label className="lab-field">
               <span>{mode === "root" ? "start x0" : "at x0"}</span>
-              <input value={x0Text} inputMode="decimal" onChange={(e) => setX0Text(e.target.value)} />
+              <input value={x0Text} autoComplete="off" onChange={(e) => setX0Text(e.target.value)} />
             </label>
           )}
           {mode === "root" && (

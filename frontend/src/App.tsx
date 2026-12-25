@@ -11,7 +11,8 @@ import ReactCourse from "./components/ReactCourse";
 import NumericalLab from "./components/NumericalLab";
 import FeedbackWidget from "./components/FeedbackWidget";
 import VisionCanvas, { type VisionFrame } from "./components/VisionCanvas";
-import { useCompactLayout } from "./useCompactLayout";
+import { isTouchDevice, useCompactLayout, useKeyboardAwareHeight } from "./useCompactLayout";
+import PhoneEditor from "./components/PhoneEditor";
 import MathGraph from "./components/MathGraph";
 import MathVisualModel from "./components/MathVisualModel";
 import { ArduinoSim, analyzeSketch, type SimIO } from "./sim/arduino";
@@ -49,9 +50,13 @@ const numericOutput = (line: string) =>
       return Number.isFinite(value) ? [value] : [];
     });
 const parseMathAnswer = (answer: string) => {
-  const tokens = answer.split(",").map((token) => token.trim());
+  // Accept what a texting keyboard produces: long dashes, and spaces between numbers.
+  const tokens = answer
+    .replace(/[−–—]/g, "-")
+    .split(/[\s,;]+/)
+    .filter(Boolean);
   if (
-    !answer.trim() ||
+    !tokens.length ||
     tokens.some((token) => !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(token))
   ) {
     return null;
@@ -96,6 +101,7 @@ export default function App() {
 
   // Mobile: which single panel is showing, and whether the lesson drawer is open.
   const isCompact = useCompactLayout();
+  useKeyboardAwareHeight(isCompact);
   const [mobileTab, setMobileTab] = useState<MobileTab>("parts");
   const [stepDirection, setStepDirection] = useState<"next" | "back">("next");
   const swipeRef = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -1463,8 +1469,11 @@ export default function App() {
                           <input
                             id="math-answer"
                             type="text"
-                            inputMode="decimal"
                             autoComplete="off"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            enterKeyHint="go"
                             placeholder="Type your answer"
                             value={mathAnswer}
                             onChange={(event) => {
@@ -1481,8 +1490,8 @@ export default function App() {
                           )}
                         <h5>2. Type the Python code in the editor</h5>
                         <p className="why">
-                          Use the code editor beside this guide. Type these lines, then run the program
-                          to see what your code calculates.
+                          {isCompact ? "Open the Code step." : "Use the code editor beside this guide."} Type these
+                          lines, then run the program to see what your code calculates.
                         </p>
                         <pre className="math-code-snippet">
                           <code>{mathCodeSnippet}</code>
@@ -1585,7 +1594,15 @@ export default function App() {
                   </button>
                 )}
               </div>
-              {editorActivated ? (
+              {isTouchDevice ? (
+                <PhoneEditor
+                  key={`${lesson.id}:${restoreCount}`}
+                  starter={starter}
+                  language={lesson.codeTemplate.language}
+                  handleRef={editorRef}
+                  onChange={setCode}
+                />
+              ) : editorActivated ? (
                 <Suspense
                   fallback={
                     <div className="editor-load-placeholder" role="status">

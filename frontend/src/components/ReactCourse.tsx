@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import type { Lesson } from "../api";
 
+import PhoneEditor from "./PhoneEditor";
+import { isTouchDevice } from "../useCompactLayout";
+
 const CodeEditor = lazy(() => import("./CodeEditor"));
 
 interface ReactCourseProps {
@@ -309,12 +312,16 @@ export default function ReactCourse({
           </div>
           <Suspense fallback={<div className="react-editor-loading">Loading code editor…</div>}>
             <div className="react-editor">
-              <CodeEditor
-                starter={lesson.codeTemplate.starter}
-                language="javascript"
-                reactCompletions
-                onChange={setCode}
-              />
+              {isTouchDevice ? (
+                <PhoneEditor starter={lesson.codeTemplate.starter} language="javascript" onChange={setCode} />
+              ) : (
+                <CodeEditor
+                  starter={lesson.codeTemplate.starter}
+                  language="javascript"
+                  reactCompletions
+                  onChange={setCode}
+                />
+              )}
             </div>
           </Suspense>
           <details className="react-hint">

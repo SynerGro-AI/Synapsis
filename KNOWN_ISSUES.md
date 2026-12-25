@@ -45,6 +45,11 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **Math answers could not be typed on an iPhone.** The answer box opened a number
+  pad with no comma or minus sign. It now uses the normal keyboard.
+- **Phones used a desktop code editor that does not support them.** Touch devices
+  now get a light editor that works with the phone's own keyboard, undoes curly
+  quotes and long dashes, and stays visible above the keys.
 - **The circuit slid away while drawing a wire on a phone.** One finger now draws,
   taps and moves parts without moving the screen. Two fingers zoom and pan. A
   magnifier shows the pin hidden under the finger.
