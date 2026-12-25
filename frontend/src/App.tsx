@@ -871,9 +871,7 @@ export default function App() {
     if (!isCompact || event.touches.length !== 1) return;
     const target = event.target as HTMLElement;
     // Leave gestures alone where sideways dragging already means something.
-    if (target.closest(".monaco-editor, input, textarea, select, pre, .step-parts .part")) return;
-    const canvas = target.closest<HTMLElement>(".wokwi-canvas");
-    if (canvas && canvas.scrollWidth > canvas.clientWidth + 2) return;
+    if (target.closest(".monaco-editor, input, textarea, select, pre, .wokwi-canvas")) return;
     swipeRef.current = { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() };
   };
   const onSwipeEnd = (event: React.TouchEvent) => {

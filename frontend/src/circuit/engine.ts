@@ -42,6 +42,10 @@ export interface Wire {
   to: Terminal;
 }
 
+export const sameTerminal = (a: Terminal, b: Terminal) => a.part === b.part && a.pin === b.pin;
+export const joins = (wire: Wire, a: Terminal, b: Terminal) =>
+  (sameTerminal(wire.from, a) && sameTerminal(wire.to, b)) || (sameTerminal(wire.from, b) && sameTerminal(wire.to, a));
+
 export interface CircuitState {
   parts: PlacedPart[];
   wires: Wire[];

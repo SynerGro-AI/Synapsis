@@ -2,12 +2,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import "@wokwi/elements";
 import {
   PART_LABELS,
+  joins,
+  sameTerminal,
   type CircuitState,
   type PartType,
   type Terminal,
   type Wire,
 } from "../circuit/engine";
-import { PartsShelf, WirePicker } from "./TouchWiring";
+import { PartsShelf, PinLoupe, WirePicker } from "./TouchWiring";
 
 const SCALE: Record<string, number> = {
   uno: 0.62,
@@ -345,6 +347,9 @@ interface CircuitCanvasProps {
 }
 
 const UNO_POS = { x: 16, y: 10 };
+const MAX_ZOOM = 5;
+/** A finger that moves less than this (in screen px) was a tap, not a drag. */
+const TAP_SLOP = 10;
 
 /** Extent of everything on the stage, in unscaled stage coordinates. */
 function contentBounds(container: HTMLElement, lastId?: string) {
@@ -396,9 +401,15 @@ export default function CircuitCanvas({
   const [pickPart, setPickPart] = useState<string | null>(null);
   const [pickFrom, setPickFrom] = useState<Terminal | null>(null);
   const [lastWire, setLastWire] = useState<Wire | null>(null);
+  // Where the finger is while it draws a wire; drives the magnifier.
+  const [loupe, setLoupe] = useState<{ x: number; y: number; side: "left" | "right" } | null>(null);
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
   const zoomFocusRef = useRef<{ sx: number; sy: number; cx: number; cy: number } | null>(null);
+  // Once the learner zooms by hand, stop re-fitting the circuit behind their back.
+  const [handZoomed, setHandZoomed] = useState(false);
+  const handZoomedRef = useRef(handZoomed);
+  handZoomedRef.current = handZoomed;
 
   // Zoom about a focal point: keep stage coords (sx,sy) under canvas point
   // (cx,cy). Defaults to the visible center (used by the +/- buttons).
@@ -406,8 +417,9 @@ export default function CircuitCanvas({
     const el = containerRef.current;
     if (!el) return;
     const z = zoomRef.current;
-    const nz = Math.min(3, Math.max(minZoom, Math.round(next * 100) / 100));
+    const nz = Math.min(MAX_ZOOM, Math.max(minZoom, Math.round(next * 100) / 100));
     if (nz === z) return;
+    setHandZoomed(true);
     const fx = cx ?? el.clientWidth / 2;
     const fy = cy ?? el.clientHeight / 2;
     zoomFocusRef.current = { sx: (el.scrollLeft + fx) / z, sy: (el.scrollTop + fy) / z, cx: fx, cy: fy };
@@ -481,6 +493,15 @@ export default function CircuitCanvas({
   // Compact layout: keep the whole circuit in view when the step, the parts or the
   // space left for the drawing changes (the pin picker grows and shrinks beneath it).
   const partCount = circuit.parts.length;
+  const fitCircuit = useCallback(() => {
+    const el = containerRef.current;
+    if (!el?.clientWidth) return;
+    const { right, bottom } = contentBounds(el);
+    const fit = Math.min(el.clientWidth / (right + 16), el.clientHeight / (bottom + 16), 1.6);
+    setZoom(Math.max(0.4, Math.floor(fit * 100) / 100));
+    el.scrollTo(0, 0);
+    setHandZoomed(false);
+  }, []);
   useEffect(() => {
     if (!step) {
       setZoom((z) => Math.max(1, z));
@@ -488,18 +509,15 @@ export default function CircuitCanvas({
     }
     const el = containerRef.current;
     if (!el) return;
-    const fitCircuit = () => {
-      if (!el.clientWidth) return;
-      const { right, bottom } = contentBounds(el);
-      const fit = Math.min(el.clientWidth / (right + 16), el.clientHeight / (bottom + 16), 1.6);
-      setZoom(Math.max(0.4, Math.floor(fit * 100) / 100));
-      el.scrollTo(0, 0);
-    };
+    let first = true;
     // Reports once straight away, then on every size change.
-    const observer = new ResizeObserver(fitCircuit);
+    const observer = new ResizeObserver(() => {
+      if (first || !handZoomedRef.current) fitCircuit();
+      first = false;
+    });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [step, partCount]);
+  }, [step, partCount, fitCircuit]);
 
   const anchorOf = useCallback(
     (t: Terminal): PinAnchor | null =>
@@ -623,21 +641,135 @@ export default function CircuitCanvas({
   dragPartRef.current = dragPart;
   const nearestPinRef = useRef(nearestPin);
   nearestPinRef.current = nearestPin;
+  // The pointer that started the current press, for telling taps from drags.
+  const pressRef = useRef({ x: 0, y: 0, touch: false, moved: false });
+  const ignoreClickRef = useRef(false);
 
-  function startWireAt(pt: { x: number; y: number }): boolean {
-    const near = nearestPin(pt, GRAB_RADIUS);
+  // Fingers are measured on the screen, so their reach shrinks as you zoom in.
+  const reach = (mouseRadius: number, touchPx: number) =>
+    pressRef.current.touch ? touchPx / zoomRef.current : mouseRadius;
+  const snapRadius = () => reach(SNAP_RADIUS, 28);
+
+  function showLoupe(e: { clientX: number }, pt: { x: number; y: number }) {
+    if (!pressRef.current.touch) return;
+    const rect = containerRef.current!.getBoundingClientRect();
+    setLoupe({ ...pt, side: e.clientX - rect.left < rect.width / 2 ? "right" : "left" });
+  }
+
+  function notePress(e: React.PointerEvent) {
+    pressRef.current = { x: e.clientX, y: e.clientY, touch: e.pointerType === "touch", moved: false };
+    ignoreClickRef.current = false;
+  }
+
+  function startWireAt(e: { clientX: number }, pt: { x: number; y: number }): boolean {
+    const near = nearestPin(pt, reach(GRAB_RADIUS, 24));
     if (!near) return false;
     setDragWire({ from: near.t, x: near.x, y: near.y });
     setSelectedWire(null);
     setHoverPin({ t: near.t, x: near.x, y: near.y });
+    showLoupe(e, pt);
     return true;
   }
 
+  function connect(wire: Wire) {
+    const { wires } = circuitRef.current;
+    if (sameTerminal(wire.from, wire.to) || wires.some((other) => joins(other, wire.from, wire.to))) return;
+    onCircuitChange({ ...circuitRef.current, wires: [...wires, wire] });
+    setLastWire(wire);
+    if (step) {
+      setPickFrom(null);
+      choosePart(null);
+    }
+  }
+
+  /** A tap picks the pin when it is clearly separate from its neighbors, otherwise its part. */
+  function tapNearPin(t: Terminal, x: number, y: number) {
+    const gap = Math.min(
+      ...Object.entries(anchors).flatMap(([part, pins]) =>
+        pins.filter((pin) => part !== t.part || pin.name !== t.pin).map((pin) => Math.hypot(pin.x - x, pin.y - y)),
+      ),
+    );
+    if (gap * zoomRef.current < 22) choosePart(t.part);
+    else if (pickFrom) connect({ from: pickFrom, to: t });
+    else {
+      setPickFrom(t);
+      setPickPart(null);
+      setLastWire(null);
+    }
+  }
+
+  // ---- Two fingers: pinch to zoom, move together to pan ----
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const fingers = new Map<number, { x: number; y: number }>();
+    let pinch: { spread: number; zoom: number; sx: number; sy: number } | null = null;
+    const measurePinch = () => {
+      const [a, b] = [...fingers.values()];
+      const rect = el.getBoundingClientRect();
+      return {
+        spread: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+        cx: (a.x + b.x) / 2 - rect.left,
+        cy: (a.y + b.y) / 2 - rect.top,
+      };
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      if (e.isPrimary) fingers.clear();
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (fingers.size < 2) return;
+      // A second finger means "look around": drop whatever the first one began.
+      e.stopPropagation();
+      dragWireRef.current = null;
+      dragPartRef.current = null;
+      setDragWire(null);
+      setDragPart(null);
+      setHoverPin(null);
+      setLoupe(null);
+      ignoreClickRef.current = true;
+      const { spread, cx, cy } = measurePinch();
+      const z = zoomRef.current;
+      pinch = { spread, zoom: z, sx: (el.scrollLeft + cx) / z, sy: (el.scrollTop + cy) / z };
+    };
+    const move = (e: PointerEvent) => {
+      if (!fingers.has(e.pointerId)) return;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!pinch || fingers.size < 2) return;
+      const { spread, cx, cy } = measurePinch();
+      const wanted = Math.round(pinch.zoom * (spread / pinch.spread) * 100) / 100;
+      const nz = Math.min(MAX_ZOOM, Math.max(minZoom, wanted));
+      setHandZoomed(true);
+      if (nz === zoomRef.current) {
+        el.scrollLeft = pinch.sx * nz - cx;
+        el.scrollTop = pinch.sy * nz - cy;
+      } else {
+        zoomFocusRef.current = { sx: pinch.sx, sy: pinch.sy, cx, cy };
+        setZoom(nz);
+      }
+    };
+    const lift = (e: PointerEvent) => {
+      fingers.delete(e.pointerId);
+      if (fingers.size < 2) pinch = null;
+    };
+    el.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", lift);
+    window.addEventListener("pointercancel", lift);
+    return () => {
+      el.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", lift);
+      window.removeEventListener("pointercancel", lift);
+    };
+  }, [minZoom]);
+
   function onPartPointerDown(e: React.PointerEvent, partId: string) {
     e.stopPropagation();
-    if (step && step !== "parts") return; // wiring is tapped, not dragged
+    notePress(e);
+    if (step === "run") return;
     const pt = containerPoint(e);
-    if (!step && startWireAt(pt)) return; // pins win over part-dragging
+    if (step !== "parts" && startWireAt(e, pt)) return; // pins win over part-dragging
+    if (step === "wire") return; // parts stay put while wiring; a tap selects them
     if (partId === "uno") {
       onSelect("uno");
       return;
@@ -649,9 +781,11 @@ export default function CircuitCanvas({
   }
 
   function onCanvasPointerDown(e: React.PointerEvent) {
-    if (step) return;
+    notePress(e);
+    if (step && step !== "wire") return;
     const pt = containerPoint(e);
-    if (startWireAt(pt)) return;
+    if (startWireAt(e, pt)) return;
+    if (step) return;
     onSelect(null);
     setSelectedWire(null);
   }
@@ -667,7 +801,11 @@ export default function CircuitCanvas({
   useEffect(() => {
     if (!dragWire && !dragPart) return;
 
-    const move = (e: PointerEvent) => {
+    let last: { clientX: number; clientY: number } | null = null;
+    const move = (e: { clientX: number; clientY: number }) => {
+      last = { clientX: e.clientX, clientY: e.clientY };
+      const start = pressRef.current;
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) >= TAP_SLOP) start.moved = true;
       const pt = containerPoint(e);
       const part = dragPartRef.current;
       if (part) {
@@ -684,35 +822,54 @@ export default function CircuitCanvas({
       }
       const wire = dragWireRef.current;
       if (wire) {
-        const near = nearestPinRef.current(pt, SNAP_RADIUS);
+        const near = nearestPinRef.current(pt, snapRadius());
+        showLoupe(e, pt);
         // Snap the wire end onto the candidate pin.
         setDragWire({ ...wire, x: near ? near.x : pt.x, y: near ? near.y : pt.y });
         setHoverPin(near ? { t: near.t, x: near.x, y: near.y } : null);
       }
     };
 
+    // Drawing toward an edge while zoomed in brings the rest of the circuit into view.
+    let frame = 0;
+    const followEdge = () => {
+      frame = requestAnimationFrame(followEdge);
+      const el = containerRef.current;
+      if (!el || !last || !dragWireRef.current) return;
+      // Hold still once the finger is on another part's pin, so it cannot slide away
+      // before release. Pins of the same part are just being passed over.
+      const near = nearestPinRef.current(containerPoint(last), snapRadius());
+      if (near && near.t.part !== dragWireRef.current.from.part) return;
+      const rect = el.getBoundingClientRect();
+      const push = (at: number, from: number, to: number) => (at < from + 36 ? -7 : at > to - 36 ? 7 : 0);
+      const { scrollLeft, scrollTop } = el;
+      el.scrollLeft += push(last.clientX, rect.left, rect.right);
+      el.scrollTop += push(last.clientY, rect.top, rect.bottom);
+      if (el.scrollLeft !== scrollLeft || el.scrollTop !== scrollTop) move(last);
+    };
+    if (dragWire) frame = requestAnimationFrame(followEdge);
+
     const up = (e: PointerEvent) => {
       const wire = dragWireRef.current;
-      if (wire) {
-        const near = nearestPinRef.current(containerPoint(e), SNAP_RADIUS);
-        if (
-          near &&
-          !(near.t.part === wire.from.part && near.t.pin === wire.from.pin)
-        ) {
-          onCircuitChange({
-            ...circuitRef.current,
-            wires: [...circuitRef.current.wires, { from: wire.from, to: near.t }],
-          });
-        }
-        setDragWire(null);
+      if (wire && e.type !== "pointercancel") {
+        const near = nearestPinRef.current(containerPoint(e), snapRadius());
+        if (step && !pressRef.current.moved) {
+          const pin = anchorOf(wire.from);
+          ignoreClickRef.current = true;
+          if (pin) tapNearPin(wire.from, pin.x, pin.y);
+        } else if (near) connect({ from: wire.from, to: near.t });
       }
+      setDragWire(null);
       setDragPart(null);
+      setLoupe(null);
+      if (step) setHoverPin(null);
     };
 
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
@@ -779,7 +936,7 @@ export default function CircuitCanvas({
         className={`part${isSelected ? " selected" : ""}`}
         style={{ left: x, top: y, transform: `scale(${scale})` }}
         onPointerDown={(e) => onPartPointerDown(e, id)}
-        onClick={step === "wire" && type !== "irremote" ? () => choosePart(id) : undefined}
+        onClick={step === "wire" && type !== "irremote" ? () => !ignoreClickRef.current && choosePart(id) : undefined}
       >
         {type === "uno" && <wokwi-arduino-uno led13={boardLed} ledPower={true} />}
         {type === "led" && (
@@ -827,16 +984,16 @@ export default function CircuitCanvas({
   };
 
   const hasUno = !palette.includes("pi");
-  const pickedPin = step === "wire" && pickFrom ? anchorOf(pickFrom) : null;
-  const markedPin = pickedPin && pickFrom ? { t: pickFrom, x: pickedPin.x, y: pickedPin.y } : step ? null : hoverPin;
+  const pickedPin = step === "wire" && pickFrom && !dragWire ? anchorOf(pickFrom) : null;
+  const markedPin = pickedPin && pickFrom ? { t: pickFrom, x: pickedPin.x, y: pickedPin.y } : step && !dragWire ? null : hoverPin;
 
   const zoomControls = (
     <span className="zoom-controls" title="Zoom in to separate closely-spaced pins (Ctrl + scroll)">
       <button className="zoom-btn" onClick={() => applyZoom(zoom - 0.25)} disabled={zoom <= minZoom} aria-label="Zoom out">−</button>
       <span className="zoom-readout">{Math.round(zoom * 100)}%</span>
-      <button className="zoom-btn" onClick={() => applyZoom(zoom + 0.25)} disabled={zoom >= 3} aria-label="Zoom in">+</button>
-      {!step && zoom > 1 && (
-        <button className="zoom-btn zoom-reset" onClick={() => applyZoom(1)} aria-label="Reset zoom">⤢</button>
+      <button className="zoom-btn" onClick={() => applyZoom(zoom + 0.25)} disabled={zoom >= MAX_ZOOM} aria-label="Zoom in">+</button>
+      {(step ? handZoomed : zoom > 1) && (
+        <button className="zoom-btn zoom-reset" onClick={() => (step ? fitCircuit() : applyZoom(1))} aria-label="Reset zoom">⤢</button>
       )}
     </span>
   );
@@ -874,6 +1031,9 @@ export default function CircuitCanvas({
         }}
         onDragStart={(e) => e.preventDefault()}
       >
+        {/* A scaled stage alone leaves the scroll range stale until the next layout,
+            which would let the circuit slip out from under a pinch. */}
+        <div className="stage-extent" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }} />
         <div
           className="wokwi-stage"
           style={{ transform: `scale(${zoom})`, transformOrigin: "top left" }}
@@ -884,7 +1044,8 @@ export default function CircuitCanvas({
           {circuit.parts.map((p) => renderPart(p.id, p.type, p.x, p.y))}
 
           {/* Wires + pins overlay */}
-          <svg className="wire-layer">
+          {/* Dots and wires stop growing when zoomed, so neighboring pins stay separate. */}
+          <svg className="wire-layer" style={{ "--wire-width": Math.min(2.5, 5 / zoom) } as React.CSSProperties}>
           {circuit.wires.map((w, i) => {
             const a = anchorOf(w.from);
             const b = anchorOf(w.to);
@@ -931,7 +1092,7 @@ export default function CircuitCanvas({
                 key={`${part}:${pin.name}`}
                 cx={pin.x}
                 cy={pin.y}
-                r={5}
+                r={Math.min(5, 9 / zoom)}
                 className={`pin${dragWire ? " pin-active" : ""}`}
               >
                 <title>{part === "uno" ? pin.name : `${part}.${pin.name}`}</title>
@@ -940,14 +1101,14 @@ export default function CircuitCanvas({
           )}
           {/* Magnifier ring on the pin the cursor would connect to */}
           {markedPin && (
-            <circle cx={markedPin.x} cy={markedPin.y} r={9} className="pin-hover" />
+            <circle cx={markedPin.x} cy={markedPin.y} r={Math.min(9, 17 / zoom)} className="pin-hover" />
           )}
         </svg>
         </div>
 
         {/* Magnifier label — readable pin name before you let go. Sits outside
             the scaled stage, so multiply the stage coords by the zoom. */}
-        {markedPin && (
+        {markedPin && !loupe && (
           <div
             className="pin-tooltip"
             style={{ left: markedPin.x * zoom, top: markedPin.y * zoom - 16 }}
@@ -956,7 +1117,22 @@ export default function CircuitCanvas({
           </div>
         )}
       </div>
-      {(step === "wire" || step === "run") && zoomControls}
+      {loupe && dragWire && (
+        <PinLoupe
+          pins={Object.entries(anchors).flatMap(([part, pins]) =>
+            pins.map((pin) => ({
+              part,
+              type: part === "uno" ? ("uno" as const) : (circuit.parts.find((p) => p.id === part)?.type ?? "uno"),
+              ...pin,
+            })),
+          )}
+          at={loupe}
+          side={loupe.side}
+          from={dragWire.from}
+          target={hoverPin?.t ?? null}
+        />
+      )}
+      {(step === "wire" || step === "run") && !dragWire && zoomControls}
       </div>
 
       {step === "wire" && (
@@ -976,12 +1152,7 @@ export default function CircuitCanvas({
             setPickPart(null);
             setLastWire(null);
           }}
-          onConnect={(wire) => {
-            onCircuitChange({ ...circuit, wires: [...circuit.wires, wire] });
-            setPickFrom(null);
-            choosePart(null);
-            setLastWire(wire);
-          }}
+          onConnect={connect}
           onRemoveWire={removeWire}
         />
       )}

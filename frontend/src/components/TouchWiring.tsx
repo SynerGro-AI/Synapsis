@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { PART_LABELS, type PartType, type PlacedPart, type Terminal, type Wire } from "../circuit/engine";
+import { PART_LABELS, joins, sameTerminal, type PartType, type PlacedPart, type Terminal, type Wire } from "../circuit/engine";
 import { useI18n } from "../i18n";
 
 // Finger-friendly replacements for dragging on the circuit: board pins sit about
@@ -72,9 +72,56 @@ function pinGroups(type: PartType | "uno", pins: string[]): { key: "digital" | "
   ].filter((group) => group.choices.length);
 }
 
-const sameTerminal = (a: Terminal, b: Terminal) => a.part === b.part && a.pin === b.pin;
-const joins = (wire: Wire, a: Terminal, b: Terminal) =>
-  (sameTerminal(wire.from, a) && sameTerminal(wire.to, b)) || (sameTerminal(wire.from, b) && sameTerminal(wire.to, a));
+interface PinLoupeProps {
+  pins: { part: string; type: PartType | "uno"; name: string; x: number; y: number }[];
+  /** Finger position in stage units. */
+  at: { x: number; y: number };
+  /** Shown on the side of the drawing away from the finger. */
+  side: "left" | "right";
+  from: Terminal;
+  target: Terminal | null;
+}
+
+const LOUPE = { width: 172, height: 104, scale: 4.4 };
+
+/** Magnified view of the pins under a fingertip, which would otherwise hide them. */
+export function PinLoupe({ pins, at, side, from, target }: PinLoupeProps) {
+  const width = LOUPE.width / LOUPE.scale;
+  const height = LOUPE.height / LOUPE.scale;
+  const label = (terminal: Terminal) => {
+    const pin = pins.find((p) => p.part === terminal.part && p.name === terminal.pin);
+    const name = pinLabel(pin?.type ?? "uno", terminal.pin);
+    return terminal.part === "uno" ? name : `${terminal.part} ${name}`;
+  };
+  return (
+    <div className={`pin-loupe ${side}`} aria-hidden="true">
+      <svg
+        width={LOUPE.width}
+        height={LOUPE.height}
+        viewBox={`${at.x - width / 2} ${at.y - height / 2} ${width} ${height}`}
+      >
+        {pins
+          .filter((pin) => Math.abs(pin.x - at.x) < width && Math.abs(pin.y - at.y) < height)
+          .map((pin) => {
+            const here = { part: pin.part, pin: pin.name };
+            const state = target && sameTerminal(target, here) ? " target" : sameTerminal(from, here) ? " from" : "";
+            return (
+              <g key={`${pin.part}:${pin.name}`} className={`loupe-pin${state}`}>
+                <circle cx={pin.x} cy={pin.y} r={2} />
+                <text x={pin.x} y={pin.y - 3.2} textAnchor="middle">
+                  {pinLabel(pin.type, pin.name)}
+                </text>
+              </g>
+            );
+          })}
+        <path className="loupe-cross" d={`M ${at.x - 1.6} ${at.y} h 3.2 M ${at.x} ${at.y - 1.6} v 3.2`} />
+      </svg>
+      <strong>
+        {label(from)} → {target && !sameTerminal(target, from) ? label(target) : "…"}
+      </strong>
+    </div>
+  );
+}
 
 interface WirePickerProps {
   /** Wireable parts, board first. */
@@ -194,7 +241,11 @@ export function WirePicker({
         ))}
 
       {!active && wires.length > 0 && (
-        <ul className="wire-list" aria-label={t("wires")}>
+        <details className="wire-list">
+          <summary>
+            {t("wires")} ({wires.length})
+          </summary>
+          <ul>
           {wires.map((wire, index) => (
             <li key={`${name(wire.from)}-${name(wire.to)}-${index}`}>
               <span>
@@ -209,7 +260,8 @@ export function WirePicker({
               </button>
             </li>
           ))}
-        </ul>
+          </ul>
+        </details>
       )}
     </div>
   );

@@ -45,6 +45,9 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **The circuit slid away while drawing a wire on a phone.** One finger now draws,
+  taps and moves parts without moving the screen. Two fingers zoom and pan. A
+  magnifier shows the pin hidden under the finger.
 - **Wiring was nearly impossible on a phone.** Board pins are about 6px apart.
   Phones now show each lesson as steps (Parts, Wire, Code, Run) that you tap or
   swipe through, and wires are made by tapping large pin buttons.

@@ -401,6 +401,13 @@
 /* Zoomable stage: parts + wire layer live here and scale from the top-left
    so the learner can zoom into dense pin headers. At 100% it fills the
    canvas exactly (no scrollbars, unchanged behavior). */
+.stage-extent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 .wokwi-stage {
   position: absolute;
   top: 0;
@@ -541,7 +548,7 @@
 .wire {
   fill: none;
   stroke: #4a9eda;
-  stroke-width: 2.5;
+  stroke-width: var(--wire-width, 2.5);
   stroke-linecap: round;
   pointer-events: none;
 }
@@ -605,8 +612,61 @@
 .pin-hover {
   fill: none;
   stroke: #e8a33d;
-  stroke-width: 2.5;
+  stroke-width: var(--wire-width, 2.5);
   pointer-events: none;
+}
+
+.pin-loupe {
+  position: absolute;
+  top: 8px;
+  z-index: 25;
+  overflow: hidden;
+  border: 2px solid #e8a33d;
+  border-radius: 12px;
+  background: #15181d;
+  box-shadow: 0 4px 16px #000a;
+  pointer-events: none;
+}
+.pin-loupe.left {
+  left: 8px;
+}
+.pin-loupe.right {
+  right: 8px;
+}
+.pin-loupe svg {
+  display: block;
+}
+.pin-loupe strong {
+  display: block;
+  padding: 5px 8px;
+  background: #3b2a0e;
+  color: #ffd793;
+  font-size: 15px;
+  text-align: center;
+  white-space: nowrap;
+}
+.loupe-pin circle {
+  fill: #59616c;
+}
+.loupe-pin text {
+  fill: #c9d1da;
+  font: 600 2.7px sans-serif;
+}
+.loupe-pin.from circle {
+  fill: #4a9eda;
+}
+.loupe-pin.target circle {
+  fill: #e8a33d;
+  stroke: #ffe0ab;
+  stroke-width: 0.6;
+}
+.loupe-pin.target text {
+  fill: #ffd793;
+}
+.loupe-cross {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.35;
 }
 
 .pin-tooltip {
@@ -3491,13 +3551,6 @@
     height: 36px;
   }
 
-  /* Panning is native; only the Parts step drags. */
-  .wokwi-canvas {
-    touch-action: pan-x pan-y;
-  }
-  .step-parts .part {
-    touch-action: none;
-  }
   .step-wire .part {
     cursor: pointer;
   }
@@ -3655,7 +3708,16 @@
     padding: 6px 2px;
   }
   .wire-list {
-    margin: 10px 0 0;
+    margin: 8px 0 0;
+    color: #cfe6f7;
+    font-size: 14px;
+  }
+  .wire-list summary {
+    padding: 11px 4px;
+    cursor: pointer;
+  }
+  .wire-list ul {
+    margin: 0;
     padding: 0;
     list-style: none;
   }
