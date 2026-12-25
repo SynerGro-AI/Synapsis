@@ -22,6 +22,8 @@ export interface Phase {
 export interface TerminalStep {
   cmd: string;
   why: string;
+  /** The step only counts once the real output contains `text`; otherwise `hint` is shown. */
+  expect?: { text: string; hint: string };
 }
 
 /** A serializable filesystem seed for a terminal lesson (real files to explore). */
@@ -103,6 +105,8 @@ export interface Lesson {
     intro: string;
     /** Files to preload into the sandbox so grep/find/globs have real material. */
     seed?: Record<string, TerminalSeedNode>;
+    /** Commands run in the sandbox before the learner starts (e.g. to build Git history). */
+    setup?: string[];
     steps: TerminalStep[];
   };
   featuredComponent: string;

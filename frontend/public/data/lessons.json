@@ -207,6 +207,20 @@
       ]
     },
     {
+      "id": "git_practice",
+      "track": "devsetup",
+      "name": "Git in Practice",
+      "range": "123-130",
+      "concepts": [
+        "Reading diffs",
+        "Staging on purpose",
+        "Ignoring files",
+        "Branches and merging",
+        "Resolving conflicts",
+        "Undoing mistakes"
+      ]
+    },
+    {
       "id": "motion_basics",
       "track": "nano",
       "name": "Motion Basics",
@@ -3028,6 +3042,877 @@
           {
             "cmd": "dotnet run",
             "why": "Run the compiled program and inspect its output."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 123,
+      "phase": "git_practice",
+      "title": "See Exactly What Changed",
+      "description": "Git compares three places: your files, the staging area, and the last commit. git diff shows the lines that differ between your files and what is staged. A line starting with - was removed and a line starting with + was added. Reading the diff before every commit is one of the best habits a programmer can build.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "This sandbox has a working Git. It compares your real files, so the output depends on what you actually change.",
+        "seed": {
+          "station.py": {
+            "type": "file",
+            "content": "sensor = \"temperature\"\ninterval = 60\nprint(sensor, interval)"
+          }
+        },
+        "steps": [
+          {
+            "cmd": "git init",
+            "why": "Start tracking this folder."
+          },
+          {
+            "cmd": "git add station.py",
+            "why": "Stage the file: choose it for the next commit."
+          },
+          {
+            "cmd": "git commit -m \"add station script\"",
+            "why": "Save the first snapshot.",
+            "expect": {
+              "text": "[main",
+              "hint": "Stage the file first with: git add station.py"
+            }
+          },
+          {
+            "cmd": "nano station.py",
+            "why": "Change interval = 60 to interval = 30. Save with Ctrl+O, then exit with Ctrl+X."
+          },
+          {
+            "cmd": "git status",
+            "why": "Git notices the file no longer matches the last commit.",
+            "expect": {
+              "text": "modified:",
+              "hint": "No change found yet. Open nano station.py, change 60 to 30, and save with Ctrl+O before you exit."
+            }
+          },
+          {
+            "cmd": "git diff",
+            "why": "Read the change: - is the old line, + is the new line.",
+            "expect": {
+              "text": "+interval = 30",
+              "hint": "The diff should show +interval = 30. Open nano station.py, fix that line, and save with Ctrl+O."
+            }
+          },
+          {
+            "cmd": "git add station.py",
+            "why": "Stage the edit you just reviewed."
+          },
+          {
+            "cmd": "git commit -m \"read every 30 seconds\"",
+            "why": "Save it with a message that says what changed.",
+            "expect": {
+              "text": "1 file changed",
+              "hint": "Nothing was staged. Run git add station.py, then commit again."
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "See both snapshots, newest first. The short code is each commit's ID."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 124,
+      "phase": "git_practice",
+      "title": "Choose What Goes in a Commit",
+      "description": "You often change several files at once, but a good commit holds one idea. The staging area lets you pick. In git status -s the left column is staged and the right column is not, so 'M ' and ' M' mean different things. git diff --staged shows exactly what the next commit will contain.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "This project already has one commit. You will change two files but commit only one of them.",
+        "seed": {
+          "config.txt": {
+            "type": "file",
+            "content": "name = roof"
+          },
+          "notes.txt": {
+            "type": "file",
+            "content": "Installed on Monday"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"start weather station\""
+        ],
+        "steps": [
+          {
+            "cmd": "echo \"interval = 30\" >> config.txt",
+            "why": "Add a setting. This change is ready to commit."
+          },
+          {
+            "cmd": "echo \"Buy a longer cable\" >> notes.txt",
+            "why": "Jot down a note. This one is not ready."
+          },
+          {
+            "cmd": "git status -s",
+            "why": "Both files show M in the right column: changed, not staged.",
+            "expect": {
+              "text": " M config.txt",
+              "hint": "Add the setting to config.txt first."
+            }
+          },
+          {
+            "cmd": "git add config.txt",
+            "why": "Stage only the setting."
+          },
+          {
+            "cmd": "git status -s",
+            "why": "For config.txt, M moved to the left column: it is staged.",
+            "expect": {
+              "text": "M  config.txt",
+              "hint": "Stage it with: git add config.txt"
+            }
+          },
+          {
+            "cmd": "git diff --staged",
+            "why": "Check exactly what the commit will contain.",
+            "expect": {
+              "text": "+interval = 30",
+              "hint": "Stage config.txt first, then look again."
+            }
+          },
+          {
+            "cmd": "git commit -m \"set the reading interval\"",
+            "why": "Commit just that one idea.",
+            "expect": {
+              "text": "1 file changed",
+              "hint": "Stage config.txt before you commit."
+            }
+          },
+          {
+            "cmd": "git add notes.txt",
+            "why": "Now stage the note, as if by mistake."
+          },
+          {
+            "cmd": "git restore --staged notes.txt",
+            "why": "Take it back out of the staging area. Your text is not lost."
+          },
+          {
+            "cmd": "git status -s",
+            "why": "The note is still changed, just not staged.",
+            "expect": {
+              "text": " M notes.txt",
+              "hint": "Unstage it with: git restore --staged notes.txt"
+            }
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 125,
+      "phase": "git_practice",
+      "title": "Keep Files Out of Git",
+      "description": "Some files should never be committed: logs that change all day, build output, and above all passwords and API keys. List them in a file named .gitignore and Git stops offering them. Do this early. Ignoring a file does not remove it from commits you already made, so a leaked key must be replaced.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "The folder has a program, a log, and a file holding a pretend key. Only some of these belong in Git.",
+        "seed": {
+          "station.py": {
+            "type": "file",
+            "content": "print(\"station ready\")"
+          },
+          "readings.log": {
+            "type": "file",
+            "content": "08:00 21.4\n09:00 21.8"
+          },
+          "api.env": {
+            "type": "file",
+            "content": "API_KEY=pretend-key-for-practice"
+          }
+        },
+        "steps": [
+          {
+            "cmd": "git init",
+            "why": "Start tracking the folder."
+          },
+          {
+            "cmd": "git status -s",
+            "why": "?? means untracked. Git is offering all three files.",
+            "expect": {
+              "text": "?? api.env",
+              "hint": "Start the repository first with: git init"
+            }
+          },
+          {
+            "cmd": "echo \"*.log\" > .gitignore",
+            "why": "Ignore every file ending in .log. The * matches any name."
+          },
+          {
+            "cmd": "echo \"api.env\" >> .gitignore",
+            "why": "Use >> to add a second rule without erasing the first."
+          },
+          {
+            "cmd": "cat .gitignore",
+            "why": "Check that both rules are there.",
+            "expect": {
+              "text": "api.env",
+              "hint": "Add the second rule with >> and look again."
+            }
+          },
+          {
+            "cmd": "git status -s",
+            "why": "The log and the key are gone from the list.",
+            "expect": {
+              "text": "?? .gitignore",
+              "hint": "Create .gitignore first."
+            }
+          },
+          {
+            "cmd": "git check-ignore -v api.env",
+            "why": "Ask Git which rule hides this file, and on which line.",
+            "expect": {
+              "text": ".gitignore:2:api.env",
+              "hint": "The rule should be on line 2 of .gitignore. Check it with: cat .gitignore"
+            }
+          },
+          {
+            "cmd": "git add .",
+            "why": "Now it is safe to stage everything."
+          },
+          {
+            "cmd": "git commit -m \"add station and ignore rules\"",
+            "why": "Commit the program and the rules.",
+            "expect": {
+              "text": "2 files changed",
+              "hint": "Exactly two files should be committed: .gitignore and station.py."
+            }
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 126,
+      "phase": "git_practice",
+      "title": "Try an Idea on a Branch",
+      "description": "A branch is a separate line of work. You can try something risky, commit it, and switch back to find your original files untouched. A branch is only a name pointing at a commit, so making one is instant and costs almost nothing.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "main holds a working setup. Test a faster reading rate without putting it at risk.",
+        "seed": {
+          "config.txt": {
+            "type": "file",
+            "content": "name = roof\ninterval = 60"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"working station\""
+        ],
+        "steps": [
+          {
+            "cmd": "git branch",
+            "why": "List the branches. The * marks where you are."
+          },
+          {
+            "cmd": "git switch -c faster-readings",
+            "why": "Create a new branch and move onto it."
+          },
+          {
+            "cmd": "nano config.txt",
+            "why": "Change interval = 60 to interval = 10. Save with Ctrl+O, then exit with Ctrl+X."
+          },
+          {
+            "cmd": "git commit -am \"try faster readings\"",
+            "why": "-a stages files Git already tracks, so this adds and commits in one step.",
+            "expect": {
+              "text": "1 file changed",
+              "hint": "No change found. Open nano config.txt, set interval = 10, and save with Ctrl+O."
+            }
+          },
+          {
+            "cmd": "cat config.txt",
+            "why": "On this branch the interval is 10.",
+            "expect": {
+              "text": "interval = 10",
+              "hint": "Set interval = 10 in nano config.txt, save it, and commit again."
+            }
+          },
+          {
+            "cmd": "git switch main",
+            "why": "Go back to the working setup."
+          },
+          {
+            "cmd": "cat config.txt",
+            "why": "The file changed back. Your idea is safe on its own branch.",
+            "expect": {
+              "text": "interval = 60",
+              "hint": "Move back first with: git switch main"
+            }
+          },
+          {
+            "cmd": "git diff main faster-readings",
+            "why": "Compare the two branches line by line.",
+            "expect": {
+              "text": "+interval = 10",
+              "hint": "The branch needs a commit that sets interval = 10."
+            }
+          },
+          {
+            "cmd": "git log --oneline --all",
+            "why": "See the commits from every branch and where each name points."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 127,
+      "phase": "git_practice",
+      "title": "Merge Finished Work",
+      "description": "Merging brings one branch's commits into another. If main has not moved, Git simply slides it forward, which is called a fast-forward. If both branches have new commits, Git combines them and records a merge commit with two parents. You will see both kinds here.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "A finished branch named alarm is waiting. Merge it, then build a second feature while main also moves on.",
+        "seed": {
+          "README.txt": {
+            "type": "file",
+            "content": "Weather station"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"start project\"",
+          "git switch -c alarm",
+          "echo \"alarm above 30 C\" > alarm.txt",
+          "git add .",
+          "git commit -m \"add heat alarm\"",
+          "git switch main"
+        ],
+        "steps": [
+          {
+            "cmd": "git log --oneline --all",
+            "why": "alarm is one commit ahead of main."
+          },
+          {
+            "cmd": "git merge alarm",
+            "why": "main has not moved, so Git fast-forwards.",
+            "expect": {
+              "text": "Fast-forward",
+              "hint": "Make sure you are on main: git switch main"
+            }
+          },
+          {
+            "cmd": "git branch -d alarm",
+            "why": "The work is in main now, so the extra name can go."
+          },
+          {
+            "cmd": "git switch -c display",
+            "why": "Start the next feature."
+          },
+          {
+            "cmd": "echo \"show temperature\" > display.txt",
+            "why": "Create the feature's file."
+          },
+          {
+            "cmd": "git add display.txt",
+            "why": "Stage it."
+          },
+          {
+            "cmd": "git commit -m \"add display\"",
+            "why": "Commit it on the display branch.",
+            "expect": {
+              "text": "[display",
+              "hint": "You should be on the display branch with display.txt staged."
+            }
+          },
+          {
+            "cmd": "git switch main",
+            "why": "Return to main."
+          },
+          {
+            "cmd": "echo \"Built by Synapsis learners\" >> README.txt",
+            "why": "Meanwhile, main gets its own change."
+          },
+          {
+            "cmd": "git commit -am \"credit the builders\"",
+            "why": "Now both branches have a new commit.",
+            "expect": {
+              "text": "[main",
+              "hint": "Change README.txt on main first."
+            }
+          },
+          {
+            "cmd": "git merge display --no-edit",
+            "why": "Git combines both. --no-edit accepts the standard message.",
+            "expect": {
+              "text": "Merge made",
+              "hint": "Both branches need a new commit before this merge."
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "The merge commit is on top, with both lines of work under it."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 128,
+      "phase": "git_practice",
+      "title": "Resolve a Merge Conflict",
+      "description": "A conflict is not an error you caused. It means two people changed the same line, and Git will not guess who is right. It writes both versions into the file between <<<<<<<, ======= and >>>>>>> markers. You edit the file to say what it should, delete the markers, then add and commit.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "You set the interval to 30. Your teammate set the same line to 10. You both agree on 20, so make that the final answer.",
+        "seed": {
+          "config.txt": {
+            "type": "file",
+            "content": "name = roof\ninterval = 60\nunit = C"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"first settings\"",
+          "git switch -c teammate",
+          "echo \"name = roof\" > config.txt",
+          "echo \"interval = 10\" >> config.txt",
+          "echo \"unit = C\" >> config.txt",
+          "git commit -am \"read every 10 seconds\"",
+          "git switch main",
+          "echo \"name = roof\" > config.txt",
+          "echo \"interval = 30\" >> config.txt",
+          "echo \"unit = C\" >> config.txt",
+          "git commit -am \"read every 30 seconds\""
+        ],
+        "steps": [
+          {
+            "cmd": "git diff main teammate",
+            "why": "Look first: the same line differs on each branch."
+          },
+          {
+            "cmd": "git merge teammate",
+            "why": "Git stops and asks for your decision.",
+            "expect": {
+              "text": "CONFLICT",
+              "hint": "Merge from main: git switch main"
+            }
+          },
+          {
+            "cmd": "git status",
+            "why": "It names the file that needs you."
+          },
+          {
+            "cmd": "cat config.txt",
+            "why": "HEAD is your version. The part below ======= is your teammate's.",
+            "expect": {
+              "text": "<<<<<<<",
+              "hint": "Run git merge teammate first."
+            }
+          },
+          {
+            "cmd": "nano config.txt",
+            "why": "Delete all three marker lines and both old values. Write interval = 20. Save with Ctrl+O, then Ctrl+X."
+          },
+          {
+            "cmd": "grep interval config.txt",
+            "why": "Exactly one interval line should be left.",
+            "expect": {
+              "text": "interval = 20",
+              "hint": "It should read interval = 20. Edit it with nano config.txt and save with Ctrl+O."
+            }
+          },
+          {
+            "cmd": "wc -l config.txt",
+            "why": "Three lines means no markers were left behind.",
+            "expect": {
+              "text": "3 config.txt",
+              "hint": "The finished file has only three lines: name, interval and unit. Remove the marker lines with nano config.txt."
+            }
+          },
+          {
+            "cmd": "git add config.txt",
+            "why": "Adding the file tells Git the conflict is settled."
+          },
+          {
+            "cmd": "git commit -m \"agree on 20 seconds\"",
+            "why": "Finish the merge.",
+            "expect": {
+              "text": "[main",
+              "hint": "Settle the conflict first: fix the file, then git add config.txt"
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "Both people's work is in the history, plus your decision."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 129,
+      "phase": "git_practice",
+      "title": "Undo Mistakes Safely",
+      "description": "Git gives you a way back for each kind of mistake. git restore throws away edits you have not committed, so use it with care: those edits are gone. git revert undoes an old commit by adding a new one that does the opposite. Nothing is erased, which makes revert the safe choice for work you have already shared.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "One of the commits here broke the settings. Find it and undo it without losing the good work that came after.",
+        "seed": {
+          "config.txt": {
+            "type": "file",
+            "content": "name = roof\ninterval = 60"
+          },
+          "notes.txt": {
+            "type": "file",
+            "content": "Installed on Monday"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"working station\"",
+          "echo \"name = roof\" > config.txt",
+          "echo \"interval = banana\" >> config.txt",
+          "git commit -am \"update interval\"",
+          "echo \"Checked the cable\" >> notes.txt",
+          "git commit -am \"add cable note\""
+        ],
+        "steps": [
+          {
+            "cmd": "echo \"oops\" > notes.txt",
+            "why": "A single > replaced the whole file. That was a mistake."
+          },
+          {
+            "cmd": "git diff",
+            "why": "See what was lost.",
+            "expect": {
+              "text": "-Installed on Monday",
+              "hint": "Overwrite notes.txt first."
+            }
+          },
+          {
+            "cmd": "git restore notes.txt",
+            "why": "Bring back the last committed version."
+          },
+          {
+            "cmd": "cat notes.txt",
+            "why": "Your notes are back.",
+            "expect": {
+              "text": "Checked the cable",
+              "hint": "Recover them with: git restore notes.txt"
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "Now find the commit that broke the settings."
+          },
+          {
+            "cmd": "git show HEAD~1",
+            "why": "HEAD~1 means one commit before the latest. There is the banana.",
+            "expect": {
+              "text": "+interval = banana",
+              "hint": "Look one commit before the newest one."
+            }
+          },
+          {
+            "cmd": "git revert --no-edit HEAD~1",
+            "why": "Add a new commit that undoes only that one.",
+            "expect": {
+              "text": "Revert",
+              "hint": "Your files need to be clean first. Check with: git status"
+            }
+          },
+          {
+            "cmd": "cat config.txt",
+            "why": "The interval is fixed.",
+            "expect": {
+              "text": "interval = 60",
+              "hint": "Undo the bad commit with: git revert --no-edit HEAD~1"
+            }
+          },
+          {
+            "cmd": "cat notes.txt",
+            "why": "The later note survived.",
+            "expect": {
+              "text": "Checked the cable",
+              "hint": "Recover it with: git restore notes.txt"
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "The mistake and its fix are both on record."
+          }
+        ]
+      },
+      "featuredComponent": "terminal",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "bash",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
+      "id": 130,
+      "phase": "git_practice",
+      "title": "Capstone: Handle an Interruption",
+      "description": "Real work gets interrupted. You are halfway through one change when something urgent comes up. git stash shelves unfinished edits so you can start clean, and git stash pop brings them back. This lesson joins stash, branch, commit, merge and history into the routine professionals use every day.",
+      "source": "Original Synapsis lesson. Paul McWhorter's command line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
+      "kind": "terminal",
+      "terminal": {
+        "shell": "bash",
+        "user": "learner",
+        "host": "synapsis",
+        "cwd": "~/projects",
+        "intro": "You are partway through editing notes.txt when a teammate asks for a low-battery alert right away.",
+        "seed": {
+          "notes.txt": {
+            "type": "file",
+            "content": "Installed on Monday"
+          },
+          "station.py": {
+            "type": "file",
+            "content": "print(\"station ready\")"
+          }
+        },
+        "setup": [
+          "git init",
+          "git add .",
+          "git commit -m \"working station\"",
+          "echo \"Half-finished thought\" >> notes.txt"
+        ],
+        "steps": [
+          {
+            "cmd": "git status -s",
+            "why": "Your unfinished edit is still here.",
+            "expect": {
+              "text": " M notes.txt",
+              "hint": "The unfinished edit should be in notes.txt. Reset the lesson to start again."
+            }
+          },
+          {
+            "cmd": "git stash",
+            "why": "Shelve it without committing.",
+            "expect": {
+              "text": "Saved working directory",
+              "hint": "There must be an edit to shelve."
+            }
+          },
+          {
+            "cmd": "git status",
+            "why": "Everything is clean, so you can start the urgent work.",
+            "expect": {
+              "text": "working tree clean",
+              "hint": "Shelve your edit first with: git stash"
+            }
+          },
+          {
+            "cmd": "git switch -c battery-alert",
+            "why": "Give the urgent work its own branch."
+          },
+          {
+            "cmd": "echo \"alert below 20 percent\" > battery.txt",
+            "why": "Build the feature."
+          },
+          {
+            "cmd": "git add battery.txt",
+            "why": "Stage it."
+          },
+          {
+            "cmd": "git commit -m \"add low battery alert\"",
+            "why": "Commit it.",
+            "expect": {
+              "text": "[battery-alert",
+              "hint": "Stage battery.txt on the battery-alert branch first."
+            }
+          },
+          {
+            "cmd": "git switch main",
+            "why": "Go back to main."
+          },
+          {
+            "cmd": "git merge battery-alert",
+            "why": "Bring the feature in.",
+            "expect": {
+              "text": "Fast-forward",
+              "hint": "Commit the feature on battery-alert, then switch to main."
+            }
+          },
+          {
+            "cmd": "git branch -d battery-alert",
+            "why": "Tidy up the finished branch."
+          },
+          {
+            "cmd": "git stash pop",
+            "why": "Take your unfinished edit back off the shelf.",
+            "expect": {
+              "text": "Dropped",
+              "hint": "Shelve an edit with git stash before you pop it."
+            }
+          },
+          {
+            "cmd": "cat notes.txt",
+            "why": "Right where you left off.",
+            "expect": {
+              "text": "Half-finished thought",
+              "hint": "Bring it back with: git stash pop"
+            }
+          },
+          {
+            "cmd": "git commit -am \"finish installation notes\"",
+            "why": "Finish what you started.",
+            "expect": {
+              "text": "1 file changed",
+              "hint": "Bring your edit back first with: git stash pop"
+            }
+          },
+          {
+            "cmd": "git log --oneline",
+            "why": "Three clean commits, each holding one idea."
           }
         ]
       },

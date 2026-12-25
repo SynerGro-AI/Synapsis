@@ -3,6 +3,8 @@
 // every command genuinely mutates a virtual filesystem and prints realistic
 // output — the same "type it, watch it happen" loop as the Arduino track.
 
+import { GitRepo } from "./git";
+
 export interface FsFile {
   type: "file";
   content: string;
@@ -24,12 +26,6 @@ export interface RunResult {
   clear?: boolean;
   /** Open the nano editor on a file (the `nano` command). */
   edit?: { path: string; content: string };
-}
-
-interface Repo {
-  branch: string;
-  staged: Set<string>;
-  commits: { message: string; files: string[] }[];
 }
 
 /** A network interface — one model that ifconfig, ip and hostname all read. */
@@ -95,7 +91,10 @@ export class Shell {
   user: string;
   host: string;
   private home: string[];
-  private repos = new Map<string, Repo>();
+  /** Keyed by the .git folder itself, so deleting it really deletes the history. */
+  private repos = new WeakMap<FsNode, GitRepo>();
+  private gitConfig = new Map<string, string>();
+  private now: () => Date;
   // Networking / users / devices — consistent state the pi_network commands read.
   private ifaces: NetIface[] = [];
   private users = new Map<string, UserRec>();
@@ -149,9 +148,18 @@ export class Shell {
 
   constructor(
     startCwd = "~/projects",
-    opts: { user?: string; host?: string; seed?: Record<string, FsNode>; shell?: string } = {},
+    opts: {
+      user?: string;
+      host?: string;
+      seed?: Record<string, FsNode>;
+      shell?: string;
+      /** Commands run quietly first, so a lesson can start mid-project. */
+      setup?: string[];
+      now?: () => Date;
+    } = {},
   ) {
     this.user = opts.user ?? "you";
+    this.now = opts.now ?? (() => new Date());
     this.host = opts.host ?? "synapsys";
     this.shellType = opts.shell?.toLowerCase().startsWith("powershell") ? "powershell" : "bash";
     this.home = ["home", this.user];
@@ -162,8 +170,11 @@ export class Shell {
     this.ensureDir(start);
     if (opts.seed) {
       const node = this.nodeAt(start) as FsDir;
-      for (const [k, v] of Object.entries(opts.seed)) node.children[k] = v;
+      // Copied so that editing a file never alters the lesson definition itself.
+      for (const [k, v] of Object.entries(structuredClone(opts.seed))) node.children[k] = v;
     }
+    this.cwd = start;
+    for (const command of opts.setup ?? []) this.run(command);
     this.cwd = start;
   }
 
@@ -287,7 +298,7 @@ export class Shell {
       const node = this.nodeAt(this.resolve(f)!);
       if (!node) return { data: [], error: `${f}: No such file or directory` };
       if (node.type !== "file") return { data: [], error: `${f}: Is a directory` };
-      if (node.content) out.push(...node.content.split("\n"));
+      if (node.content) out.push(...node.content.replace(/\n$/, "").split("\n"));
     }
     return { data: out };
   }
@@ -302,20 +313,6 @@ export class Shell {
       if (node?.type === "dir" && node.children[".git"]) return segs;
     }
     return null;
-  }
-
-  private repoFiles(rootSegs: string[]): string[] {
-    const out: string[] = [];
-    const walk = (node: FsDir, prefix: string) => {
-      for (const [name, child] of Object.entries(node.children)) {
-        if (name === ".git") continue;
-        const p = prefix ? `${prefix}/${name}` : name;
-        if (child.type === "dir") walk(child, p);
-        else out.push(p);
-      }
-    };
-    walk(this.nodeAt(rootSegs) as FsDir, "");
-    return out;
   }
 
   // ---- the interpreter -------------------------------------------------
@@ -731,7 +728,7 @@ export class Shell {
       const node = this.nodeAt(this.resolve(target)!);
       if (!node) return { lines: [`cat: ${target}: No such file or directory`] };
       if (node.type !== "file") return { lines: [`cat: ${target}: Is a directory`] };
-      if (node.content) out.push(...node.content.split("\n"));
+      if (node.content) out.push(...node.content.replace(/\n$/, "").split("\n"));
     }
     return { lines: out };
   }
@@ -948,73 +945,48 @@ export class Shell {
   private git(args: string[]): RunResult {
     const sub = args[0];
     if (sub === "--version") return { lines: ["git version 2.43.0"] };
+    if (!sub) return { lines: ["usage: git <command> [<args>]"] };
+    if (sub === "config") return this.configureGit(args.slice(1));
 
     if (sub === "init") {
       const node = this.nodeAt(this.cwd) as FsDir;
-      if (node.children[".git"]) return { lines: [`Reinitialized existing Git repository in ${"/" + this.cwd.join("/")}/.git/`] };
-      node.children[".git"] = dir();
-      this.repos.set(this.cwd.join("/"), { branch: "main", staged: new Set(), commits: [] });
-      return { lines: [`Initialized empty Git repository in /${this.cwd.join("/")}/.git/`] };
+      const path = `/${this.cwd.join("/")}/.git/`;
+      if (node.children[".git"]) return { lines: [`Reinitialized existing Git repository in ${path}`] };
+      const store = dir();
+      node.children[".git"] = store;
+      this.repos.set(store, new GitRepo(node));
+      return { lines: [`Initialized empty Git repository in ${path}`] };
     }
 
     const rootSegs = this.repoRoot();
-    if (!rootSegs) return { lines: ["fatal: not a git repository (or any of the parent directories): .git"] };
-    const repo = this.repos.get(rootSegs.join("/"))!;
-    const files = this.repoFiles(rootSegs);
-    const committed = new Set(repo.commits.flatMap((c) => c.files));
+    const root = rootSegs && (this.nodeAt(rootSegs) as FsDir);
+    const repo = root && this.repos.get(root.children[".git"]);
+    if (!rootSegs || !repo)
+      return { lines: ["fatal: not a git repository (or any of the parent directories): .git"] };
+    return {
+      lines: repo.run([sub, ...this.expandGlobs(args.slice(1))], {
+        prefix: this.cwd.slice(rootSegs.length).join("/"),
+        rootPath: "/" + rootSegs.join("/"),
+        user: this.user,
+        config: this.gitConfig,
+        now: this.now,
+      }),
+    };
+  }
 
-    if (sub === "status") {
-      const staged = [...repo.staged].filter((f) => files.includes(f));
-      const untracked = files.filter((f) => !repo.staged.has(f) && !committed.has(f));
-      const out = [`On branch ${repo.branch}`];
-      if (!repo.commits.length) out.push("", "No commits yet");
-      if (staged.length) {
-        out.push("", "Changes to be committed:");
-        for (const f of staged) out.push(`\tnew file:   ${f}`);
-      }
-      if (untracked.length) {
-        out.push("", "Untracked files:", '  (use "git add <file>..." to include in what will be committed)');
-        for (const f of untracked) out.push(`\t${f}`);
-      }
-      if (!staged.length && !untracked.length)
-        out.push("", "nothing to commit, working tree clean");
-      return { lines: out };
+  private configureGit(args: string[]): RunResult {
+    const [key, value] = args.filter((arg) => !arg.startsWith("--"));
+    if (!key) {
+      if (args.includes("--list")) return { lines: [...this.gitConfig].map(([k, v]) => `${k}=${v}`) };
+      return { lines: ["usage: git config [--global] <name> [<value>]"] };
     }
-
-    if (sub === "add") {
-      const spec = args[1];
-      if (!spec) return { lines: ["Nothing specified, nothing added."] };
-      const toAdd = spec === "." || spec === "-A" ? files : [spec];
-      for (const f of toAdd) if (files.includes(f)) repo.staged.add(f);
+    if (!key.includes(".")) return { lines: [`error: key does not contain a section: ${key}`] };
+    if (value !== undefined) {
+      this.gitConfig.set(key, value);
       return { lines: [] };
     }
-
-    if (sub === "commit") {
-      const mi = args.indexOf("-m");
-      const message = mi >= 0 ? args[mi + 1] ?? "" : "";
-      if (!message) return { lines: ["Aborting commit due to empty commit message."] };
-      const staged = [...repo.staged];
-      if (!staged.length)
-        return { lines: [`On branch ${repo.branch}`, "nothing to commit, working tree clean"] };
-      repo.commits.push({ message, files: staged });
-      repo.staged.clear();
-      const hash = (0x100000 + repo.commits.length * 0x9e37).toString(16).slice(0, 7);
-      return {
-        lines: [`[${repo.branch} ${hash}] ${message}`, ` ${staged.length} file${staged.length > 1 ? "s" : ""} changed`],
-      };
-    }
-
-    if (sub === "log") {
-      if (!repo.commits.length) return { lines: ["fatal: your current branch 'main' does not have any commits yet"] };
-      const out: string[] = [];
-      [...repo.commits].reverse().forEach((c, i) => {
-        const hash = (0x100000 + (repo.commits.length - i) * 0x9e37).toString(16).padStart(7, "0");
-        out.push(`commit ${hash}${i === 0 ? " (HEAD -> main)" : ""}`, "Author: you <you@synapsys.school>", "", `    ${c.message}`, "");
-      });
-      return { lines: out };
-    }
-
-    return { lines: [`git: '${sub}' is not a git command. See 'git --help'.`] };
+    const saved = this.gitConfig.get(key);
+    return { lines: saved === undefined ? [] : [saved] };
   }
 
   private node(args: string[]): RunResult {

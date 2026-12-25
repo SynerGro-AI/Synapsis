@@ -39,6 +39,7 @@ export default function TerminalCourse({
         host: lesson.terminal?.host,
         shell: lesson.terminal?.shell,
         seed: lesson.terminal?.seed as Record<string, FsNode> | undefined,
+        setup: lesson.terminal?.setup,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [restoreKey],
@@ -97,6 +98,11 @@ export default function TerminalCourse({
     setHistIdx(null);
     setInput("");
 
+    // The first not-yet-done step this command matches, and whether its output proves it.
+    const stepIndex = steps.findIndex((step, i) => !doneSteps.has(i) && norm(step.cmd) === cmd);
+    const expected = steps[stepIndex]?.expect;
+    const proven = !expected || result.lines.some((line) => line.includes(expected.text));
+
     if (result.clear) {
       setLines([]);
     } else {
@@ -104,6 +110,7 @@ export default function TerminalCourse({
         ...prev,
         { kind: "prompt" as const, text: `${promptStr} ${raw}` },
         ...result.lines.map((t) => ({ kind: "out" as const, text: t })),
+        ...(expected && !proven ? [{ kind: "sys" as const, text: expected.hint }] : []),
       ]);
     }
 
@@ -112,17 +119,7 @@ export default function TerminalCourse({
       setEditor({ path: result.edit.path, content: result.edit.content });
     }
 
-    // Advance the checklist: mark the first not-yet-done step this command matches.
-    setDoneSteps((prev) => {
-      const next = new Set(prev);
-      for (let i = 0; i < steps.length; i++) {
-        if (!next.has(i) && norm(steps[i].cmd) === cmd) {
-          next.add(i);
-          break;
-        }
-      }
-      return next;
-    });
+    if (stepIndex >= 0 && proven) setDoneSteps((prev) => new Set(prev).add(stepIndex));
   }
 
   // ^O — write the buffer back to the sandbox filesystem (a genuine save).
