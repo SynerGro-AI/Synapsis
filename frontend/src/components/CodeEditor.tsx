@@ -64,6 +64,19 @@ export default function CodeEditor({
         : {}),
     });
 
+    // When the starter ends with a "type here" note, open the editor at that spot.
+    const lastLine = editor.getModel()!.getLineCount();
+    if (/\n#[^\n]*\n$/.test(starter)) {
+      editor.setPosition({ lineNumber: lastLine, column: 1 });
+      editor.revealLine(lastLine);
+    }
+
+    // When a result or a graph takes space from the editor, keep the line being edited in view.
+    editor.onDidLayoutChange(() => {
+      const position = editor.getPosition();
+      if (position && position.lineNumber > 1) editor.revealPosition(position);
+    });
+
     const sub = editor.onDidChangeModelContent(() =>
       onChangeRef.current?.(editor.getValue()),
     );
@@ -77,7 +90,10 @@ export default function CodeEditor({
             const line = model.getLineContent(position.lineNumber);
             const beforeCursor = line.slice(0, position.column - 1);
             const afterCursor = line.slice(position.column - 1);
-            if (!beforeCursor.trimEnd().endsWith(":") || afterCursor.trim()) return;
+            const opens = beforeCursor.trimEnd().endsWith(":");
+            // Nothing can follow a return in the same block, so step back out of it.
+            const closes = /^ {4,}(return|break|continue|pass)\b/.test(beforeCursor);
+            if ((!opens && !closes) || afterCursor.trim()) return;
 
             event.preventDefault();
             event.stopPropagation();
@@ -90,7 +106,7 @@ export default function CodeEditor({
                   position.lineNumber,
                   position.column,
                 ),
-                text: `\n${indent}    `,
+                text: `\n${opens ? indent + "    " : indent.slice(4)}`,
                 forceMoveMarkers: true,
               },
             ]);

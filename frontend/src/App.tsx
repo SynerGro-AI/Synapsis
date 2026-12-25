@@ -37,8 +37,11 @@ import {
   type LessonData,
   type PartInfo,
 } from "./api";
+import type { Figure } from "./sim/plot";
 
 const HINT_LABELS = "ABCDEFGH";
+/** The most printed numbers a math lesson keeps for its graph and its check. */
+const MAX_VALUES = 1000;
 const normalize = (s: string) => s.replace(/\s+/g, "");
 const numericOutput = (line: string) =>
   line
@@ -115,6 +118,7 @@ export default function App() {
   const [ranClean, setRanClean] = useState(false);
   const [serial, setSerial] = useState<string[]>([]);
   const [mathValues, setMathValues] = useState<number[]>([]);
+  const [mathDrawing, setMathDrawing] = useState<{ figure: Figure; live: boolean } | null>(null);
   const [mathRunId, setMathRunId] = useState(0);
   const [mathAnswer, setMathAnswer] = useState("");
   const [selectedMathChoice, setSelectedMathChoice] = useState<number | null>(null);
@@ -411,6 +415,7 @@ export default function App() {
     setWorkLessonId(lesson.id);
     setSerial([]);
     setMathValues([]);
+    setMathDrawing(null);
     setMathRunId(0);
     setMathAnswer("");
     setSelectedMathChoice(null);
@@ -488,6 +493,7 @@ export default function App() {
     setSerial([]);
     if (lesson.kind === "math") {
       setMathValues([]);
+      setMathDrawing(null);
       setMathRunId((runId) => runId + 1);
       setMathAnswerFeedback(null);
     }
@@ -516,9 +522,13 @@ export default function App() {
           const values = numericOutput(line);
           if (values.length) {
             runValues.push(...values);
-            setMathValues((current) => [...current, ...values].slice(-20));
+            setMathValues((current) => [...current, ...values].slice(-MAX_VALUES));
           }
         },
+        // A program that animates its own figure keeps doing so when it ends with plt.show().
+        showFigure: (figure, live) =>
+          setMathDrawing((current) => ({ figure, live: live || Boolean(current?.live) })),
+        maxSteps: 20_000_000,
         serialWrite: () => 0,
         serialAvailable: () => 0,
         serialReadByte: () => -1,
@@ -531,7 +541,7 @@ export default function App() {
         if (engineRef.current === sim) {
           setRunning(false);
           setSerial((s) => [...s, `[process exited with status ${failed ? 1 : 0}]`]);
-          onMathComplete?.(runValues.slice(-20), failed);
+          onMathComplete?.(runValues.slice(-MAX_VALUES), failed);
         }
       });
       return;
@@ -865,8 +875,6 @@ export default function App() {
         ? [
             { id: "guide", label: "Learn", done: completed || parseMathAnswer(mathAnswer) !== null },
             { id: "editor", label: t("stepCode"), done: completed },
-            // One number has nothing to plot.
-            ...((lesson.math?.expected?.length ?? 2) > 1 ? [{ id: "console" as const, label: "Graph" }] : []),
           ]
         : [
             { id: "guide", label: t("tabGuide") },
@@ -966,8 +974,9 @@ export default function App() {
     else runSketch();
   }
 
-  const printed = mathValues.join(", ");
+  const printed = mathValues.slice(0, 12).join(", ") + (mathValues.length > 12 ? "…" : "");
   const codeError = serial.find((line) => line.startsWith("⚠"))?.slice(2);
+  const experimenting = completed && !mathCodeWorks;
   const mathFeedbackText: Record<MathAnswerFeedback, string> = isGuidedMath
     ? {
         correct: "That's right! Your answer is coming to life.",
@@ -985,11 +994,15 @@ export default function App() {
         works: `✓ It works! Your code printed ${printed}.`,
         "answer-wrong": `✓ It works! Your code printed ${printed}. Your own answer was ${mathAnswer.trim()}, so look at step 1 again to see why.`,
         "code-wrong": `Not yet. Your code printed ${printed}, but your own answer is right. Compare your code with the lines to type.`,
-        incorrect: `Not yet. Your code printed ${printed}. Compare it with the lines to type.`,
+        incorrect: experimenting
+          ? `Your code ran and printed ${printed}. That is not this lesson's answer, but you have already finished it, so keep experimenting.`
+          : `Not yet. Your code printed ${printed}. Compare it with the lines to type.`,
         "unexpected-result": `Not yet. Your code printed ${printed}, which is not the answer to this problem. Compare it with the lines to type.`,
         "no-result": codeError
           ? `Not yet. Your code stopped with an error: ${codeError}`
-          : "Not yet. Your code ran but did not print a number. Check that the print line is there.",
+          : mathDrawing
+            ? "Your code drew a graph. This lesson also checks a printed number, and none was printed."
+            : "Not yet. Your code ran but did not print a number. Check that the print line is there.",
         invalid: "Type a number for each blank, with a comma between them.",
         "configuration-error": "This activity is missing its answer key. Please let a teacher know.",
       };
@@ -1379,7 +1392,7 @@ export default function App() {
                     </div>
                   ) : (
                     <div className="math-workspace">
-                      <MathGraph values={mathValues} />
+                      {!isCompact && <MathGraph values={mathValues} drawing={mathDrawing} runId={mathRunId} />}
                     </div>
                   )}
                 </>
@@ -1707,6 +1720,15 @@ export default function App() {
                   {isCompact && mathCodeWorks && nextLessonButton}
                 </div>
               )}
+              {isCompact &&
+                lesson.kind === "math" &&
+                !isGuidedMath &&
+                (running || mathFeedback) &&
+                (mathDrawing || mathValues.length > 1) && (
+                  <div className="code-graph">
+                    <MathGraph values={mathValues} drawing={mathDrawing} runId={mathRunId} />
+                  </div>
+                )}
               {isTouchDevice ? (
                 <PhoneEditor
                   key={`${lesson.id}:${restoreCount}`}

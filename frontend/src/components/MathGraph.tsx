@@ -1,17 +1,26 @@
 import { useEffect, useRef, useState } from "react";
+import type { Figure } from "../sim/plot";
+import { useReveal } from "../useReveal";
+import PlotCanvas from "./PlotCanvas";
 
 interface MathGraphProps {
   values: number[];
+  /** What the program drew with matplotlib, if anything. */
+  drawing?: { figure: Figure; live: boolean } | null;
+  /** Changes on every run, so each run draws from the start. */
+  runId?: number;
 }
 
 const PLOT = { left: 64, right: 24, top: 26, bottom: 34 };
-const MAX_POINTS = 20;
+/** With more points than this, labels would overlap, so only the line is drawn. */
+const MAX_LABELLED = 20;
 
 function formatTick(value: number): string {
   return Number(value.toPrecision(4)).toString();
 }
 
-export default function MathGraph({ values }: MathGraphProps) {
+export default function MathGraph({ values, drawing, runId = 0 }: MathGraphProps) {
+  if (drawing) return <PlotCanvas key={runId} {...drawing} />;
   // A single number has nothing to compare it with, so show it plainly.
   if (values.length === 1)
     return (
@@ -20,11 +29,14 @@ export default function MathGraph({ values }: MathGraphProps) {
         <span>Your code printed this number</span>
       </div>
     );
-  return <LineGraph values={values} />;
+  return <LineGraph key={`${runId}:${values.length > 0}`} values={values} />;
 }
 
-function LineGraph({ values }: MathGraphProps) {
-  const points = values.slice(-MAX_POINTS);
+function LineGraph({ values: points }: { values: number[] }) {
+  const [progress, replay] = useReveal(points.length ? Math.min(3000, 450 * points.length) : 0);
+  const labelled = points.length <= MAX_LABELLED;
+  // How far along the line the drawing has got, in points.
+  const reach = progress * (points.length - 1);
   // Drawn one unit per pixel, so labels stay readable however small the panel is.
   const svgRef = useRef<SVGSVGElement>(null);
   const [{ width: WIDTH, height: HEIGHT }, setSize] = useState({ width: 840, height: 480 });
@@ -49,13 +61,22 @@ function LineGraph({ values }: MathGraphProps) {
     PLOT.left + (points.length < 2 ? plotWidth / 2 : (index / (points.length - 1)) * plotWidth);
   const y = (value: number) => PLOT.top + ((max - value) / (max - min)) * plotHeight;
   const ticks = Array.from({ length: 5 }, (_, index) => max - ((max - min) * index) / 4);
-  const plotted = points.map((value, index) => `${x(index)},${y(value)}`).join(" ");
+  const done = Math.floor(reach);
+  const drawn = points.slice(0, done + 1).map((value, index) => [x(index), y(value)]);
+  if (done + 1 < points.length)
+    drawn.push([x(reach), y(points[done] + (points[done + 1] - points[done]) * (reach - done))]);
+  const plotted = drawn.map((point) => point.join(",")).join(" ");
 
   return (
     <div className="math-graph">
       <header className="math-graph-heading">
         <strong>Python result graph</strong>
-        <span>Each dot is a number your code printed, in order</span>
+        <span>{labelled ? "Each dot is a number your code printed, in order" : "The numbers your code printed, in order"}</span>
+        {points.length > 1 && (
+          <button type="button" className="graph-replay" onClick={replay}>
+            ↻ Draw it again
+          </button>
+        )}
       </header>
       <svg
         ref={svgRef}
@@ -114,14 +135,17 @@ function LineGraph({ values }: MathGraphProps) {
           </>
         )}
         {points.length > 1 && <polyline points={plotted} className="math-graph-line" />}
-        {points.map((value, index) => (
-          <g key={`${index}-${value}`}>
+        {labelled && points.slice(0, done + 1).map((value, index) => (
+          <g key={`${index}-${value}`} className="math-graph-dot">
             <circle cx={x(index)} cy={y(value)} r={6} className="math-graph-point" />
             <text x={x(index)} y={y(value) - 14} textAnchor="middle" className="math-graph-value">
               {formatTick(value)}
             </text>
           </g>
         ))}
+        {points.length > 1 && progress < 1 && (
+          <circle cx={drawn[drawn.length - 1][0]} cy={drawn[drawn.length - 1][1]} r={6} className="math-graph-point" />
+        )}
         {points.length === 0 && (
           <text
             x={PLOT.left + plotWidth / 2}

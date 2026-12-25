@@ -10,6 +10,26 @@ const FE = path.join(__dirname, "..", "public", "data", "lessons.json");
 const BE = path.join(__dirname, "..", "..", "backend", "Synapsys.Api", "Data", "lessons.json");
 
 const concepts = {
+  722: {
+    why: "Every point on the curve answers one question: for this x, what is y? The computer asks that 121 times and joins the answers. When x is small, −4 × x is the stronger part and pulls the curve one way. When x is large, x × x × x takes over and pulls it the other way, so the curve bends twice.",
+    use: "Engineers draw equations to see where something breaks even, runs out or reaches its highest point. Those answers are often easier to spot on a curve than in the equation.",
+    lines: [
+      "Name your rule f. It receives one number, called x.",
+      "Work out y and hand it back. ** means \"to the power of\", so x ** 3 is x × x × x.",
+      "Give your rule to the drawing code above. This line starts at the left edge.",
+    ],
+    learned: "The curve crosses the middle line at −2, 0 and 2. Those are the places where y is 0. Now change the equation, for example to math.sin(3 * x), and run it again.",
+  },
+  723: {
+    why: "With c = 1 the results are 1, 2, 5, 26 and keep growing. With c = −1 they are −1, 0, −1, 0 forever and never get away. Once a result is more than 2 away from the center, it can never come back, so the code stops following that point and colors it by how many steps it lasted. The points that never escape stay dark, and together they make the shape.",
+    use: "Mathematicians study it in a field called complex dynamics. Repeating one simple rule is also how computers model animal populations: this year's number is used to work out next year's.",
+    lines: [
+      "Name your rule. It receives the last result, z, and this point's own number, c.",
+      "The whole Mandelbrot equation: multiply z by itself, then add c.",
+      "Give your rule to the drawing code above and watch the picture grow. This line starts at the left edge.",
+    ],
+    learned: "For c = 1 you got 1, 2, 5, so that point runs away. The dark shape is every point that stayed close for all 30 steps, which is a good picture of the Mandelbrot set. More steps would sharpen its edges. Now change the rule to z * z * z + c and run it again.",
+  },
   // ---------- University mathematics ----------
   713: {
     why: "Think of each list as an arrow. When both arrows are big in the same positions, the products are big and the total is large. If they point in opposite directions the total is negative, and if they are at right angles it is exactly zero. So one number tells you how much two arrows agree.",
@@ -475,6 +495,15 @@ const concepts = {
 
 // Published sources each lesson was checked against on 2026-12-25, shown to learners.
 const sources = {
+  722: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/5-3-graphs-of-polynomial-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Cubic_function"],
+  ],
+  723: [
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/MandelbrotSet.html"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Mandelbrot_set"],
+    ["Wikipedia: a rule for animal populations", "https://en.wikipedia.org/wiki/Logistic_map"],
+  ],
   713: [
     ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"],
     ["Wikipedia", "https://en.wikipedia.org/wiki/Dot_product"],

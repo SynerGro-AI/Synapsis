@@ -925,6 +925,11 @@
   grid-template-rows: minmax(0, 6fr) minmax(0, 5fr);
 }
 
+/* A drawing deserves more room than a row of dots. */
+.math-content:has(.canvas .plot-frame) {
+  grid-template-rows: minmax(0, 5fr) minmax(0, 7fr);
+}
+
 .math-content .canvas .panel-label,
 .math-content .math-graph-caption {
   display: none;
@@ -985,6 +990,61 @@
 .math-graph-caption {
   color: #999;
   font-size: 11px;
+}
+
+.graph-replay {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid #6b5630;
+  border-radius: 6px;
+  background: #3a2d14;
+  color: #f5c875;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.plot-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.plot-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.math-graph-dot {
+  animation: graph-dot 0.25s ease-out;
+}
+
+@keyframes graph-dot {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On a phone the graph appears in the code step, under the result. */
+.code-graph {
+  display: flex;
+  flex: 0 0 auto;
+  order: -2;
+  height: min(300px, 42vh);
+  padding: 8px 10px;
+  background: #1b1b1b;
+}
+.code-graph .math-graph-heading span,
+.code-graph .math-graph-caption {
+  display: none;
+}
+.code-graph ~ .hints {
+  display: none;
+}
+.code-graph .graph-replay {
+  min-height: 36px;
+  font-size: 14px;
 }
 
 .math-graph-plot {

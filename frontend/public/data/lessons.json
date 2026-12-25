@@ -549,6 +549,18 @@
       ]
     },
     {
+      "id": "math_equations",
+      "track": "math",
+      "name": "Living Equations",
+      "range": "36-37",
+      "concepts": [
+        "Functions as code",
+        "Curves and zeros",
+        "Repeating a rule",
+        "The Mandelbrot set"
+      ]
+    },
+    {
       "id": "language_k2",
       "track": "language_arts",
       "name": "K–2: Early Literacy",
@@ -8670,6 +8682,122 @@
       "output": {
         "initial": "The lab computes as you type.",
         "status": "Offline numerical engine ready."
+      }
+    },
+    {
+      "id": 722,
+      "phase": "math_equations",
+      "title": "Draw Any Equation",
+      "description": "An equation is a rule: give it a number x and it gives back a number y. Type the rule as code, and the graph draws its curve for you.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The code already in the editor picks 121 values of x from -3 to 3, asks your rule for each y, and joins the points. x ** 3 means x × x × x. Any rule you type is drawn the same way.",
+        "problem": "For y = x × x × x − 4 × x, find y when x is 1, 2 and 3: ____, ____, ____",
+        "expected": [
+          -3,
+          0,
+          15
+        ],
+        "concept": {
+          "why": "Every point on the curve answers one question: for this x, what is y? The computer asks that 121 times and joins the answers. When x is small, −4 × x is the stronger part and pulls the curve one way. When x is large, x × x × x takes over and pulls it the other way, so the curve bends twice.",
+          "use": "Engineers draw equations to see where something breaks even, runs out or reaches its highest point. Those answers are often easier to spot on a curve than in the equation.",
+          "lines": [
+            "Name your rule f. It receives one number, called x.",
+            "Work out y and hand it back. ** means \"to the power of\", so x ** 3 is x × x × x.",
+            "Give your rule to the drawing code above. This line starts at the left edge."
+          ],
+          "learned": "The curve crosses the middle line at −2, 0 and 2. Those are the places where y is 0. Now change the equation, for example to math.sin(3 * x), and run it again.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/5-3-graphs-of-polynomial-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cubic_function"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nimport matplotlib.pyplot as plt\n\n# This draws any rule you give it.\ndef draw(f):\n    xs = []\n    ys = []\n    for step in range(-60, 61):\n        x = step / 20\n        xs.append(x)\n        ys.append(f(x))\n    plt.plot(xs, ys)\n    plt.xlabel(\"x\")\n    plt.ylabel(\"y\")\n    plt.show()\n    print(f(1), f(2), f(3))\n\n# Type your equation here:\n"
+      },
+      "hints": [
+        "def f(x):",
+        "    return x ** 3 - 4 * x",
+        "draw(f)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 723,
+      "phase": "math_equations",
+      "title": "The Mandelbrot Set",
+      "description": "Take a number, multiply it by itself, add c, and repeat. That one small rule makes one of the best-known pictures in mathematics, and your code will grow it on the graph.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Every point in the picture is its own number c, with two parts: how far across it is and how far up. (These are called complex numbers.) Each point starts at z = 0 and repeats z × z + c. If the result gets more than 2 away from the center, the point lights up.",
+        "problem": "Start with z = 0 and c = 1. Work out z × z + c three times, using each result as the next z: ____, ____, ____",
+        "expected": [
+          1,
+          2,
+          5
+        ],
+        "concept": {
+          "why": "With c = 1 the results are 1, 2, 5, 26 and keep growing. With c = −1 they are −1, 0, −1, 0 forever and never get away. Once a result is more than 2 away from the center, it can never come back, so the code stops following that point and colors it by how many steps it lasted. The points that never escape stay dark, and together they make the shape.",
+          "use": "Mathematicians study it in a field called complex dynamics. Repeating one simple rule is also how computers model animal populations: this year's number is used to work out next year's.",
+          "lines": [
+            "Name your rule. It receives the last result, z, and this point's own number, c.",
+            "The whole Mandelbrot equation: multiply z by itself, then add c.",
+            "Give your rule to the drawing code above and watch the picture grow. This line starts at the left edge."
+          ],
+          "learned": "For c = 1 you got 1, 2, 5, so that point runs away. The dark shape is every point that stayed close for all 30 steps, which is a good picture of the Mandelbrot set. More steps would sharpen its edges. Now change the rule to z * z * z + c and run it again.",
+          "sources": [
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/MandelbrotSet.html"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mandelbrot_set"
+            },
+            {
+              "name": "Wikipedia: a rule for animal populations",
+              "url": "https://en.wikipedia.org/wiki/Logistic_map"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import matplotlib.pyplot as plt\n\nwidth = 150\nheight = 110\n\n# This tries your rule on every point, one step at a time.\ndef draw(rule):\n    z = [[0] * width for row in range(height)]\n    picture = [[0] * width for row in range(height)]\n    for step in range(1, 31):\n        for row in range(height):\n            for col in range(width):\n                if picture[row][col] == 0:\n                    c = complex(col / 50 - 2.2, 1.1 - row / 50)\n                    z[row][col] = rule(z[row][col], c)\n                    # Too far away: light this point up.\n                    if abs(z[row][col]) > 2:\n                        picture[row][col] = step\n        plt.imshow(picture, cmap=\"inferno\", vmin=0, vmax=15, extent=[-2.2, 0.8, -1.1, 1.1])\n        plt.title(\"Step \" + str(step))\n        plt.pause(0.05)\n    a = rule(0, 1)\n    b = rule(a, 1)\n    print(a, b, rule(b, 1))\n\n# Type your rule here:\n"
+      },
+      "hints": [
+        "def rule(z, c):",
+        "    return z * z + c",
+        "draw(rule)"
+      ],
+      "output": {
+        "initial": "Run your math program to see the result.",
+        "status": "Waiting for your Python..."
       }
     },
     {

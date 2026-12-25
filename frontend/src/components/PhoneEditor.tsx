@@ -48,6 +48,21 @@ export default function PhoneEditor({ starter, language = "cpp", handleRef, onCh
     };
   }, [handleRef]);
 
+  // When the box opens or something above it takes space, keep the line being edited in view.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const observer = new ResizeObserver(() => {
+      const lineHeight = parseFloat(getComputedStyle(box).lineHeight);
+      if (!box.clientHeight || !lineHeight) return;
+      const line = box.value.slice(0, box.selectionStart).split("\n").length;
+      const below = line * lineHeight + 2 * lineHeight - box.clientHeight;
+      if (box.scrollTop < below || box.scrollTop > (line - 1) * lineHeight) box.scrollTop = Math.max(0, below);
+    });
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+
   /** Edit the way typing would, so the phone's own undo keeps working. */
   function replace(start: number, end: number, text: string) {
     const box = boxRef.current!;
@@ -83,7 +98,9 @@ export default function PhoneEditor({ starter, language = "cpp", handleRef, onCh
     if (inputType === "insertLineBreak" || inputType === "insertParagraph") {
       const above = box.value.slice(box.value.lastIndexOf("\n", lineStart - 2) + 1, lineStart - 1);
       const opens = language === "python" ? /:\s*(#.*)?$/.test(above) : /[{([]\s*$/.test(above);
-      const indent = above.match(/^ */)![0] + (opens ? " ".repeat(unit) : "");
+      // Nothing can follow a return in the same block, so step back out of it.
+      const closes = language === "python" && /^ *(return|break|continue|pass)\b/.test(above);
+      const indent = above.match(/^ */)![0].slice(closes ? unit : 0) + (opens ? " ".repeat(unit) : "");
       if (indent && !line) replace(caret, caret, indent);
     } else if (inputType === "deleteContentBackward") {
       // One backspace steps back a whole indent level.

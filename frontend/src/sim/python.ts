@@ -26,6 +26,7 @@ import {
   type Blob,
   type Frame,
 } from "./cv";
+import { COLOR_CYCLE, COLOR_MAP_NAMES, COLOR_NAMES, emptyFigure, type Figure, type ImageArtist } from "./plot";
 
 // ---------- IO surface the runtime drives ----------
 
@@ -53,6 +54,12 @@ export interface PyGpioIO {
   showFrame?(frame: Frame): void;
   /** Capture a fresh camera frame for temporal vision lessons. */
   grabFrame?(): Frame | null;
+  /** Put the program's matplotlib figure on the graph. `live` means the program is
+   *  animating it itself with plt.pause(); without this, matplotlib is not installed. */
+  showFigure?(figure: Figure, live: boolean): void;
+  /** Steps allowed without a pause. Set for lessons that calculate rather than
+   *  control hardware; those also share the browser by time instead of by step count. */
+  maxSteps?: number;
   onError(message: string): void;
 }
 
@@ -78,11 +85,17 @@ class ReturnSignal {
   }
 }
 
+/** A value now, or a promise when the program has to wait (sleep, serial, a redraw).
+ *  Ordinary arithmetic never waits, which is what keeps long calculations fast. */
+type Maybe<T> = T | Promise<T>;
+const then = <T, R>(value: Maybe<T>, next: (value: T) => Maybe<R>): Maybe<R> =>
+  value instanceof Promise ? value.then(next) : next(value);
+
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 // ---------- Values ----------
 
-type PyNamespace = { __ns: "GPIO" | "time" | "random" | "serial" | "cv2" | "numpy" | "math" };
+type PyNamespace = { __ns: "GPIO" | "time" | "random" | "serial" | "cv2" | "numpy" | "math" | "pyplot" };
 type PyPwm = { __pwm: number; freq: number; running: boolean };
 type PyFunc = { __func: FuncDef };
 /** A function taken from the math module with `from math import sqrt`. */
@@ -100,6 +113,14 @@ type PySerial = {
 /** A real image/mask: an RGBA pixel buffer the CV ops genuinely read and write. */
 type PyFrame = { __frame: true; frame: Frame; channels: 1 | 3 };
 type PyTuple = { __tuple: PyValue[] };
+class PyComplex {
+  re: number;
+  im: number;
+  constructor(re: number, im: number) {
+    this.re = re;
+    this.im = im;
+  }
+}
 type PyContour = { __contour: Blob };
 type PyMoments = { __moments: Blob };
 type PyValue =
@@ -116,6 +137,7 @@ type PyValue =
   | PySerial
   | PyFrame
   | PyTuple
+  | PyComplex
   | PyContour
   | PyMoments;
 
@@ -171,6 +193,7 @@ function truthy(v: PyValue): boolean {
   if (Array.isArray(v)) return v.length > 0;
   if (isBytes(v)) return v.__bytes.length > 0;
   if (isTuple(v)) return v.__tuple.length > 0;
+  if (v instanceof PyComplex) return v.re !== 0 || v.im !== 0;
   return true;
 }
 
@@ -183,6 +206,10 @@ function pyStr(v: PyValue): string {
   if (Array.isArray(v)) return `[${v.map(pyRepr).join(", ")}]`;
   if (isTuple(v))
     return `(${v.__tuple.map(pyRepr).join(", ")}${v.__tuple.length === 1 ? "," : ""})`;
+  if (v instanceof PyComplex) {
+    const im = `${numStr(v.im)}j`;
+    return v.re === 0 ? im : `(${numStr(v.re)}${v.im < 0 ? "" : "+"}${im})`;
+  }
   if (isBytes(v)) return bytesRepr(v.__bytes);
   if (isSerial(v)) return `Serial<port=${v.port}, baudrate=${v.baud}, open=${v.open}>`;
   if (isFrame(v)) return `<ndarray ${v.frame.height}x${v.frame.width}x${v.channels} uint8>`;
@@ -196,7 +223,8 @@ function pyRepr(v: PyValue): string {
   return typeof v === "string" ? `'${v}'` : pyStr(v);
 }
 function numStr(n: number): string {
-  if (Number.isInteger(n)) return String(n);
+  if (Number.isNaN(n)) return "nan";
+  if (!Number.isFinite(n)) return n > 0 ? "inf" : "-inf";
   return String(n);
 }
 function typeName(v: PyValue): string {
@@ -206,6 +234,7 @@ function typeName(v: PyValue): string {
   if (typeof v === "string") return "str";
   if (Array.isArray(v)) return "list";
   if (isTuple(v)) return "tuple";
+  if (v instanceof PyComplex) return "complex";
   if (isBytes(v)) return "bytes";
   if (isSerial(v)) return "Serial";
   if (isFrame(v)) return "numpy.ndarray";
@@ -218,12 +247,14 @@ function typeName(v: PyValue): string {
 
 type Expr =
   | { k: "num"; v: number }
+  | { k: "imag"; v: number }
   | { k: "str"; v: string }
   | { k: "bytes"; v: number[] }
   | { k: "bool"; v: boolean }
   | { k: "none" }
   | { k: "name"; name: string }
   | { k: "list"; items: Expr[] }
+  | { k: "listcomp"; item: Expr; varName: string; iter: Expr; cond: Expr | null }
   | { k: "tuple"; items: Expr[] }
   | { k: "fstr"; parts: FStrPart[] }
   | { k: "unary"; op: string; e: Expr }
@@ -375,8 +406,9 @@ function lineTokens(s: string, tokens: Token[]): number {
         while (j < n && /[0-9]/.test(s[j])) j++;
       }
       const text = s.slice(i, j).replace(/_/g, "");
-      tokens.push({ t: "NUM", v: Number(text) });
-      i = j;
+      const imaginary = /^j(?![A-Za-z0-9_])/i.test(s.slice(j, j + 2));
+      tokens.push({ t: imaginary ? "IMAG" : "NUM", v: Number(text) });
+      i = imaginary ? j + 1 : j;
       continue;
     }
     if (/[A-Za-z_]/.test(c)) {
@@ -897,6 +929,10 @@ class Parser {
       this.p++;
       return { k: "num", v: Number(t.v) };
     }
+    if (t.t === "IMAG") {
+      this.p++;
+      return { k: "imag", v: Number(t.v) };
+    }
     if (t.t === "STR") {
       this.p++;
       return { k: "str", v: String(t.v) };
@@ -952,6 +988,21 @@ class Parser {
       const items: Expr[] = [];
       while (!this.isOp("]")) {
         items.push(this.parseExpr());
+        if (items.length === 1 && this.isKw("for")) {
+          this.p++;
+          const name = this.next();
+          if (name.t !== "NAME") throw this.err("expected a loop variable after 'for'");
+          if (!this.isKw("in")) throw this.err("expected 'in' in for-loop");
+          this.p++;
+          const iter = this.parseOr();
+          let cond: Expr | null = null;
+          if (this.isKw("if")) {
+            this.p++;
+            cond = this.parseOr();
+          }
+          this.eatOp("]");
+          return { k: "listcomp", item: items[0], varName: String(name.v), iter, cond };
+        }
         if (this.isOp(",")) this.p++;
         else break;
       }
@@ -1046,6 +1097,44 @@ const MATH_FUNCS: Record<string, { args: number[]; run: (x: number, y?: number) 
   },
 };
 
+const NO_KWARGS = new Map<string, PyValue>();
+
+const asComplex = (v: number | PyComplex) => (typeof v === "number" ? new PyComplex(v, 0) : v);
+
+function complexOp(op: string, a: PyComplex, b: PyComplex): PyComplex {
+  switch (op) {
+    case "+":
+      return new PyComplex(a.re + b.re, a.im + b.im);
+    case "-":
+      return new PyComplex(a.re - b.re, a.im - b.im);
+    case "*":
+      return new PyComplex(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+    case "/": {
+      const size = b.re * b.re + b.im * b.im;
+      if (size === 0) throw new PyError("ZeroDivisionError", "complex division by zero");
+      return new PyComplex((a.re * b.re + a.im * b.im) / size, (a.im * b.re - a.re * b.im) / size);
+    }
+    case "**": {
+      if (b.im === 0 && Number.isInteger(b.re) && Math.abs(b.re) <= 100) {
+        let power = new PyComplex(1, 0);
+        for (let i = 0; i < Math.abs(b.re); i++) power = complexOp("*", power, a);
+        return b.re < 0 ? complexOp("/", new PyComplex(1, 0), power) : power;
+      }
+      if (a.re === 0 && a.im === 0) {
+        if (b.im !== 0 || b.re < 0)
+          throw new PyError("ZeroDivisionError", "0.0 to a negative or complex power");
+        return new PyComplex(0, 0);
+      }
+      const size = Math.log(Math.hypot(a.re, a.im));
+      const turn = Math.atan2(a.im, a.re);
+      const length = Math.exp(b.re * size - b.im * turn);
+      const angle = b.im * size + b.re * turn;
+      return new PyComplex(length * Math.cos(angle), length * Math.sin(angle));
+    }
+  }
+  throw new PyError("TypeError", `unsupported operand type(s) for ${op}: 'complex' and 'complex'`);
+}
+
 // ---------- Interpreter ----------
 
 export class PythonSim {
@@ -1056,6 +1145,10 @@ export class PythonSim {
   private mode: "BCM" | "BOARD" | null = null;
   private stepsSinceYield = 0;
   private stepsSinceDelay = 0;
+  private lastYield = 0;
+  private figure = emptyFigure();
+  /** True once the current figure has changed since it was last put on the graph. */
+  private figureChanged = false;
 
   get running(): boolean {
     return this.isRunning;
@@ -1071,6 +1164,10 @@ export class PythonSim {
     this.isRunning = true;
     this.mode = null;
     this.scopes = [new Map()];
+    this.stepsSinceDelay = 0;
+    this.lastYield = performance.now();
+    this.figure = emptyFigure();
+    this.figureChanged = false;
     let program: Stmt[];
     try {
       program = parse(code);
@@ -1082,6 +1179,8 @@ export class PythonSim {
     }
     try {
       await this.execBlock(program);
+      // Like a notebook, show a figure the program drew but never called plt.show() on.
+      if (this.figureChanged) this.presentFigure(false);
     } catch (e) {
       if (e instanceof PyError) {
         // A clean Stop surfaces as KeyboardInterrupt; if the learner didn't catch
@@ -1113,88 +1212,109 @@ export class PythonSim {
     throw new PyError("NameError", `name '${name}' is not defined`);
   }
 
-  private async execBlock(body: Stmt[]): Promise<void> {
-    for (const s of body) await this.execStmt(s);
+  private execBlock(body: Stmt[], start = 0): Maybe<void> {
+    for (let i = start; i < body.length; i++) {
+      const wait = this.execStmt(body[i]);
+      if (wait) return wait.then(() => this.execBlock(body, i + 1));
+    }
   }
 
-  private async tick(): Promise<void> {
+  /** Count a step; returns a promise when it is time to let the browser breathe. */
+  private tick(): Promise<void> | undefined {
     if (this.stopped) throw new PyError("KeyboardInterrupt", "");
-    if (++this.stepsSinceYield > 2000) {
-      this.stepsSinceYield = 0;
-      await sleep(0);
-    }
-    if (++this.stepsSinceDelay > 300_000)
+    const { maxSteps } = this.io;
+    if (++this.stepsSinceDelay > (maxSteps ?? 300_000))
       throw new PyError(
         "RuntimeError",
-        "loop ran too long without time.sleep() — a while loop with no sleep freezes the Pi",
+        maxSteps
+          ? "the program ran for too long. Check that every loop has a way to finish"
+          : "loop ran too long without time.sleep() — a while loop with no sleep freezes the Pi",
       );
+    if (++this.stepsSinceYield <= (maxSteps ? 250 : 2000)) return;
+    this.stepsSinceYield = 0;
+    if (maxSteps && performance.now() - this.lastYield < 12) return;
+    return sleep(0).then(() => {
+      this.lastYield = performance.now();
+    });
   }
 
-  private async execStmt(s: Stmt): Promise<void> {
-    await this.tick();
+  /** Repeat `step` until it answers false, waiting only when a step has to. */
+  private loop(step: () => Maybe<boolean>): Maybe<void> {
+    for (;;) {
+      const again = step();
+      if (again instanceof Promise) return this.loopWaiting(again, step);
+      if (!again) return;
+    }
+  }
+  private async loopWaiting(first: Promise<boolean>, step: () => Maybe<boolean>): Promise<void> {
+    let again = await first;
+    while (again) {
+      const result = step();
+      again = result instanceof Promise ? await result : result;
+    }
+  }
+
+  /** Run a loop body once; false when it hit `break`. */
+  private loopBody(body: Stmt[]): Maybe<boolean> {
+    const next = (): Maybe<boolean> => {
+      const wait = this.tick();
+      return wait ? wait.then(() => true) : true;
+    };
+    const signal = (e: unknown): boolean => {
+      if (e instanceof BreakSignal) return false;
+      if (e instanceof ContinueSignal) return true;
+      throw e;
+    };
+    let wait: Maybe<void>;
+    try {
+      wait = this.execBlock(body);
+    } catch (e) {
+      return signal(e);
+    }
+    return wait ? wait.then(next, signal) : next();
+  }
+
+  private execStmt(s: Stmt): Maybe<void> {
+    const wait = this.tick();
+    return wait ? wait.then(() => this.execNow(s)) : this.execNow(s);
+  }
+
+  private execNow(s: Stmt): Maybe<void> {
     switch (s.k) {
       case "expr":
-        await this.evalExpr(s.e);
-        return;
+        return then(this.evalExpr(s.e), () => undefined);
       case "pass":
         return;
-      case "assign": {
-        const v = await this.evalExpr(s.value);
-        await this.assign(s.target, v);
-        return;
-      }
-      case "augassign": {
-        const cur = await this.evalExpr(s.target);
-        const rhs = await this.evalExpr(s.value);
-        await this.assign(s.target, this.binop(s.op, cur, rhs));
-        return;
-      }
-      case "if": {
-        for (const b of s.branches) {
-          if (truthy(await this.evalExpr(b.cond))) {
-            await this.execBlock(b.body);
-            return;
-          }
-        }
-        if (s.elseBody) await this.execBlock(s.elseBody);
-        return;
-      }
-      case "while": {
-        while (truthy(await this.evalExpr(s.cond))) {
-          try {
-            await this.execBlock(s.body);
-          } catch (e) {
-            if (e instanceof BreakSignal) break;
-            if (e instanceof ContinueSignal) continue;
-            throw e;
-          }
-          await this.tick();
-        }
-        return;
-      }
-      case "for": {
-        const iter = await this.evalExpr(s.iter);
-        if (!Array.isArray(iter))
-          throw new PyError("TypeError", `'${typeName(iter)}' object is not iterable`);
-        for (const item of iter) {
-          this.scope.set(s.varName, item);
-          try {
-            await this.execBlock(s.body);
-          } catch (e) {
-            if (e instanceof BreakSignal) break;
-            if (e instanceof ContinueSignal) continue;
-            throw e;
-          }
-          await this.tick();
-        }
-        return;
-      }
+      case "assign":
+        return then(this.evalExpr(s.value), (v) => this.assign(s.target, v));
+      case "augassign":
+        return then(this.evalExpr(s.target), (cur) =>
+          then(this.evalExpr(s.value), (rhs) => this.assign(s.target, this.binop(s.op, cur, rhs))),
+        );
+      case "if":
+        return this.execIf(s, 0);
+      case "while":
+        return this.loop(() =>
+          then(this.evalExpr(s.cond), (ok) => (truthy(ok) ? this.loopBody(s.body) : false)),
+        );
+      case "for":
+        return then(this.evalExpr(s.iter), (iterable) => {
+          const items = this.iterate(iterable);
+          let i = 0;
+          return this.loop(() => {
+            if (i >= items.length) return false;
+            this.scope.set(s.varName, items[i++]);
+            return this.loopBody(s.body);
+          });
+        });
       case "break":
         throw new BreakSignal();
       case "continue":
         throw new ContinueSignal();
       case "return":
-        throw new ReturnSignal(s.e ? await this.evalExpr(s.e) : null);
+        return then(s.e ? this.evalExpr(s.e) : null, (value) => {
+          throw new ReturnSignal(value);
+        });
       case "def":
         this.scope.set(s.def.name, { __func: s.def });
         return;
@@ -1204,27 +1324,40 @@ export class PythonSim {
       case "fromimport":
         this.doFromImport(s.module, s.names);
         return;
-      case "try": {
-        try {
-          await this.execBlock(s.body);
-          if (s.elseBody) await this.execBlock(s.elseBody);
-        } catch (e) {
-          if (e instanceof PyError) {
-            const handler = s.handlers.find((h) => h.exc === null || h.exc === e.etype);
-            if (handler) await this.execBlock(handler.body);
-            else {
-              if (s.finallyBody) await this.execBlock(s.finallyBody);
-              throw e;
-            }
-          } else {
-            if (s.finallyBody) await this.execBlock(s.finallyBody);
-            throw e;
-          }
-        }
+      case "try":
+        return this.execTry(s);
+    }
+  }
+
+  private execIf(s: Extract<Stmt, { k: "if" }>, index: number): Maybe<void> {
+    if (index >= s.branches.length) return s.elseBody ? this.execBlock(s.elseBody) : undefined;
+    const branch = s.branches[index];
+    return then(this.evalExpr(branch.cond), (ok) =>
+      truthy(ok) ? this.execBlock(branch.body) : this.execIf(s, index + 1),
+    );
+  }
+
+  private async execTry(s: Extract<Stmt, { k: "try" }>): Promise<void> {
+    try {
+      await this.execBlock(s.body);
+      if (s.elseBody) await this.execBlock(s.elseBody);
+    } catch (e) {
+      const handler =
+        e instanceof PyError ? s.handlers.find((h) => h.exc === null || h.exc === e.etype) : undefined;
+      if (handler) await this.execBlock(handler.body);
+      else {
         if (s.finallyBody) await this.execBlock(s.finallyBody);
-        return;
+        throw e;
       }
     }
+    if (s.finallyBody) await this.execBlock(s.finallyBody);
+  }
+
+  private iterate(v: PyValue): PyValue[] {
+    if (Array.isArray(v)) return v;
+    if (isTuple(v)) return v.__tuple;
+    if (typeof v === "string") return [...v];
+    throw new PyError("TypeError", `'${typeName(v)}' object is not iterable`);
   }
 
   private doImport(module: string, alias: string | null): void {
@@ -1254,6 +1387,12 @@ export class PythonSim {
     }
     if (module === "math") {
       this.scope.set(alias ?? "math", { __ns: "math" });
+      return;
+    }
+    if (module === "matplotlib.pyplot" && this.io.showFigure) {
+      if (!alias)
+        throw new PyError("ImportError", "write it as 'import matplotlib.pyplot as plt', then use plt");
+      this.scope.set(alias, { __ns: "pyplot" });
       return;
     }
     if (module === "RPi") {
@@ -1289,7 +1428,7 @@ export class PythonSim {
     throw new PyError("ModuleNotFoundError", `No module named '${module}'`);
   }
 
-  private async assign(target: Expr, value: PyValue): Promise<void> {
+  private assign(target: Expr, value: PyValue): Maybe<void> {
     if (target.k === "name") {
       this.scope.set(target.name, value);
       return;
@@ -1305,117 +1444,172 @@ export class PythonSim {
             ? `not enough values to unpack (expected ${target.items.length}, got ${values.length})`
             : `too many values to unpack (expected ${target.items.length})`,
         );
-      for (let i = 0; i < target.items.length; i++)
-        await this.assign(target.items[i], values[i]);
-      return;
+      let i = 0;
+      return this.loop(() => {
+        if (i >= values.length) return false;
+        const wait = this.assign(target.items[i], values[i]);
+        i++;
+        return wait ? wait.then(() => true) : true;
+      });
     }
-    if (target.k === "index") {
-      const obj = await this.evalExpr(target.obj);
-      const idx = await this.evalExpr(target.idx);
-      if (!Array.isArray(obj)) throw new PyError("TypeError", "object does not support item assignment");
-      if (typeof idx !== "number") throw new PyError("TypeError", "list indices must be integers");
-      obj[idx < 0 ? obj.length + idx : idx] = value;
-      return;
-    }
+    if (target.k === "index")
+      return then(this.evalExpr(target.obj), (obj) =>
+        then(this.evalExpr(target.idx), (idx) => {
+          if (!Array.isArray(obj)) throw new PyError("TypeError", "object does not support item assignment");
+          if (typeof idx !== "number" || !Number.isInteger(idx))
+            throw new PyError("TypeError", "list indices must be integers");
+          const i = idx < 0 ? obj.length + idx : idx;
+          if (!(i >= 0 && i < obj.length))
+            throw new PyError("IndexError", "list assignment index out of range");
+          obj[i] = value;
+        }),
+      );
     throw new PyError("SyntaxError", "cannot assign to this expression");
   }
 
-  private async evalExpr(e: Expr): Promise<PyValue> {
+  /** Evaluate several expressions, left to right. */
+  private evalAll(exprs: Expr[], done: PyValue[] = []): Maybe<PyValue[]> {
+    for (let i = done.length; i < exprs.length; i++) {
+      const value = this.evalExpr(exprs[i]);
+      if (value instanceof Promise)
+        return value.then((v: PyValue) => {
+          done.push(v);
+          return this.evalAll(exprs, done);
+        });
+      done.push(value);
+    }
+    return done;
+  }
+
+  private evalExpr(e: Expr): Maybe<PyValue> {
     switch (e.k) {
       case "num":
-        return e.v;
       case "str":
-        return e.v;
-      case "bytes":
-        return { __bytes: e.v.slice() };
       case "bool":
         return e.v;
+      case "imag":
+        return new PyComplex(0, e.v);
+      case "bytes":
+        return { __bytes: e.v.slice() };
       case "none":
         return null;
       case "name":
         return this.lookup(e.name);
       case "list":
-        return Promise.all(e.items.map((it) => this.evalExpr(it)));
+        return this.evalAll(e.items);
       case "tuple":
-        return { __tuple: await Promise.all(e.items.map((it) => this.evalExpr(it))) };
-      case "fstr": {
-        let out = "";
-        for (const part of e.parts) {
-          if ("lit" in part) out += part.lit;
-          else out += this.format(await this.evalExpr(part.expr), part.spec);
-        }
-        return out;
-      }
-      case "unary": {
-        const v = await this.evalExpr(e.e);
-        if (typeof v !== "number") throw new PyError("TypeError", `bad operand type for unary -: '${typeName(v)}'`);
-        return -v;
-      }
+        return then(this.evalAll(e.items), (items) => ({ __tuple: items }));
+      case "listcomp":
+        return this.evalListComp(e);
+      case "fstr":
+        return this.evalFString(e.parts);
+      case "unary":
+        return then(this.evalExpr(e.e), (v) => {
+          if (v instanceof PyComplex) return new PyComplex(-v.re, -v.im);
+          if (typeof v !== "number") throw new PyError("TypeError", `bad operand type for unary -: '${typeName(v)}'`);
+          return -v;
+        });
       case "not":
-        return !truthy(await this.evalExpr(e.e));
-      case "logic": {
-        const a = await this.evalExpr(e.a);
-        if (e.op === "and") return truthy(a) ? await this.evalExpr(e.b) : a;
-        return truthy(a) ? a : await this.evalExpr(e.b);
-      }
+        return then(this.evalExpr(e.e), (v) => !truthy(v));
+      case "logic":
+        return then(this.evalExpr(e.a), (a) => (truthy(a) === (e.op === "and") ? this.evalExpr(e.b) : a));
       case "compare":
-        return this.compare(e.op, await this.evalExpr(e.a), await this.evalExpr(e.b));
+        return then(this.evalExpr(e.a), (a) => then(this.evalExpr(e.b), (b) => this.compare(e.op, a, b)));
       case "binary":
-        return this.binop(e.op, await this.evalExpr(e.a), await this.evalExpr(e.b));
-      case "index": {
-        const obj = await this.evalExpr(e.obj);
-        const idx = await this.evalExpr(e.idx);
-        if (isFrame(obj)) {
-          if (!isTuple(idx) || idx.__tuple.length !== 2)
-            throw new PyError("IndexError", "image indices must be [row, column]");
-          const [row, column] = idx.__tuple;
-          if (typeof row !== "number" || typeof column !== "number" ||
-              !Number.isInteger(row) || !Number.isInteger(column))
-            throw new PyError("TypeError", "image indices must be integers");
-          const y = row < 0 ? obj.frame.height + row : row;
-          const x = column < 0 ? obj.frame.width + column : column;
-          if (y < 0 || y >= obj.frame.height || x < 0 || x >= obj.frame.width)
-            throw new PyError("IndexError", "image index out of range");
-          const i = (y * obj.frame.width + x) * 4;
-          return obj.channels === 1
-            ? [obj.frame.data[i]]
-            : [obj.frame.data[i + 2], obj.frame.data[i + 1], obj.frame.data[i]];
-        }
-        if (isTuple(obj)) {
-          if (typeof idx !== "number" || !Number.isInteger(idx))
-            throw new PyError("TypeError", "tuple indices must be integers");
-          const i = idx < 0 ? obj.__tuple.length + idx : idx;
-          if (i < 0 || i >= obj.__tuple.length)
-            throw new PyError("IndexError", "tuple index out of range");
-          return obj.__tuple[i];
-        }
-        if (isMoments(obj)) {
-          if (typeof idx !== "string" || !(idx in obj.__moments))
-            throw new PyError("KeyError", ` '${pyStr(idx)}'`);
-          return obj.__moments[idx as keyof Blob];
-        }
-        if (Array.isArray(obj) || typeof obj === "string") {
-          if (typeof idx !== "number") throw new PyError("TypeError", "indices must be integers");
-          const i = idx < 0 ? obj.length + idx : idx;
-          if (i < 0 || i >= obj.length) throw new PyError("IndexError", "index out of range");
-          return obj[i];
-        }
-        if (isBytes(obj)) {
-          if (typeof idx !== "number") throw new PyError("TypeError", "indices must be integers");
-          const arr = obj.__bytes;
-          const i = idx < 0 ? arr.length + idx : idx;
-          if (i < 0 || i >= arr.length) throw new PyError("IndexError", "index out of range");
-          return arr[i]; // indexing bytes yields the int value, like CPython
-        }
-        throw new PyError("TypeError", `'${typeName(obj)}' object is not subscriptable`);
-      }
-      case "attr": {
-        const obj = await this.evalExpr(e.obj);
-        return this.getAttr(obj, e.name);
-      }
+        return then(this.evalExpr(e.a), (a) => then(this.evalExpr(e.b), (b) => this.binop(e.op, a, b)));
+      case "index":
+        return then(this.evalExpr(e.obj), (obj) => then(this.evalExpr(e.idx), (idx) => this.getItem(obj, idx)));
+      case "attr":
+        return then(this.evalExpr(e.obj), (obj) => this.getAttr(obj, e.name));
       case "call":
         return this.evalCall(e);
     }
+  }
+
+  private async evalFString(parts: FStrPart[]): Promise<string> {
+    let out = "";
+    for (const part of parts) {
+      if ("lit" in part) out += part.lit;
+      else out += this.format(await this.evalExpr(part.expr), part.spec);
+    }
+    return out;
+  }
+
+  private evalListComp(e: Extract<Expr, { k: "listcomp" }>): Maybe<PyValue[]> {
+    return then(this.evalExpr(e.iter), (iterable) => {
+      const items = this.iterate(iterable);
+      const out: PyValue[] = [];
+      let i = 0;
+      // The loop variable belongs to the brackets, so put back whatever it hid.
+      const { scope } = this;
+      const hidden = scope.get(e.varName);
+      const restore = () => {
+        if (hidden === undefined) scope.delete(e.varName);
+        else scope.set(e.varName, hidden);
+        return out;
+      };
+      const add = (value: PyValue): Maybe<boolean> => {
+        out.push(value);
+        const wait = this.tick();
+        return wait ? wait.then(() => true) : true;
+      };
+      return then(
+        this.loop(() => {
+          if (i >= items.length) return false;
+          scope.set(e.varName, items[i++]);
+          return then(e.cond ? this.evalExpr(e.cond) : true, (keep) =>
+            truthy(keep) ? then(this.evalExpr(e.item), add) : true,
+          );
+        }),
+        restore,
+      );
+    });
+  }
+
+  private getItem(obj: PyValue, idx: PyValue): PyValue {
+    if (isFrame(obj)) {
+      if (!isTuple(idx) || idx.__tuple.length !== 2)
+        throw new PyError("IndexError", "image indices must be [row, column]");
+      const [row, column] = idx.__tuple;
+      if (typeof row !== "number" || typeof column !== "number" ||
+          !Number.isInteger(row) || !Number.isInteger(column))
+        throw new PyError("TypeError", "image indices must be integers");
+      const y = row < 0 ? obj.frame.height + row : row;
+      const x = column < 0 ? obj.frame.width + column : column;
+      if (y < 0 || y >= obj.frame.height || x < 0 || x >= obj.frame.width)
+        throw new PyError("IndexError", "image index out of range");
+      const i = (y * obj.frame.width + x) * 4;
+      return obj.channels === 1
+        ? [obj.frame.data[i]]
+        : [obj.frame.data[i + 2], obj.frame.data[i + 1], obj.frame.data[i]];
+    }
+    if (isTuple(obj)) {
+      if (typeof idx !== "number" || !Number.isInteger(idx))
+        throw new PyError("TypeError", "tuple indices must be integers");
+      const i = idx < 0 ? obj.__tuple.length + idx : idx;
+      if (i < 0 || i >= obj.__tuple.length)
+        throw new PyError("IndexError", "tuple index out of range");
+      return obj.__tuple[i];
+    }
+    if (isMoments(obj)) {
+      if (typeof idx !== "string" || !(idx in obj.__moments))
+        throw new PyError("KeyError", ` '${pyStr(idx)}'`);
+      return obj.__moments[idx as keyof Blob];
+    }
+    if (Array.isArray(obj) || typeof obj === "string") {
+      if (typeof idx !== "number" || !Number.isInteger(idx)) throw new PyError("TypeError", "indices must be integers");
+      const i = idx < 0 ? obj.length + idx : idx;
+      if (i < 0 || i >= obj.length) throw new PyError("IndexError", "index out of range");
+      return obj[i];
+    }
+    if (isBytes(obj)) {
+      if (typeof idx !== "number") throw new PyError("TypeError", "indices must be integers");
+      const arr = obj.__bytes;
+      const i = idx < 0 ? arr.length + idx : idx;
+      if (i < 0 || i >= arr.length) throw new PyError("IndexError", "index out of range");
+      return arr[i]; // indexing bytes yields the int value, like CPython
+    }
+    throw new PyError("TypeError", `'${typeName(obj)}' object is not subscriptable`);
   }
 
   private getAttr(obj: PyValue, name: string): PyValue {
@@ -1432,6 +1626,11 @@ export class PythonSim {
           ? [obj.frame.height, obj.frame.width]
           : [obj.frame.height, obj.frame.width, obj.channels] };
       throw new PyError("AttributeError", `'numpy.ndarray' object has no attribute '${name}'`);
+    }
+    if (obj instanceof PyComplex) {
+      if (name === "real") return obj.re;
+      if (name === "imag") return obj.im;
+      throw new PyError("AttributeError", `'complex' object has no attribute '${name}'`);
     }
     if (isMoments(obj) && name in obj.__moments)
       return obj.__moments[name as keyof Blob];
@@ -1458,30 +1657,37 @@ export class PythonSim {
     return pyStr(v);
   }
 
-  private async evalCall(e: Extract<Expr, { k: "call" }>): Promise<PyValue> {
-    const args = await Promise.all(e.args.map((a) => this.evalExpr(a)));
-    const kwargs = new Map<string, PyValue>();
-    for (const [name, expr] of e.kwargs) kwargs.set(name, await this.evalExpr(expr));
-
-    // Attribute calls: obj.method(...) — dispatch on the object.
-    if (e.callee.k === "attr") {
-      const obj = await this.evalExpr(e.callee.obj);
-      return this.callMethod(obj, e.callee.name, args, kwargs);
-    }
-    // Name calls: builtins or user functions.
-    if (e.callee.k === "name") return this.callNamed(e.callee.name, args);
-
-    const fn = await this.evalExpr(e.callee);
-    if (isFunc(fn)) return this.callUser(fn, args);
-    throw new PyError("TypeError", `'${typeName(fn)}' object is not callable`);
+  private evalCall(e: Extract<Expr, { k: "call" }>): Maybe<PyValue> {
+    return then(this.evalAll(e.args), (args) => {
+      if (!e.kwargs.length) return this.callWith(e, args, NO_KWARGS);
+      return then(this.evalAll(e.kwargs.map(([, expr]) => expr)), (values) =>
+        this.callWith(e, args, new Map(e.kwargs.map(([name], i) => [name, values[i]]))),
+      );
+    });
   }
 
-  private async callMethod(
+  private callWith(
+    { callee }: Extract<Expr, { k: "call" }>,
+    args: PyValue[],
+    kwargs: Map<string, PyValue>,
+  ): Maybe<PyValue> {
+    // Attribute calls: obj.method(...) — dispatch on the object.
+    if (callee.k === "attr")
+      return then(this.evalExpr(callee.obj), (obj) => this.callMethod(obj, callee.name, args, kwargs));
+    // Name calls: builtins or user functions.
+    if (callee.k === "name") return this.callNamed(callee.name, args);
+    return then(this.evalExpr(callee), (fn) => {
+      if (isFunc(fn)) return this.callUser(fn, args);
+      throw new PyError("TypeError", `'${typeName(fn)}' object is not callable`);
+    });
+  }
+
+  private callMethod(
     obj: PyValue,
     name: string,
     args: PyValue[],
     kwargs: Map<string, PyValue>,
-  ): Promise<PyValue> {
+  ): Maybe<PyValue> {
     if (isNamespace(obj) && obj.__ns === "GPIO") return this.gpioCall(name, args, kwargs);
     if (isNamespace(obj) && obj.__ns === "time") {
       if (name === "sleep") return this.timeSleep(args);
@@ -1493,6 +1699,8 @@ export class PythonSim {
     if (isNamespace(obj) && obj.__ns === "serial") return this.serialModuleCall(name, args, kwargs);
     if (isNamespace(obj) && obj.__ns === "cv2") return this.cv2ModuleCall(name, args, kwargs);
     if (isNamespace(obj) && obj.__ns === "numpy") return this.numpyCall(name, args);
+    if (isNamespace(obj) && obj.__ns === "pyplot") return this.pyplotCall(name, args, kwargs);
+    if (obj instanceof PyComplex && name === "conjugate") return new PyComplex(obj.re, -obj.im);
     if (isSerial(obj)) return this.serialObjCall(obj, name, args);
     if (isBytes(obj)) return this.bytesMethod(obj, name, args);
     if (isPwm(obj)) return this.pwmCall(obj, name, args);
@@ -1501,7 +1709,7 @@ export class PythonSim {
     throw new PyError("AttributeError", `'${typeName(obj)}' object has no attribute '${name}'`);
   }
 
-  private async callNamed(name: string, args: PyValue[]): Promise<PyValue> {
+  private callNamed(name: string, args: PyValue[]): Maybe<PyValue> {
     switch (name) {
       case "print":
         this.io.print(args.map((a) => pyStr(a)).join(" "));
@@ -1528,7 +1736,13 @@ export class PythonSim {
       case "bool":
         return args.length ? truthy(args[0]) : false;
       case "abs":
-        return Math.abs(Number(args[0]));
+        return this.abs(args[0]);
+      case "complex": {
+        const [re = 0, im = 0] = args;
+        if (typeof re !== "number" || typeof im !== "number")
+          throw new PyError("TypeError", "complex() needs two ordinary numbers, like complex(1, 2)");
+        return new PyComplex(re, im);
+      }
       case "round": {
         const n = Number(args[0]);
         const d = args.length > 1 ? Number(args[1]) : 0;
@@ -1542,7 +1756,10 @@ export class PythonSim {
       case "sum": {
         const list = args[0];
         if (!Array.isArray(list)) throw new PyError("TypeError", "sum() expects a list");
-        return list.reduce((a: number, b) => a + Number(b), 0);
+        return list.reduce(
+          (a, b) => (b instanceof PyComplex || a instanceof PyComplex ? this.binop("+", a, b) : Number(a) + Number(b)),
+          0 as PyValue,
+        );
       }
     }
     const fn = this.lookup(name);
@@ -1551,25 +1768,213 @@ export class PythonSim {
     throw new PyError("TypeError", `'${typeName(fn)}' object is not callable`);
   }
 
-  private async callUser(fn: PyFunc, args: PyValue[]): Promise<PyValue> {
+  private callUser(fn: PyFunc, args: PyValue[]): Maybe<PyValue> {
     const def = fn.__func;
     if (args.length !== def.params.length)
       throw new PyError(
         "TypeError",
         `${def.name}() takes ${def.params.length} positional arguments but ${args.length} were given`,
       );
+    if (this.scopes.length >= 1000)
+      throw new PyError("RecursionError", "maximum recursion depth exceeded");
     const local = new Map<string, PyValue>();
-    def.params.forEach((p, i) => local.set(p, args[i]));
+    for (let i = 0; i < args.length; i++) local.set(def.params[i], args[i]);
     this.scopes.push(local);
-    try {
-      await this.execBlock(def.body);
-      return null;
-    } catch (e) {
+    const finish = (value: PyValue): PyValue => {
+      this.scopes.pop();
+      return value;
+    };
+    const signal = (e: unknown): PyValue => {
+      this.scopes.pop();
       if (e instanceof ReturnSignal) return e.value;
       throw e;
-    } finally {
-      this.scopes.pop();
+    };
+    let wait: Maybe<void>;
+    try {
+      wait =
+        this.scopes.length % 40 === 0
+          ? // Deep recursion: start again on an empty JavaScript stack.
+            Promise.resolve().then(() => this.execBlock(def.body))
+          : this.execBlock(def.body);
+    } catch (e) {
+      return signal(e);
     }
+    return wait ? wait.then(() => finish(null), signal) : finish(null);
+  }
+
+  private abs(v: PyValue): number {
+    if (typeof v === "number") return Math.abs(v);
+    if (v instanceof PyComplex) return Math.sqrt(v.re * v.re + v.im * v.im);
+    if (typeof v === "boolean") return Number(v);
+    throw new PyError("TypeError", `bad operand type for abs(): '${typeName(v)}'`);
+  }
+
+  // ----- matplotlib.pyplot: the drawing commands beginners meet first -----
+  private pyplotCall(name: string, args: PyValue[], kwargs: Map<string, PyValue>): Maybe<PyValue> {
+    const only = (...known: string[]) => {
+      for (const key of kwargs.keys())
+        if (!known.includes(key))
+          throw new PyError(
+            "TypeError",
+            `plt.${name}() here understands ${known.length ? known.join(", ") : "no named settings"}, not '${key}'`,
+          );
+    };
+    const text = () => pyStr(args[0] ?? "");
+    const pair = (): [number, number] => {
+      const [a, b] = this.plotNumbers(args.length === 1 ? args[0] : args, name);
+      if (a === undefined || b === undefined) throw new PyError("TypeError", `plt.${name}() needs two numbers`);
+      return [a, b];
+    };
+    const { figure } = this;
+    this.figureChanged = true;
+    switch (name) {
+      case "plot":
+      case "scatter": {
+        only("color", "c", "marker");
+        const style = name === "plot" && typeof args[args.length - 1] === "string" ? String(args.pop()) : "";
+        if (!args.length || args.length > 2 || (name === "scatter" && args.length < 2))
+          throw new PyError("TypeError", `plt.${name}() needs a list of x values and a list of y values`);
+        const ys = this.plotNumbers(args[args.length - 1], name);
+        const xs = args.length === 2 ? this.plotNumbers(args[0], name) : ys.map((_, i) => i);
+        if (xs.length !== ys.length)
+          throw new PyError(
+            "ValueError",
+            `x and y must have same first dimension, but have shapes (${xs.length},) and (${ys.length},)`,
+          );
+        const [, letter, marks] = /^([bgrcmykw]?)([-.o]*)$/.exec(style) ?? [];
+        if (marks === undefined) throw new PyError("ValueError", `'${style}' is not a valid format string`);
+        const named = kwargs.get("color") ?? kwargs.get("c") ?? (letter || null);
+        const lines = figure.artists.filter((a) => a.kind === "line").length;
+        const color =
+          named === null ? COLOR_CYCLE[lines % COLOR_CYCLE.length] : (COLOR_NAMES[pyStr(named)] ?? pyStr(named));
+        if (!/^#[0-9a-f]{6}$/i.test(color))
+          throw new PyError("ValueError", `'${pyStr(named)}' is not a color name known here`);
+        const dots = name === "scatter" || /[.o]/.test(marks) || Boolean(kwargs.get("marker"));
+        const joined = name === "plot" && (!/[.o]/.test(marks) || marks.includes("-"));
+        figure.artists.push({ kind: "line", xs, ys, color, joined, dots });
+        return null;
+      }
+      case "imshow": {
+        only("cmap", "vmin", "vmax", "extent", "origin");
+        const image = this.plotImage(args[0], kwargs);
+        // A new picture hides the ones under it; keeping them would only waste memory.
+        figure.artists = figure.artists.filter((a) => a.kind !== "image");
+        figure.artists.push(image);
+        figure.equal = true;
+        return null;
+      }
+      case "title":
+        figure.title = text();
+        return null;
+      case "xlabel":
+        figure.xlabel = text();
+        return null;
+      case "ylabel":
+        figure.ylabel = text();
+        return null;
+      case "xlim":
+        figure.xlim = pair();
+        return null;
+      case "ylim":
+        figure.ylim = pair();
+        return null;
+      case "axis":
+        if (args[0] === "equal") figure.equal = true;
+        else if (args[0] === "off") figure.axes = false;
+        else if (args[0] === "on") figure.axes = true;
+        else throw new PyError("ValueError", "plt.axis() here understands 'equal', 'off' and 'on'");
+        return null;
+      case "grid":
+        return null; // The graph always has grid lines.
+      case "figure":
+      case "clf":
+      case "cla":
+      case "close":
+        this.figure = emptyFigure();
+        this.figureChanged = false;
+        return null;
+      case "show":
+        this.presentFigure(false);
+        this.figure = emptyFigure();
+        return null;
+      case "pause":
+        this.presentFigure(true);
+        return this.timeSleep(args);
+    }
+    this.figureChanged = false;
+    throw new PyError("AttributeError", `module 'matplotlib.pyplot' has no attribute '${name}' here`);
+  }
+
+  private presentFigure(live: boolean): void {
+    this.figureChanged = false;
+    if (!this.figure.artists.length) return;
+    this.io.showFigure?.({ ...this.figure, artists: [...this.figure.artists] }, live);
+  }
+
+  private plotNumbers(v: PyValue, fn: string): number[] {
+    if (typeof v === "number") return [v];
+    const items = Array.isArray(v) ? v : isTuple(v) ? v.__tuple : null;
+    if (!items) throw new PyError("TypeError", `plt.${fn}() needs a list of numbers, not ${typeName(v)}`);
+    return items.map((item) => {
+      if (typeof item === "number") return item;
+      if (typeof item === "boolean") return Number(item);
+      throw new PyError("TypeError", `plt.${fn}() needs a list of numbers, but it contains ${typeName(item)}`);
+    });
+  }
+
+  private plotImage(v: PyValue, kwargs: Map<string, PyValue>): ImageArtist {
+    if (!Array.isArray(v) || !v.length || !v.every(Array.isArray))
+      throw new PyError("TypeError", "plt.imshow() needs a list of rows, and each row is a list of numbers");
+    const rows = v.map((row) => this.plotNumbers(row, "imshow"));
+    const width = rows[0].length;
+    const height = rows.length;
+    if (!width || rows.some((row) => row.length !== width))
+      throw new PyError("ValueError", "every row of the picture must have the same number of values");
+    const values = new Float64Array(width * height);
+    let low = Infinity;
+    let high = -Infinity;
+    rows.forEach((row, y) =>
+      row.forEach((value, x) => {
+        values[y * width + x] = value;
+        if (Number.isFinite(value)) {
+          low = Math.min(low, value);
+          high = Math.max(high, value);
+        }
+      }),
+    );
+    const limit = (key: string, fallback: number) => {
+      const given = kwargs.get(key) ?? null;
+      if (given === null) return Number.isFinite(fallback) ? fallback : 0;
+      if (typeof given !== "number") throw new PyError("TypeError", `${key} must be a number`);
+      return given;
+    };
+    const colors = pyStr(kwargs.get("cmap") ?? "viridis");
+    if (!COLOR_MAP_NAMES.includes(colors))
+      throw new PyError("ValueError", `'${colors}' is not a color map known here. Try ${COLOR_MAP_NAMES.join(", ")}`);
+    const origin = kwargs.get("origin") ?? "upper";
+    if (origin !== "upper" && origin !== "lower")
+      throw new PyError("ValueError", "origin must be 'upper' or 'lower'");
+    const fromBottom = origin === "lower";
+    let extent: ImageArtist["extent"] = fromBottom
+      ? [-0.5, width - 0.5, -0.5, height - 0.5]
+      : [-0.5, width - 0.5, height - 0.5, -0.5];
+    if (kwargs.has("extent")) {
+      const given = this.plotNumbers(kwargs.get("extent")!, "imshow");
+      if (given.length !== 4 || given[0] === given[1] || given[2] === given[3])
+        throw new PyError("ValueError", "extent needs four numbers: left, right, bottom, top");
+      extent = [given[0], given[1], given[2], given[3]];
+    }
+    return {
+      kind: "image",
+      width,
+      height,
+      values,
+      min: limit("vmin", low),
+      max: limit("vmax", high),
+      colors,
+      extent,
+      fromBottom,
+    };
   }
 
   // ----- GPIO API -----
@@ -2093,10 +2498,34 @@ export class PythonSim {
       return a.length === b.length && a.every((x, i) => this.eq(x, b[i]));
     if (isBytes(a) && isBytes(b))
       return a.__bytes.length === b.__bytes.length && a.__bytes.every((x, i) => x === b.__bytes[i]);
+    if (a instanceof PyComplex || b instanceof PyComplex) {
+      if ((typeof a !== "number" && !(a instanceof PyComplex)) || (typeof b !== "number" && !(b instanceof PyComplex)))
+        return false;
+      const [x, y] = [asComplex(a), asComplex(b)];
+      return x.re === y.re && x.im === y.im;
+    }
     return a === b;
   }
 
   private binop(op: string, a: PyValue, b: PyValue): PyValue {
+    if (
+      (a instanceof PyComplex && (typeof b === "number" || b instanceof PyComplex)) ||
+      (b instanceof PyComplex && typeof a === "number")
+    )
+      return complexOp(op, asComplex(a), asComplex(b as number | PyComplex));
+    if (op === "*") {
+      const [many, times] = typeof a === "number" ? [b, a] : [a, b];
+      if (typeof times === "number" && (Array.isArray(many) || typeof many === "string")) {
+        if (!Number.isInteger(times))
+          throw new PyError("TypeError", "can't multiply sequence by non-int of type 'float'");
+        const count = Math.max(0, times);
+        if (many.length * count > 5_000_000) throw new PyError("MemoryError", "that list is too big");
+        if (typeof many === "string") return many.repeat(count);
+        const out: PyValue[] = [];
+        for (let i = 0; i < count; i++) for (const item of many) out.push(item);
+        return out;
+      }
+    }
     if (op === "+") {
       if (typeof a === "string" && typeof b === "string") return a + b;
       if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b];
@@ -2123,7 +2552,12 @@ export class PythonSim {
         if (y === 0) throw new PyError("ZeroDivisionError", "integer division or modulo by zero");
         return ((x % y) + y) % y;
       case "**":
-        return Math.pow(x, y);
+        if (x === 0 && y < 0)
+          throw new PyError("ZeroDivisionError", "0.0 cannot be raised to a negative power");
+        // As in Python, a fractional power of a negative number is a complex number.
+        return x < 0 && Number.isFinite(y) && !Number.isInteger(y)
+          ? complexOp("**", asComplex(x), asComplex(y))
+          : Math.pow(x, y);
     }
     throw new PyError("SyntaxError", `unknown operator ${op}`);
   }

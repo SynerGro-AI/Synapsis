@@ -45,6 +45,11 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **Graphs appeared all at once and showed only the last 20 numbers.** They now
+  draw themselves, and math programs can draw with `matplotlib.pyplot` (`plot`,
+  `scatter`, `imshow`, `pause`) and use complex numbers. Lessons 722 and 723 draw
+  any typed equation, including the Mandelbrot set. Not supported yet: numpy
+  arrays, list slices and the rest of matplotlib, which give a clear error.
 - **Math, calculus and science lessons were only checked by their author.** On
   2026-12-25 each was compared with at least two published sources, now linked in
   the lesson, and all 116 answers were recomputed with an outside calculator
