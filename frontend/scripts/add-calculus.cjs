@@ -155,7 +155,7 @@ const lessons = [
     phase: "calculus_differential",
     title: "Speed from Position",
     description: "Velocity is the derivative of position. Follow a ball thrown straight up and watch its velocity pass through zero at the top.",
-    theory: "If height is 20t − 5t² meters, velocity is its derivative: 20 − 10t meters per second. Positive means rising, negative means falling, and zero means the ball is at its highest point.",
+    theory: "If height is 20t − 5t² meters, velocity is its derivative: 20 − 10t meters per second. Positive means rising, negative means falling, and zero means the ball is at its highest point. (Gravity is rounded from 9.8 to 10 to keep the numbers simple.)",
     problem: "Find the velocity 20 − 10t at t = 0, 1, 2, 3 and 4 seconds: ____, ____, ____, ____, ____",
     expected: [20, 10, 0, -10, -20],
     starter: "# Height is 20t - 5t^2. Print the velocity for t = 0 to 4.\n",

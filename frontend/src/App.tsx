@@ -1628,6 +1628,20 @@ export default function App() {
                       />
                     )}
                   </form>
+                  {lesson.math?.concept?.sources && (
+                    <>
+                      <h5>Check it yourself</h5>
+                      <ul className="lesson-links">
+                        {lesson.math.concept.sources.map(({ name, url }) => (
+                          <li key={url}>
+                            <a href={url} target="_blank" rel="noreferrer">
+                              {name}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                   {lesson.source && <p className="lesson-source">{lesson.source}</p>}
                 </>
               ) : (

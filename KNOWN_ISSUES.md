@@ -45,6 +45,12 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **Math, calculus and science lessons were only checked by their author.** On
+  2026-12-25 each was compared with at least two published sources, now linked in
+  the lesson, and all 116 answers were recomputed with an outside calculator
+  (api.mathjs.org). The answers were right. Nine passages were corrected, such
+  as braking distance (not stopping distance) growing with the square of speed,
+  and variance needing n − 1 for a sample.
 - **Math, calculus and science lessons gave a rule but did not teach it.** All 46
   now explain what the idea is, how and why it works, where it is used, what each
   line of code does, and what the result means. The text lives in

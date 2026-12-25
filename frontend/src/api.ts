@@ -71,7 +71,14 @@ export interface Lesson {
     /** The numbers a correct program prints; the learner's real output is checked against them. */
     expected?: number[];
     /** Teaching text: why it works, where it is used, each typed line, and the result. */
-    concept?: { why: string; use: string; lines: string[]; learned: string };
+    concept?: {
+      why: string;
+      use: string;
+      lines: string[];
+      learned: string;
+      /** Published pages the lesson was checked against. */
+      sources?: { name: string; url: string }[];
+    };
     answer?: number[];
     choices?: { label: string; values: number[] }[];
     visual?: {

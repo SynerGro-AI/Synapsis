@@ -20,7 +20,7 @@ const lessons = [
   {
     title: "Where Will the Ball Land?",
     description: "A thrown ball moves sideways at a steady speed while gravity pulls it down. Those two simple motions together make its curved path.",
-    theory: "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
+    theory: "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land shorter.",
     problem: "A ball leaves the ground at 20 m/s and 45°. How far does it travel, and how high does it go, in meters? Round to 2 decimals: ____, ____",
     expected: [40.82, 10.2],
     starter: "import math\nv = 20\ng = 9.8\nangle = math.radians(45)\n# Print the distance, then the greatest height.\n",

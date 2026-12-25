@@ -8218,7 +8218,17 @@
             "a[i] is the number at position i. Multiply the pair and add the result to the running total.",
             "This starts at the left edge, so it runs once, after the loop has finished."
           ],
-          "learned": "The most these two lists could ever score is about 56.5, so 56 means they point in almost the same direction."
+          "learned": "The most these two lists could ever score is about 56.5, so 56 means they point in almost the same direction.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dot_product"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8260,14 +8270,24 @@
         ],
         "concept": {
           "why": "Each new term is half of the gap that is left before 2. Adding half of what remains always gets you closer, but it always leaves something, so the total never reaches 2. That is what it means for an endless sum to have a limit.",
-          "use": "The same idea gives the total effect of a repeated medicine dose, the value of payments that go on forever, and the way computers calculate sin and square roots.",
+          "use": "The same idea gives the total effect of a repeated medicine dose, the value of payments that go on forever, and a way to work out sin and cos by adding simple terms.",
           "lines": [
             "Repeat five times, once for each term.",
             "Add the current term to the running total.",
             "Print inside the loop, so you see the total after every step.",
             "Make the next term half as big."
           ],
-          "learned": "The gap to 2 went 1, 0.5, 0.25, 0.125, 0.0625. It halves every time, so you can get as close to 2 as you like."
+          "learned": "The gap to 2 went 1, 0.5, 0.25, 0.125, 0.0625. It halves every time, so you can get as close to 2 as you like.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1/2_%2B_1/4_%2B_1/8_%2B_1/16_%2B_%E2%8B%AF"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8311,12 +8331,22 @@
         ],
         "concept": {
           "why": "Squaring multiplies a number by itself, so a bigger x is multiplied by something bigger. Each step up is larger than the one before: 1, then 3, 5, 7 and 9. Because the climb keeps growing, the graph curves upward instead of making a straight line.",
-          "use": "Thrown balls, satellite dishes and car headlights all follow this shape. A car's stopping distance also grows with the square of its speed.",
+          "use": "Thrown balls, satellite dishes and car headlights all follow this shape. A car's braking distance also grows with the square of its speed.",
           "lines": [
             "Give x the values 0, 1, 2, 3, 4 and 5. range(6) stops before 6.",
             "Work out x squared and print it. Each printed number becomes a dot on the graph."
           ],
-          "learned": "When x doubled from 2 to 4, the result went from 4 to 16. Doubling the input makes a square four times bigger."
+          "learned": "When x doubled from 2 to 4, the result went from 4 to 16. Doubling the input makes a square four times bigger.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/5-1-quadratic-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Braking_distance"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8358,7 +8388,17 @@
             "Find how much the height changed over the tiny step, then divide by the size of the step.",
             "Print the slope, rounded to 3 decimals."
           ],
-          "learned": "You got 6.001, and the exact slope is 6. The extra 0.001 is the size of your step h. A smaller h would get closer."
+          "learned": "You got 6.001, and the exact slope is 6. The extra 0.001 is the size of your step h. A smaller h would get closer.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+            },
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDerivative.aspx"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8404,7 +8444,17 @@
             "Add one rectangle: height x times x, width 1.",
             "Print the area collected so far."
           ],
-          "learned": "The total of 14 is below the true area of about 21.3, because each rectangle fits under the rising curve. Thinner rectangles would close that gap."
+          "learned": "The total of 14 is below the true area of about 21.3, because each rectangle fits under the rising curve. Thinner rectangles would close that gap.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"
+            },
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/AreaProblem.aspx"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8442,7 +8492,7 @@
           5
         ],
         "concept": {
-          "why": "Simply adding up the distances from the mean always gives zero, because the highs cancel the lows. Squaring makes every distance positive so nothing cancels. It also makes far-away values count for more.",
+          "why": "Simply adding up the distances from the mean always gives zero, because the highs cancel the lows. Squaring makes every distance positive so nothing cancels. It also makes far-away values count for more. We divide by n because these four numbers are all of our data. For a sample taken from a bigger group, statisticians divide by n − 1 instead.",
           "use": "Factories use it to check that parts come out the same, investors use it to measure risk, and scientists use it to decide whether a result could be luck.",
           "lines": [
             "Add the data and divide by how many values there are. This is the balance point.",
@@ -8450,7 +8500,17 @@
             "Find its distance from the mean, square it, and add it to the total.",
             "Print the mean, then the average of the squared distances."
           ],
-          "learned": "The mean and the variance both came out as 5, by coincidence. The square root of the variance is about 2.2, which is a typical distance from the mean."
+          "learned": "The mean and the variance both came out as 5, by coincidence. The square root of the variance is about 2.2, which is a typical distance from the mean.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Variance"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8493,7 +8553,17 @@
           "lines": [
             "Divide 5! by 2! and 3!. The // sign divides and keeps a whole number."
           ],
-          "learned": "There are 10 pairs. Choosing 3 items out of 5 also gives 10, because picking 3 to keep is the same as picking 2 to leave behind."
+          "learned": "There are 10 pairs. Choosing 3 items out of 5 also gives 10, because picking 3 to keep is the same as picking 2 to leave behind.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/Combination.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -8538,7 +8608,17 @@
             "Try x = 1, 2, 3, 4 and 5. range(1, 6) stops before 6.",
             "Work out the function and print it."
           ],
-          "learned": "The numbers fall to 2 and then rise again in a mirror image: 6, 3, 2, 3, 6. The bottom of that valley is the minimum."
+          "learned": "The numbers fall to 2 and then rise again in a mirror image: 6, 3, 2, 3, 6. The bottom of that valley is the minimum.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/5-1-quadratic-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gradient_descent"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9756,7 +9836,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land a little shorter.",
+        "theory": "Launched at speed v and angle θ, a ball lands v² × sin(2θ) / g away and rises to v² × sin²(θ) / (2g). Gravity g is 9.8 m/s². This model ignores air resistance, so real balls land shorter.",
         "problem": "A ball leaves the ground at 20 m/s and 45°. How far does it travel, and how high does it go, in meters? Round to 2 decimals: ____, ____",
         "expected": [
           40.82,
@@ -9769,7 +9849,17 @@
             "Use the distance formula. Multiplying the angle by 2 accounts for the trip up and the trip down.",
             "Use the height formula, which depends only on the upward part of the speed."
           ],
-          "learned": "At 45° the distance is exactly four times the height. Without air, 45° is also the angle that throws a ball the farthest over flat ground."
+          "learned": "At 45° the distance is exactly four times the height. Without air, 45° is also the angle that throws a ball the farthest over flat ground.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Projectile_motion"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9812,7 +9902,17 @@
             "Check two moments: after falling 2.5 m, and after falling 5 m.",
             "Turn the height lost into speed with v = √(2gh)."
           ],
-          "learned": "Half way down it already has about 71% of its final speed, not 50%. Speed depends on the square root of the distance fallen."
+          "learned": "Half way down it already has about 71% of its final speed, not 50%. Speed depends on the square root of the distance fallen.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy"
+            },
+            {
+              "name": "NASA",
+              "url": "https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9856,7 +9956,17 @@
             "Print the combined resistance.",
             "Ohm's law: current is voltage divided by resistance."
           ],
-          "learned": "Together they act like 2 Ω, less than either one alone. The 6 Ω path carries 2 amps and the 3 Ω path carries 4, which adds up to your 6."
+          "learned": "Together they act like 2 Ω, less than either one alone. The 6 Ω path carries 2 amps and the 3 Ω path carries 4, which adds up to your 6.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+            },
+            {
+              "name": "HyperPhysics, Georgia State University",
+              "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/resis.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9900,7 +10010,17 @@
             "Try both temperatures, given in kelvin.",
             "Rearrange PV = nRT to find the pressure."
           ],
-          "learned": "Twice the kelvin temperature gave twice the pressure. That only works in kelvin: going from 10 °C to 20 °C does not double anything."
+          "learned": "Twice the kelvin temperature gave twice the pressure. That only works in kelvin: going from 10 °C to 20 °C does not double anything.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+            },
+            {
+              "name": "HyperPhysics, Georgia State University",
+              "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Kinetic/idegas.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9943,7 +10063,21 @@
             "Try both concentrations.",
             "Count the powers of ten with log10, then flip the sign."
           ],
-          "learned": "The first solution has 40 times more hydrogen ions than the second, yet the pH differs by only 1.6. Small steps on this scale are big changes."
+          "learned": "The first solution has 40 times more hydrogen ions than the second, yet the pH differs by only 1.6. Small steps on this scale are big changes.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+            },
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/PH"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -9986,7 +10120,17 @@
             "Divide the years by the half-life to count the halvings, then multiply by one half that many times.",
             "Run it backwards: log2 finds how many halvings leave 80%, then turn that into years."
           ],
-          "learned": "Two half-lives left a quarter, not zero. The first 20% took only 1,845 years to go, because decay is fastest when there is the most left."
+          "learned": "Two half-lives left a quarter, not zero. The first 20% took only 1,845 years to go, because decay is fastest when there is the most left.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Radiocarbon_dating"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10033,7 +10177,17 @@
             "Print the share of the other gene.",
             "Print the carriers: one copy of each, which can happen in two ways."
           ],
-          "learned": "Only 4% of people show the trait, but 32% carry it without knowing. For every person who shows it there are eight carriers."
+          "learned": "Only 4% of people show the trait, but 32% carry it without knowing. For every person who shows it there are eight carriers.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10079,7 +10233,17 @@
             "Try the distance of Mars, then of Jupiter.",
             "T² = a³ is the same as raising the distance to the power 1.5."
           ],
-          "learned": "Jupiter is about 5 times farther from the Sun than Earth, but its year is almost 12 times longer."
+          "learned": "Jupiter is about 5 times farther from the Sun than Earth, but its year is almost 12 times longer.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+            },
+            {
+              "name": "NASA",
+              "url": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10124,7 +10288,17 @@
             "Run the function forwards.",
             "Feed that result into the inverse to go back."
           ],
-          "learned": "You started with 5, got 13, and came back to 5. Returning to the start is the test of a true inverse."
+          "learned": "You started with 5, got 13, and came back to 5. Returning to the start is the test of a true inverse.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions"
+            },
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/InverseFunctions.aspx"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10170,7 +10344,17 @@
             "Step left from the middle for the smaller root.",
             "Step right from the middle for the larger root."
           ],
-          "learned": "Check them: 2 × 2 − 5 × 2 + 6 = 0, and 3 × 3 − 5 × 3 + 6 = 0. Both really do make the function zero."
+          "learned": "Check them: 2 × 2 − 5 × 2 + 6 = 0, and 3 × 3 − 5 × 3 + 6 = 0. Both really do make the function zero.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/QuadraticEquation.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10215,7 +10399,17 @@
             "Find how many times bigger the target is, then ask how many doublings that takes.",
             "Print the hours, rounded to 3 decimals."
           ],
-          "learned": "6400 is 64 times the start, and 2 × 2 × 2 × 2 × 2 × 2 = 64. That is six doublings, so six hours."
+          "learned": "6400 is 64 times the start, and 2 × 2 × 2 × 2 × 2 × 2 = 64. That is six doublings, so six hours.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/1-5-exponential-and-logarithmic-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Doubling_time"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10257,13 +10451,23 @@
         ],
         "concept": {
           "why": "As a point goes around a circle, its height is set by the angle alone. It changes quickly when the point is moving straight up, at 0°, and barely at all near the top, at 90°. That uneven pace is what gives a sine wave its smooth, rounded shape.",
-          "use": "Sound, radio, household electricity, tides and heartbeats are all described with sine waves.",
+          "use": "Sound, radio, household electricity and ocean tides are all described with sine waves.",
           "lines": [
             "Go through the angles one at a time.",
             "Convert degrees to radians, then find the height on the circle.",
             "Round the height and print it."
           ],
-          "learned": "Going from 0° to 30° already took you half way up. The last 60° added only the other half."
+          "learned": "Going from 0° to 30° already took you half way up. The last 60° added only the other half.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/1-3-trigonometric-functions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sine_and_cosine"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10309,7 +10513,17 @@
             "Try four values of n, each larger than the last.",
             "Work out the term and print it."
           ],
-          "learned": "The distance to 1 went 0.5, 0.2, 0.1, 0.01. Name any tiny distance you like, and a large enough n will get closer than that."
+          "learned": "The distance to 1 went 0.5, 0.2, 0.1, 0.01. Name any tiny distance you like, and a large enough n will get closer than that.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/5-1-sequences"
+            },
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcII/Sequences.aspx"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10354,7 +10568,17 @@
             "Print the distance.",
             "Average the x values, then average the y values."
           ],
-          "learned": "The steps were 3 across and 4 up, which gives exactly 5. That 3-4-5 triangle has been used to mark out square corners for thousands of years."
+          "learned": "The steps were 3 across and 4 up, which gives exactly 5. Builders use a 3-4-5 triangle to check that a corner is perfectly square.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/Midpoint.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10401,7 +10625,17 @@
             "Work out the fraction at that x.",
             "Round it and print it."
           ],
-          "learned": "3.9 and 3.99 came up from below, 4.01 and 4.1 came down from above. Both sides point to 4, so the limit is 4."
+          "learned": "3.9 and 3.99 came up from below, 4.01 and 4.1 came down from above. Both sides point to 4, so the limit is 4.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"
+            },
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/TheLimit.aspx"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10447,7 +10681,17 @@
             "Rise over run between the two points.",
             "Round it and print it."
           ],
-          "learned": "The slopes 7, 6.1 and 6.01 are each exactly 6 + h. Let h shrink to nothing and only 6 is left, which is 2x at x = 3."
+          "learned": "The slopes 7, 6.1 and 6.01 are each exactly 6 + h. Let h shrink to nothing and only 6 is left, which is 2x at x = 3.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/Derivative.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10492,7 +10736,17 @@
             "Check it by stepping a tiny bit to each side and measuring the slope.",
             "Print the check, rounded to 3 decimals."
           ],
-          "learned": "Both ways gave 8. The rule took one line and no tiny steps, which is why it is worth learning."
+          "learned": "Both ways gave 8. The rule took one line and no tiny steps, which is why it is worth learning.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/PowerRule.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10538,7 +10792,17 @@
             "Check it with a tiny step to each side.",
             "Print the check, rounded to 3 decimals."
           ],
-          "learned": "Both ways gave 54. If you forget the inside's rate of 2, you get 27, which is the most common mistake with this rule."
+          "learned": "Both ways gave 54. If you forget the inside's rate of 2, you get 27, which is the most common mistake with this rule.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Backpropagation"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10587,7 +10851,17 @@
             "Remember the width that gave it, too.",
             "Print the winner once every width has been tried."
           ],
-          "learned": "The best rectangle is 10 by 10, a square. For a fixed amount of fence, a square always holds more than any other rectangle."
+          "learned": "The best rectangle is 10 by 10, a square. For a fixed amount of fence, a square always holds more than any other rectangle.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Square"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10621,7 +10895,7 @@
       "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
       "kind": "math",
       "math": {
-        "theory": "If height is 20t − 5t² meters, velocity is its derivative: 20 − 10t meters per second. Positive means rising, negative means falling, and zero means the ball is at its highest point.",
+        "theory": "If height is 20t − 5t² meters, velocity is its derivative: 20 − 10t meters per second. Positive means rising, negative means falling, and zero means the ball is at its highest point. (Gravity is rounded from 9.8 to 10 to keep the numbers simple.)",
         "problem": "Find the velocity 20 − 10t at t = 0, 1, 2, 3 and 4 seconds: ____, ____, ____, ____, ____",
         "expected": [
           20,
@@ -10637,7 +10911,17 @@
             "Check each second from 0 to 4.",
             "Work out the velocity at that moment and print it."
           ],
-          "learned": "Velocity reached 0 at 2 seconds. That is the top, where the ball stops for an instant. It then comes down as fast as it went up, 20 m/s."
+          "learned": "Velocity reached 0 at 2 seconds. That is the top, where the ball stops for an instant. It then comes down as fast as it went up, 20 m/s.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Velocity"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10681,7 +10965,17 @@
             "Try x = 1, 2 and 3.",
             "Square x, then add the starting height C."
           ],
-          "learned": "The jumps between your answers, starting from 5, were 1, 3 and 5. They keep growing because the slope 2x keeps growing."
+          "learned": "The jumps between your answers, starting from 5, were 1, 3 and 5. They keep growing because the slope 2x keeps growing.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inertial_navigation_system"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10727,7 +11021,17 @@
             "Print the estimate.",
             "Print the exact answer from calculus to compare."
           ],
-          "learned": "Four rectangles gave 21, within 2% of the exact 21.333. With 100 strips you could hardly tell them apart."
+          "learned": "Four rectangles gave 21, within 2% of the exact 21.333. With 100 strips you could hardly tell them apart.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Riemann_sum"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10776,7 +11080,17 @@
             "Add its height, 2x, times its width.",
             "Print the total to compare."
           ],
-          "learned": "One subtraction gave the same 8 as adding 200 rectangles. That shortcut is why this theorem is called fundamental."
+          "learned": "One subtraction gave the same 8 as adding 200 rectangles. That shortcut is why this theorem is called fundamental.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10825,7 +11139,17 @@
             "Add the original function's height times the width.",
             "Print the check, rounded to 3 decimals."
           ],
-          "learned": "Both ways gave 2.333, which is 7/3. Notice that the limits changed as well: x went from 0 to 1, but u went from 1 to 2."
+          "learned": "Both ways gave 2.333, which is 7/3. Notice that the limits changed as well: x went from 0 to 1, but u went from 1 to 2.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Integration_by_substitution"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10872,7 +11196,17 @@
             "Top minus bottom gives the height. Multiply by the width and add it.",
             "Print the area, rounded to 4 decimals."
           ],
-          "learned": "0.1667 is 1/6. The curves meet at x = 0 and x = 1, and those crossing points are what set the edges of the area."
+          "learned": "0.1667 is 1/6. The curves meet at x = 0 and x = 1, and those crossing points are what set the edges of the area.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gini_coefficient"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10919,7 +11253,17 @@
             "Add this year's growth: the rate times the length of the step.",
             "Print the new size."
           ],
-          "learned": "Your 337.5 is below the exact 448, because each step ignored the growth that happened during the year. Shorter steps would fix that."
+          "learned": "Your 337.5 is below the exact 448, because each step ignored the growth that happened during the year. Shorter steps would fix that.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Euler_method"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -10967,7 +11311,17 @@
             "The second part uses only the third and first numbers.",
             "The third part uses only the first and second numbers."
           ],
-          "learned": "Test it with a dot product: 1 × (−6) + 2 × 6 + 2 × (−3) = 0. Zero means the new arrow really is at right angles to a."
+          "learned": "Test it with a dot product: 1 × (−6) + 2 × 6 + 2 × (−3) = 0. Zero means the new arrow really is at right angles to a.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/CrossProduct.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11012,7 +11366,17 @@
             "Nudge only x, and leave y alone. Rise over run gives the x-slope.",
             "Nudge only y, and leave x alone. That gives the y-slope."
           ],
-          "learned": "The x-slope is 20 and the y-slope is 7. Here a small change in x matters almost three times as much as the same change in y."
+          "learned": "The x-slope is 20 and the y-slope is 7. Here a small change in x matters almost three times as much as the same change in y.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives"
+            },
+            {
+              "name": "Wolfram MathWorld",
+              "url": "https://mathworld.wolfram.com/PartialDerivative.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11058,7 +11422,17 @@
             "Add one column: its height, x times y, times the area of its base.",
             "Print the total volume."
           ],
-          "learned": "400 small columns added up to 9, the same as 2 × 4.5 from the exact method."
+          "learned": "400 small columns added up to 9, the same as 2 × 4.5 from the exact method.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Multiple_integral"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11109,7 +11483,21 @@
             "Divergence adds the two changes that point outward.",
             "Curl subtracts the two changes that make it turn."
           ],
-          "learned": "Divergence 9 is positive, so the flow is spreading out here. Curl −2 is negative, so a paddle wheel would turn clockwise."
+          "learned": "Divergence 9 is positive, so the flow is spreading out here. Curl −2 is negative, so a paddle wheel would turn clockwise.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Curl_(mathematics)"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Divergence"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11160,7 +11548,17 @@
             "Print the work along the straight line.",
             "Print the work along the curve."
           ],
-          "learned": "Two different routes took the same work, 6. That is what makes a force conservative."
+          "learned": "Two different routes took the same work, 6. That is what makes a force conservative.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Conservative_force"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11210,7 +11608,17 @@
             "Add this side's share, using the two corners at its ends.",
             "Print the total from walking around the edge."
           ],
-          "learned": "Both gave 8. Divide by 2 and you get 4, the area of the square, found using nothing but its corners."
+          "learned": "Both gave 8. Divide by 2 and you get 4, the area of the square, found using nothing but its corners.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shoelace_formula"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11256,7 +11664,17 @@
             "Add the average of the two readings. Each gap lasts one second.",
             "Print the total distance."
           ],
-          "learned": "The three seconds covered 5, 12 and 13 meters, which adds up to 30."
+          "learned": "The three seconds covered 5, 12 and 13 meters, which adds up to 30.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Trapezoidal_rule"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11295,12 +11713,22 @@
         ],
         "concept": {
           "why": "Heat moves faster when the difference in temperature is bigger. Hot coffee in a cool room loses heat quickly, but as it nears room temperature there is less difference to drive it. So the cooling slows down and never quite finishes.",
-          "use": "Investigators use it to estimate a time of death, cooks use it for food safety, and engineers use it to keep computers cool.",
+          "use": "Cooks use it to cool food safely and engineers use it to stop computers overheating. Investigators can use it for a rough time of death, though it is not precise.",
           "lines": [
             "Shrink the starting difference by e to the power −kt, then add the room temperature back.",
             "Run it backwards with a logarithm to find the time."
           ],
-          "learned": "It lost about 44 degrees in the first 10 minutes, or 4.4 a minute. The next 5.75 degrees took 2.5 minutes, only 2.3 a minute."
+          "learned": "It lost about 44 degrees in the first 10 minutes, or 4.4 a minute. The next 5.75 degrees took 2.5 minutes, only 2.3 a minute.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11338,14 +11766,24 @@
         ],
         "concept": {
           "why": "A tall, thin can uses a lot of metal on its side. A short, wide one uses a lot on its top and bottom. Somewhere between them, making it wider starts to cost as much as it saves. That turning point is where the derivative is zero.",
-          "use": "Package designers do this to save millions of dollars in material. The same method shapes pipes, tanks and boxes.",
+          "use": "Package designers use it to save material. The same method shapes pipes, tanks and boxes.",
           "lines": [
             "Solve r³ = 1000 / (2π). The power 1/3 is a cube root.",
             "Work out the height that makes the volume 1000.",
             "Print the radius.",
             "Print the height."
           ],
-          "learned": "The height is exactly twice the radius, so the best can is as tall as it is wide. Real cans are often taller, because they are easier to hold and stack."
+          "learned": "The height is exactly twice the radius, so the best can is as tall as it is wide. Real cans are often taller, because they are easier to hold and stack.",
+          "sources": [
+            {
+              "name": "Lamar University",
+              "url": "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx"
+            },
+            {
+              "name": "MIT OpenCourseWare",
+              "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/9b8a2a35294350b387e24b0d8adfd632_MIT18_01SCF10_ex30sol.pdf"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11393,7 +11831,17 @@
             "Print the stored energy.",
             "Turn that energy into speed with v = √(2 × energy / mass)."
           ],
-          "learned": "The spring stored 1 joule and launched the ball at 10 m/s. Squeezing it twice as far would store four times the energy."
+          "learned": "The spring stored 1 joule and launched the ball at 10 m/s. Squeezing it twice as far would store four times the energy.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/university-physics-volume-1/pages/7-1-work"
+            },
+            {
+              "name": "HyperPhysics, Georgia State University",
+              "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/pespr.html"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11439,7 +11887,17 @@
             "The area from 0 to 5: the chance of waiting less than 5 minutes.",
             "The area from 10 onward: the chance of waiting more than 10."
           ],
-          "learned": "Most people, 63%, wait less than the average. A few very long waits pull the average up, and about 1 person in 7 waits more than twice as long."
+          "learned": "Most people, 63%, wait less than the average. A few very long waits pull the average up, and about 1 person in 7 waits more than twice as long.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/introductory-statistics-2e/pages/5-3-the-exponential-distribution"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Exponential_distribution"
+            }
+          ]
         }
       },
       "featuredComponent": "math",
@@ -11484,7 +11942,17 @@
             "Add this year's growth, reduced by how full the space already is.",
             "Print the new population, rounded to 2 decimals."
           ],
-          "learned": "Without the limit you would have reached 33.75 instead of 28.91. The brake is already working, and it gets stronger as P nears 100."
+          "learned": "Without the limit you would have reached 33.75 instead of 28.91. The brake is already working, and it gets stronger as P nears 100.",
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Logistic_function"
+            }
+          ]
         }
       },
       "featuredComponent": "math",

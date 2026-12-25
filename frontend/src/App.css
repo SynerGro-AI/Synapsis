@@ -1980,6 +1980,17 @@
   font-size: 13px;
   line-height: 1.45;
 }
+.lesson-links {
+  margin: 6px 10px 12px;
+  padding: 0;
+  list-style: none;
+}
+.lesson-links a {
+  display: inline-block;
+  padding: 7px 0;
+  color: #8fc7ff;
+  font-size: 14px;
+}
 .code-lines {
   margin: 8px 0 12px;
   padding: 0;

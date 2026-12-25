@@ -23,7 +23,7 @@ const concepts = {
   },
   714: {
     why: "Each new term is half of the gap that is left before 2. Adding half of what remains always gets you closer, but it always leaves something, so the total never reaches 2. That is what it means for an endless sum to have a limit.",
-    use: "The same idea gives the total effect of a repeated medicine dose, the value of payments that go on forever, and the way computers calculate sin and square roots.",
+    use: "The same idea gives the total effect of a repeated medicine dose, the value of payments that go on forever, and a way to work out sin and cos by adding simple terms.",
     lines: [
       "Repeat five times, once for each term.",
       "Add the current term to the running total.",
@@ -34,7 +34,7 @@ const concepts = {
   },
   715: {
     why: "Squaring multiplies a number by itself, so a bigger x is multiplied by something bigger. Each step up is larger than the one before: 1, then 3, 5, 7 and 9. Because the climb keeps growing, the graph curves upward instead of making a straight line.",
-    use: "Thrown balls, satellite dishes and car headlights all follow this shape. A car's stopping distance also grows with the square of its speed.",
+    use: "Thrown balls, satellite dishes and car headlights all follow this shape. A car's braking distance also grows with the square of its speed.",
     lines: [
       "Give x the values 0, 1, 2, 3, 4 and 5. range(6) stops before 6.",
       "Work out x squared and print it. Each printed number becomes a dot on the graph.",
@@ -61,7 +61,7 @@ const concepts = {
     learned: "The total of 14 is below the true area of about 21.3, because each rectangle fits under the rising curve. Thinner rectangles would close that gap.",
   },
   718: {
-    why: "Simply adding up the distances from the mean always gives zero, because the highs cancel the lows. Squaring makes every distance positive so nothing cancels. It also makes far-away values count for more.",
+    why: "Simply adding up the distances from the mean always gives zero, because the highs cancel the lows. Squaring makes every distance positive so nothing cancels. It also makes far-away values count for more. We divide by n because these four numbers are all of our data. For a sample taken from a bigger group, statisticians divide by n − 1 instead.",
     use: "Factories use it to check that parts come out the same, investors use it to measure risk, and scientists use it to decide whether a result could be luck.",
     lines: [
       "Add the data and divide by how many values there are. This is the balance point.",
@@ -184,7 +184,7 @@ const concepts = {
   },
   1004: {
     why: "As a point goes around a circle, its height is set by the angle alone. It changes quickly when the point is moving straight up, at 0°, and barely at all near the top, at 90°. That uneven pace is what gives a sine wave its smooth, rounded shape.",
-    use: "Sound, radio, household electricity, tides and heartbeats are all described with sine waves.",
+    use: "Sound, radio, household electricity and ocean tides are all described with sine waves.",
     lines: [
       "Go through the angles one at a time.",
       "Convert degrees to radians, then find the height on the circle.",
@@ -206,7 +206,7 @@ const concepts = {
       "Print the distance.",
       "Average the x values, then average the y values.",
     ],
-    learned: "The steps were 3 across and 4 up, which gives exactly 5. That 3-4-5 triangle has been used to mark out square corners for thousands of years.",
+    learned: "The steps were 3 across and 4 up, which gives exactly 5. Builders use a 3-4-5 triangle to check that a corner is perfectly square.",
   },
 
   // ---------- Differential calculus ----------
@@ -422,7 +422,7 @@ const concepts = {
   },
   1026: {
     why: "Heat moves faster when the difference in temperature is bigger. Hot coffee in a cool room loses heat quickly, but as it nears room temperature there is less difference to drive it. So the cooling slows down and never quite finishes.",
-    use: "Investigators use it to estimate a time of death, cooks use it for food safety, and engineers use it to keep computers cool.",
+    use: "Cooks use it to cool food safely and engineers use it to stop computers overheating. Investigators can use it for a rough time of death, though it is not precise.",
     lines: [
       "Shrink the starting difference by e to the power −kt, then add the room temperature back.",
       "Run it backwards with a logarithm to find the time.",
@@ -431,7 +431,7 @@ const concepts = {
   },
   1027: {
     why: "A tall, thin can uses a lot of metal on its side. A short, wide one uses a lot on its top and bottom. Somewhere between them, making it wider starts to cost as much as it saves. That turning point is where the derivative is zero.",
-    use: "Package designers do this to save millions of dollars in material. The same method shapes pipes, tanks and boxes.",
+    use: "Package designers use it to save material. The same method shapes pipes, tanks and boxes.",
     lines: [
       "Solve r³ = 1000 / (2π). The power 1/3 is a cube root.",
       "Work out the height that makes the volume 1000.",
@@ -473,6 +473,196 @@ const concepts = {
   },
 };
 
+// Published sources each lesson was checked against on 2026-12-25, shown to learners.
+const sources = {
+  713: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Dot_product"],
+  ],
+  714: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/1/2_%2B_1/4_%2B_1/8_%2B_1/16_%2B_%E2%8B%AF"],
+  ],
+  715: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/5-1-quadratic-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Braking_distance"],
+  ],
+  716: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"],
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcI/DefnOfDerivative.aspx"],
+  ],
+  717: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas"],
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcI/AreaProblem.aspx"],
+  ],
+  718: [
+    ["OpenStax, Rice University", "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Variance"],
+  ],
+  719: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/9-5-counting-principles"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/Combination.html"],
+  ],
+  720: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/5-1-quadratic-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Gradient_descent"],
+  ],
+  901: [
+    ["OpenStax, Rice University", "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Projectile_motion"],
+  ],
+  902: [
+    ["OpenStax, Rice University", "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy"],
+    ["NASA", "https://science.nasa.gov/resource/the-apollo-15-hammer-feather-drop/"],
+  ],
+  903: [
+    ["OpenStax, Rice University", "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"],
+    ["HyperPhysics, Georgia State University", "http://hyperphysics.phy-astr.gsu.edu/hbase/electric/resis.html"],
+  ],
+  904: [
+    ["OpenStax, Rice University", "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"],
+    ["HyperPhysics, Georgia State University", "http://hyperphysics.phy-astr.gsu.edu/hbase/Kinetic/idegas.html"],
+  ],
+  905: [
+    ["OpenStax, Rice University", "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"],
+    ["OpenStax, Rice University", "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/PH"],
+  ],
+  906: [
+    ["OpenStax, Rice University", "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Radiocarbon_dating"],
+  ],
+  907: [
+    ["OpenStax, Rice University", "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle"],
+  ],
+  908: [
+    ["OpenStax, Rice University", "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"],
+    ["NASA", "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/"],
+  ],
+  1001: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/1-4-inverse-functions"],
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcI/InverseFunctions.aspx"],
+  ],
+  1002: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/QuadraticEquation.html"],
+  ],
+  1003: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/1-5-exponential-and-logarithmic-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Doubling_time"],
+  ],
+  1004: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/1-3-trigonometric-functions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Sine_and_cosine"],
+  ],
+  1005: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/5-1-sequences"],
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcII/Sequences.aspx"],
+  ],
+  1006: [
+    ["OpenStax, Rice University", "https://openstax.org/books/college-algebra-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/Midpoint.html"],
+  ],
+  1007: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function"],
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcI/TheLimit.aspx"],
+  ],
+  1008: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/Derivative.html"],
+  ],
+  1009: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/PowerRule.html"],
+  ],
+  1010: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Backpropagation"],
+  ],
+  1011: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Square"],
+  ],
+  1012: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Velocity"],
+  ],
+  1013: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Inertial_navigation_system"],
+  ],
+  1014: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Riemann_sum"],
+  ],
+  1015: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus"],
+  ],
+  1016: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Integration_by_substitution"],
+  ],
+  1017: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Gini_coefficient"],
+  ],
+  1018: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Euler_method"],
+  ],
+  1019: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/CrossProduct.html"],
+  ],
+  1020: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives"],
+    ["Wolfram MathWorld", "https://mathworld.wolfram.com/PartialDerivative.html"],
+  ],
+  1021: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Multiple_integral"],
+  ],
+  1022: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Curl_(mathematics)"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Divergence"],
+  ],
+  1023: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Conservative_force"],
+  ],
+  1024: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Shoelace_formula"],
+  ],
+  1025: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Trapezoidal_rule"],
+  ],
+  1026: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling"],
+  ],
+  1027: [
+    ["Lamar University", "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx"],
+    ["MIT OpenCourseWare", "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/9b8a2a35294350b387e24b0d8adfd632_MIT18_01SCF10_ex30sol.pdf"],
+  ],
+  1028: [
+    ["OpenStax, Rice University", "https://openstax.org/books/university-physics-volume-1/pages/7-1-work"],
+    ["HyperPhysics, Georgia State University", "http://hyperphysics.phy-astr.gsu.edu/hbase/pespr.html"],
+  ],
+  1029: [
+    ["OpenStax, Rice University", "https://openstax.org/books/introductory-statistics-2e/pages/5-3-the-exponential-distribution"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Exponential_distribution"],
+  ],
+  1030: [
+    ["OpenStax, Rice University", "https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation"],
+    ["Wikipedia", "https://en.wikipedia.org/wiki/Logistic_function"],
+  ],
+};
+
 const data = JSON.parse(fs.readFileSync(BE, "utf8"));
 const lessons = data.lessons.filter((lesson) => lesson.kind === "math");
 for (const lesson of lessons) {
@@ -480,7 +670,8 @@ for (const lesson of lessons) {
   if (!concept) throw new Error(`Lesson ${lesson.id} "${lesson.title}" has no teaching text`);
   if (concept.lines.length !== lesson.hints.length)
     throw new Error(`Lesson ${lesson.id} has ${lesson.hints.length} lines to type but ${concept.lines.length} explanations`);
-  lesson.math.concept = concept;
+  if (!(sources[lesson.id]?.length >= 2)) throw new Error(`Lesson ${lesson.id} needs two sources`);
+  lesson.math.concept = { ...concept, sources: sources[lesson.id].map(([name, url]) => ({ name, url })) };
 }
 const serialized = JSON.stringify(data, null, 2) + "\n";
 fs.writeFileSync(FE, serialized);
