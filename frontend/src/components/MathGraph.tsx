@@ -1,10 +1,10 @@
+import { useEffect, useRef, useState } from "react";
+
 interface MathGraphProps {
   values: number[];
 }
 
-const WIDTH = 840;
-const HEIGHT = 480;
-const PLOT = { left: 78, right: 28, top: 26, bottom: 54 };
+const PLOT = { left: 64, right: 24, top: 26, bottom: 34 };
 const MAX_POINTS = 20;
 
 function formatTick(value: number): string {
@@ -13,6 +13,19 @@ function formatTick(value: number): string {
 
 export default function MathGraph({ values }: MathGraphProps) {
   const points = values.slice(-MAX_POINTS);
+  // Drawn one unit per pixel, so labels stay readable however small the panel is.
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [{ width: WIDTH, height: HEIGHT }, setSize] = useState({ width: 840, height: 480 });
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height) setSize({ width: Math.max(200, width), height: Math.max(110, height) });
+    });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
   const plotWidth = WIDTH - PLOT.left - PLOT.right;
   const plotHeight = HEIGHT - PLOT.top - PLOT.bottom;
   const rawMin = Math.min(0, ...points);
@@ -33,6 +46,7 @@ export default function MathGraph({ values }: MathGraphProps) {
         <span>x: printed value order <b>·</b> y: numeric result</span>
       </header>
       <svg
+        ref={svgRef}
         className="math-graph-plot"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
@@ -72,13 +86,13 @@ export default function MathGraph({ values }: MathGraphProps) {
         />
         {points.length > 0 && (
           <>
-            <text x={x(0)} y={HEIGHT - 16} textAnchor="middle" className="math-graph-tick">
+            <text x={x(0)} y={HEIGHT - 10} textAnchor="middle" className="math-graph-tick">
               1
             </text>
             {points.length > 1 && (
               <text
                 x={x(points.length - 1)}
-                y={HEIGHT - 16}
+                y={HEIGHT - 10}
                 textAnchor="end"
                 className="math-graph-tick"
               >

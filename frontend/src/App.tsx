@@ -11,6 +11,7 @@ import ReactCourse from "./components/ReactCourse";
 import NumericalLab from "./components/NumericalLab";
 import FeedbackWidget from "./components/FeedbackWidget";
 import VisionCanvas, { type VisionFrame } from "./components/VisionCanvas";
+import { useCompactLayout } from "./useCompactLayout";
 import MathGraph from "./components/MathGraph";
 import MathVisualModel from "./components/MathVisualModel";
 import { ArduinoSim, analyzeSketch, type SimIO } from "./sim/arduino";
@@ -68,7 +69,7 @@ type MathAnswerFeedback =
 const EMPTY_CIRCUIT: CircuitState = { parts: [], wires: [] };
 const CodeEditor = lazy(() => import("./components/CodeEditor"));
 
-type MobileTab = "canvas" | "editor" | "guide" | "console";
+type MobileTab = "parts" | "canvas" | "editor" | "guide" | "console";
 interface SavedLesson {
   completed: boolean;
   sketch: string | null;
@@ -94,7 +95,10 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null);
 
   // Mobile: which single panel is showing, and whether the lesson drawer is open.
-  const [mobileTab, setMobileTab] = useState<MobileTab>("canvas");
+  const isCompact = useCompactLayout();
+  const [mobileTab, setMobileTab] = useState<MobileTab>("parts");
+  const [stepDirection, setStepDirection] = useState<"next" | "back">("next");
+  const swipeRef = useRef<{ x: number; y: number; time: number } | null>(null);
   const [editorActivated, setEditorActivated] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
 
@@ -247,9 +251,6 @@ export default function App() {
     lessonLocale !== "en" &&
     (!lessonTranslation?.title || !lessonTranslation?.description);
   const displayLesson = { ...lesson, title: lessonTitle, description: lessonDescription };
-  useEffect(() => {
-    if (isGuidedMath && mobileTab === "editor") setMobileTab("canvas");
-  }, [isGuidedMath, mobileTab]);
   const mathCodeSnippet =
     lesson.kind === "math"
       ? [
@@ -303,7 +304,8 @@ export default function App() {
     feedbackBaselineRef.current = new Set(completedIds);
     if (isNew) {
       feedbackPromptedRef.current = true;
-      setFeedbackPrompt((n) => n + 1);
+      // Let the learner enjoy the result before asking about it.
+      window.setTimeout(() => setFeedbackPrompt((n) => n + 1), 4000);
     }
   }, [completedIds, restoreCount]);
   const activeTrackInfo = data.tracks.find((t) => t.id === activeTrack);
@@ -399,6 +401,7 @@ export default function App() {
     setMathAnswerFeedback(null);
     setRanClean(false);
     setSelected(null);
+    setMobileTab("parts");
     setCode(starter);
     setCircuit(saved[lesson.id]?.circuit ?? EMPTY_CIRCUIT);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -812,6 +815,70 @@ export default function App() {
       : allTyped && ranClean && circuitOk;
   const completed = Boolean(saved[lesson.id]?.completed) || lessonPassed;
 
+  // Compact layout: each lesson is a row of steps you tap or swipe through.
+  const hasWiring = lesson.kind !== "math" && lesson.kind !== "vision" && lesson.circuit.palette.length > 0;
+  const requiredCounts = new Map<string, number>();
+  for (const type of lesson.circuit.required) requiredCounts.set(type, (requiredCounts.get(type) ?? 0) + 1);
+  const partsDone = [...requiredCounts].every(
+    ([type, count]) => circuit.parts.filter((part) => part.type === type).length >= count,
+  );
+  const wiringDone =
+    partsDone &&
+    circuit.wires.length > 0 &&
+    !diagnoses.some((d) => d.level === "error" && d.source === "circuit");
+  const lessonSteps: { id: MobileTab; label: string; done?: boolean }[] = hasWiring
+    ? [
+        { id: "parts", label: t("stepParts"), done: partsDone },
+        { id: "canvas", label: t("stepWire"), done: wiringDone },
+        { id: "editor", label: t("stepCode"), done: allTyped },
+        { id: "console", label: t("stepRun"), done: lessonPassed },
+        { id: "guide", label: t("tabGuide") },
+      ]
+    : isGuidedMath
+      ? [
+          { id: "canvas", label: "Workspace" },
+          { id: "guide", label: t("tabGuide") },
+        ]
+      : [
+          { id: "guide", label: t("tabGuide") },
+          { id: "editor", label: t("stepCode") },
+          { id: "console", label: t("stepRun"), done: lessonPassed },
+        ];
+  const activeTab = lessonSteps.some((s) => s.id === mobileTab) ? mobileTab : lessonSteps[0].id;
+  const goToStep = (id: MobileTab) => {
+    const index = (target: MobileTab) => lessonSteps.findIndex((s) => s.id === target);
+    if (id === "editor") setEditorActivated(true);
+    setStepDirection(index(id) >= index(activeTab) ? "next" : "back");
+    setMobileTab(id);
+    // The banner scrolls away once the learner starts working through the steps.
+    document.querySelector(".mobile-tabs")?.scrollIntoView({ block: "start" });
+  };
+  const runFromEditor = () => {
+    runSketch();
+    if (isCompact) goToStep("console");
+  };
+
+  const onSwipeStart = (event: React.TouchEvent) => {
+    swipeRef.current = null;
+    if (!isCompact || event.touches.length !== 1) return;
+    const target = event.target as HTMLElement;
+    // Leave gestures alone where sideways dragging already means something.
+    if (target.closest(".monaco-editor, input, textarea, select, pre, .step-parts .part")) return;
+    const canvas = target.closest<HTMLElement>(".wokwi-canvas");
+    if (canvas && canvas.scrollWidth > canvas.clientWidth + 2) return;
+    swipeRef.current = { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() };
+  };
+  const onSwipeEnd = (event: React.TouchEvent) => {
+    const start = swipeRef.current;
+    swipeRef.current = null;
+    if (!start || Date.now() - start.time > 800) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 1.8 * Math.abs(dy)) return;
+    const next = lessonSteps[lessonSteps.findIndex((s) => s.id === activeTab) + (dx < 0 ? 1 : -1)];
+    if (next) goToStep(next.id);
+  };
+
   const checkMathAnswer = () => {
     if (isGuidedMath) {
       const choice = lesson.math?.choices?.[selectedMathChoice ?? -1];
@@ -1135,7 +1202,11 @@ export default function App() {
             />
           </main>
         ) : (
-        <main className={`main m-${mobileTab}`}>
+        <main
+          className={`main m-${activeTab} slide-${stepDirection}`}
+          onTouchStart={onSwipeStart}
+          onTouchEnd={onSwipeEnd}
+        >
           <header className="topbar">
             <button
               className="nav-toggle"
@@ -1160,29 +1231,26 @@ export default function App() {
             </div>
           )}
 
-          <nav className="mobile-tabs">
-            {([
-              ["canvas", lesson.kind === "math" ? "Workspace" : t("tabCircuit")],
-              ...(!isGuidedMath ? [["editor", t("tabCode")] as const] : []),
-              ["guide", t("tabGuide")],
-              ["console", isGuidedMath ? "Activity" : t("tabConsole")],
-            ] as const).map(([tabId, label]) => (
+          <nav className="mobile-tabs" aria-label={t("lessonSteps")}>
+            {lessonSteps.map(({ id, label, done }, index) => (
               <button
-                key={tabId}
-                className={mobileTab === tabId ? "active" : ""}
-                aria-pressed={mobileTab === tabId}
-                onClick={() => {
-                  if (tabId === "editor") setEditorActivated(true);
-                  setMobileTab(tabId);
-                }}
+                key={id}
+                className={`${activeTab === id ? "active" : ""}${done ? " done" : ""}`}
+                aria-pressed={activeTab === id}
+                onClick={() => goToStep(id)}
               >
+                {done !== undefined && (
+                  <span className="step-mark" aria-label={done ? t("completed") : undefined}>
+                    {done ? "✓" : hasWiring ? index + 1 : "▶"}
+                  </span>
+                )}
                 {label}
-                {tabId === "console" && running && <span className="tab-dot" />}
+                {id === "console" && running && <span className="tab-dot" />}
               </button>
             ))}
           </nav>
 
-          <section className={`content${isGuidedMath ? " guided-math-content" : ""}`}>
+          <section className={`content${isGuidedMath ? " guided-math-content" : lesson.kind === "math" ? " math-content" : ""}`}>
             <div className="canvas">
               {lesson.kind === "math" ? (
                 <>
@@ -1237,7 +1305,11 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <div className="panel-label">{t("circuitCanvasLabel")}</div>
+                  {isCompact && activeTab === "parts" ? (
+                    <p className="step-intro">{lessonDescription}</p>
+                  ) : (
+                    !isCompact && <div className="panel-label">{t("circuitCanvasLabel")}</div>
+                  )}
                   <CircuitCanvas
                 key={`${lesson.id}:${restoreCount}`}
                 palette={lesson.circuit.palette as PartType[]}
@@ -1258,6 +1330,7 @@ export default function App() {
                 onButtonChange={onButtonChange}
                 onIrButton={onIrButton}
                 boardLed={running && boardLed}
+                step={!isCompact ? undefined : activeTab === "parts" ? "parts" : activeTab === "canvas" && hasWiring ? "wire" : "run"}
               />
               <div className="world-controls">
                 {hasType("potentiometer") && (
@@ -1501,7 +1574,7 @@ export default function App() {
                     {t("stop")}
                   </button>
                 ) : (
-                  <button className="run" onClick={() => runSketch()}>
+                  <button className="run" onClick={runFromEditor}>
                     {t("run")}
                   </button>
                 )}
@@ -1533,9 +1606,10 @@ export default function App() {
                 </button>
               )}
               {lesson.codeTemplate.language === "python" && (
-                <p className="python-indent-note">
-                  {t("pythonIndentation")}
-                </p>
+                <details className="python-indent-note">
+                  <summary>{t("pythonIndentation").split(". ")[0]}.</summary>
+                  {t("pythonIndentation").split(". ").slice(1).join(". ")}
+                </details>
               )}
               <div className="hints">
                 <div className="hints-title">{t("hintsTitle")}</div>
@@ -1574,6 +1648,11 @@ export default function App() {
           </section>
 
           <footer className="console">
+            {!isGuidedMath && (
+              <button className={`run compact-run${running ? " stop" : ""}`} onClick={running ? stopSim : () => runSketch()}>
+                {running ? t("stop") : t("run")}
+              </button>
+            )}
             <div className="console-pane">
               <p className="panel-label">
                 {isGuidedMath

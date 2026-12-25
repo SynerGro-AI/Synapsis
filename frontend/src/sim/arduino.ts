@@ -179,9 +179,14 @@ class Parser {
   private peek(): Token | undefined {
     return this.tokens[this.pos];
   }
-  private next(): Token {
-    const t = this.tokens[this.pos++];
+  private current(): Token {
+    const t = this.tokens[this.pos];
     if (!t) throw new SimError("Unexpected end of sketch — are you missing a closing } or ; ?");
+    return t;
+  }
+  private next(): Token {
+    const t = this.current();
+    this.pos++;
     return t;
   }
   private expect(value: string): void {
@@ -316,7 +321,7 @@ class Parser {
   }
 
   private parseStmt(): Stmt {
-    const t = this.peek()!;
+    const t = this.current();
     if (t.value === ";") {
       // Empty statement — e.g. the body of the Adafruit `while (1);` halt.
       this.next();

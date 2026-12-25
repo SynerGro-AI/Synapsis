@@ -43,13 +43,17 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 - `GET /api/feedback/export` returns 404 until `ADMIN_USERNAME` is set on the
   Worker. This is by design.
 
-### 5. The code editor is small on short laptop screens
-
-- **Found:** 2026-12-24. At 1366?768 the editor in a Calculus lesson is only about
-  97px tall, roughly five lines. It works, but it is cramped.
-
 ## Resolved
 
+- **Wiring was nearly impossible on a phone.** Board pins are about 6px apart.
+  Phones now show each lesson as steps (Parts, Wire, Code, Run) that you tap or
+  swipe through, and wires are made by tapping large pin buttons.
+- **Running code on a phone hid the circuit.** The Run step now shows the live
+  circuit and the output together.
+- **The code editor was small on short laptop screens.** At 1366×768 it went from
+  about 97px to over 150px tall.
+- **Forgetting a closing } showed a raw JavaScript error.** It now says what is
+  missing. Checked with 14,731 broken versions of the lesson programs.
 - **Lesson 103 could not be finished properly.** Its folder was empty, so the
   first commit failed and `git log` ended in an error. It now has a file.
 - **Lesson 119 never fixed its bug.** It now has the learner correct the total.

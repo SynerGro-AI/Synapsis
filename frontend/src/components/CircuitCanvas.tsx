@@ -5,7 +5,9 @@ import {
   type CircuitState,
   type PartType,
   type Terminal,
+  type Wire,
 } from "../circuit/engine";
+import { PartsShelf, WirePicker } from "./TouchWiring";
 
 const SCALE: Record<string, number> = {
   uno: 0.62,
@@ -338,9 +340,26 @@ interface CircuitCanvasProps {
   /** Fired when a remote button is pressed, carrying its NEC command byte. */
   onIrButton: (code: number) => void;
   boardLed: boolean;
+  /** Compact (touch) layout: which lesson step is on screen. Omitted on desktop. */
+  step?: "parts" | "wire" | "run";
 }
 
 const UNO_POS = { x: 16, y: 10 };
+
+/** Extent of everything on the stage, in unscaled stage coordinates. */
+function contentBounds(container: HTMLElement, lastId?: string) {
+  let right = 0;
+  let bottom = 0;
+  let lastRight = 0;
+  container.querySelectorAll<HTMLElement>("[data-part-id]").forEach((wrapper) => {
+    const scale = Number(wrapper.dataset.scale ?? 1);
+    const edge = wrapper.offsetLeft + wrapper.offsetWidth * scale;
+    right = Math.max(right, edge);
+    bottom = Math.max(bottom, wrapper.offsetTop + wrapper.offsetHeight * scale);
+    if (wrapper.dataset.partId === lastId) lastRight = edge;
+  });
+  return { right, bottom, lastRight };
+}
 
 export default function CircuitCanvas({
   palette,
@@ -361,6 +380,7 @@ export default function CircuitCanvas({
   onButtonChange,
   onIrButton,
   boardLed,
+  step,
 }: CircuitCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [anchors, setAnchors] = useState<Record<string, PinAnchor[]>>({});
@@ -371,6 +391,11 @@ export default function CircuitCanvas({
   // Board headers are dense (Uno digital pins sit ~6px apart at base scale),
   // so let the learner zoom in to target one pin without hitting its neighbor.
   const [zoom, setZoom] = useState(1);
+  const minZoom = step ? 0.4 : 1;
+  // Tap-to-wire progress (compact layout only).
+  const [pickPart, setPickPart] = useState<string | null>(null);
+  const [pickFrom, setPickFrom] = useState<Terminal | null>(null);
+  const [lastWire, setLastWire] = useState<Wire | null>(null);
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
   const zoomFocusRef = useRef<{ sx: number; sy: number; cx: number; cy: number } | null>(null);
@@ -381,13 +406,13 @@ export default function CircuitCanvas({
     const el = containerRef.current;
     if (!el) return;
     const z = zoomRef.current;
-    const nz = Math.min(3, Math.max(1, Math.round(next * 100) / 100));
+    const nz = Math.min(3, Math.max(minZoom, Math.round(next * 100) / 100));
     if (nz === z) return;
     const fx = cx ?? el.clientWidth / 2;
     const fy = cy ?? el.clientHeight / 2;
     zoomFocusRef.current = { sx: (el.scrollLeft + fx) / z, sy: (el.scrollTop + fy) / z, cx: fx, cy: fy };
     setZoom(nz);
-  }, []);
+  }, [minZoom]);
 
   // After the zoom transform re-renders, pan so the focal point stays put.
   useLayoutEffect(() => {
@@ -453,6 +478,29 @@ export default function CircuitCanvas({
     return () => cancelAnimationFrame(raf);
   }, [measure, circuit.parts]);
 
+  // Compact layout: keep the whole circuit in view when the step, the parts or the
+  // space left for the drawing changes (the pin picker grows and shrinks beneath it).
+  const partCount = circuit.parts.length;
+  useEffect(() => {
+    if (!step) {
+      setZoom((z) => Math.max(1, z));
+      return;
+    }
+    const el = containerRef.current;
+    if (!el) return;
+    const fitCircuit = () => {
+      if (!el.clientWidth) return;
+      const { right, bottom } = contentBounds(el);
+      const fit = Math.min(el.clientWidth / (right + 16), el.clientHeight / (bottom + 16), 1.6);
+      setZoom(Math.max(0.4, Math.floor(fit * 100) / 100));
+      el.scrollTo(0, 0);
+    };
+    // Reports once straight away, then on every size change.
+    const observer = new ResizeObserver(fitCircuit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [step, partCount]);
+
   const anchorOf = useCallback(
     (t: Terminal): PinAnchor | null =>
       anchors[t.part]?.find((a) => a.name === t.pin) ?? null,
@@ -488,31 +536,51 @@ export default function CircuitCanvas({
     while (circuit.parts.some((p) => p.id === `${ID_PREFIX[type]}${n}`)) n++;
     const id = `${ID_PREFIX[type]}${n}`;
     const count = circuit.parts.length;
+    let x = 240 + (count % 3) * 130;
+    let y = 40 + Math.floor(count / 3) * 110;
+    if (step && containerRef.current) {
+      // Narrow screens: flow parts in rows below the board, so the circuit stays large.
+      const last = circuit.parts[count - 1];
+      const bounds = contentBounds(containerRef.current, last?.id);
+      const beside = last && !["pi", "lcd"].includes(last.type) && bounds.lastRight < 200;
+      x = beside ? bounds.lastRight + 30 : 20;
+      y = beside ? last.y : bounds.bottom ? bounds.bottom + 28 : 20;
+    }
+    onCircuitChange({ ...circuit, parts: [...circuit.parts, { id, type, x, y }] });
+    onSelect(id);
+  }
+
+  function removePart(id: string) {
     onCircuitChange({
-      ...circuit,
-      parts: [
-        ...circuit.parts,
-        { id, type, x: 240 + (count % 3) * 130, y: 40 + Math.floor(count / 3) * 110 },
-      ],
+      parts: circuit.parts.filter((p) => p.id !== id),
+      wires: circuit.wires.filter((w) => w.from.part !== id && w.to.part !== id),
     });
+    if (selected === id) onSelect(null);
+    setPickPart(null);
+    setPickFrom(null);
+    setLastWire(null);
+    setSelectedWire(null);
+  }
+
+  function removeWire(index: number) {
+    onCircuitChange({ ...circuit, wires: circuit.wires.filter((_, i) => i !== index) });
+    setSelectedWire(null);
+    setLastWire(null);
+  }
+
+  function choosePart(id: string | null) {
+    setPickPart(id);
+    setSelectedWire(null);
     onSelect(id);
   }
 
   function removeSelected() {
     if (selectedWire !== null) {
-      onCircuitChange({
-        ...circuit,
-        wires: circuit.wires.filter((_, i) => i !== selectedWire),
-      });
-      setSelectedWire(null);
+      removeWire(selectedWire);
       return;
     }
     if (selected && selected !== "uno") {
-      onCircuitChange({
-        parts: circuit.parts.filter((p) => p.id !== selected),
-        wires: circuit.wires.filter((w) => w.from.part !== selected && w.to.part !== selected),
-      });
-      onSelect(null);
+      removePart(selected);
     }
   }
 
@@ -567,8 +635,9 @@ export default function CircuitCanvas({
 
   function onPartPointerDown(e: React.PointerEvent, partId: string) {
     e.stopPropagation();
+    if (step && step !== "parts") return; // wiring is tapped, not dragged
     const pt = containerPoint(e);
-    if (startWireAt(pt)) return; // pins win over part-dragging
+    if (!step && startWireAt(pt)) return; // pins win over part-dragging
     if (partId === "uno") {
       onSelect("uno");
       return;
@@ -580,6 +649,7 @@ export default function CircuitCanvas({
   }
 
   function onCanvasPointerDown(e: React.PointerEvent) {
+    if (step) return;
     const pt = containerPoint(e);
     if (startWireAt(pt)) return;
     onSelect(null);
@@ -588,7 +658,7 @@ export default function CircuitCanvas({
 
   // Hover magnifier while idle (drags are handled by the window listeners).
   function onPointerMove(e: React.PointerEvent) {
-    if (dragWireRef.current || dragPartRef.current) return;
+    if (step || dragWireRef.current || dragPartRef.current) return;
     const near = nearestPin(containerPoint(e), SNAP_RADIUS);
     setHoverPin(near ? { t: near.t, x: near.x, y: near.y } : null);
   }
@@ -641,9 +711,11 @@ export default function CircuitCanvas({
 
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
     return () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!dragWire, !!dragPart]);
@@ -707,6 +779,7 @@ export default function CircuitCanvas({
         className={`part${isSelected ? " selected" : ""}`}
         style={{ left: x, top: y, transform: `scale(${scale})` }}
         onPointerDown={(e) => onPartPointerDown(e, id)}
+        onClick={step === "wire" && type !== "irremote" ? () => choosePart(id) : undefined}
       >
         {type === "uno" && <wokwi-arduino-uno led13={boardLed} ledPower={true} />}
         {type === "led" && (
@@ -753,10 +826,28 @@ export default function CircuitCanvas({
     );
   };
 
+  const hasUno = !palette.includes("pi");
+  const pickedPin = step === "wire" && pickFrom ? anchorOf(pickFrom) : null;
+  const markedPin = pickedPin && pickFrom ? { t: pickFrom, x: pickedPin.x, y: pickedPin.y } : step ? null : hoverPin;
+
+  const zoomControls = (
+    <span className="zoom-controls" title="Zoom in to separate closely-spaced pins (Ctrl + scroll)">
+      <button className="zoom-btn" onClick={() => applyZoom(zoom - 0.25)} disabled={zoom <= minZoom} aria-label="Zoom out">−</button>
+      <span className="zoom-readout">{Math.round(zoom * 100)}%</span>
+      <button className="zoom-btn" onClick={() => applyZoom(zoom + 0.25)} disabled={zoom >= 3} aria-label="Zoom in">+</button>
+      {!step && zoom > 1 && (
+        <button className="zoom-btn zoom-reset" onClick={() => applyZoom(1)} aria-label="Reset zoom">⤢</button>
+      )}
+    </span>
+  );
+
   return (
-    <div className="circuit-area">
+    <div className={`circuit-area${step ? ` step-${step}` : ""}`}>
+      {step === "parts" && (
+        <PartsShelf palette={palette} parts={circuit.parts} onAdd={addPart} onRemove={removePart} />
+      )}
       {/* Parts tray */}
-      <div className="tray">
+      {!step && <div className="tray">
         <span className="tray-label">Parts tray:</span>
         {palette.map((type) => (
           <button key={type} className="tray-part" onClick={() => addPart(type)}>
@@ -768,17 +859,11 @@ export default function CircuitCanvas({
             ✕ Delete {selectedWire !== null ? "wire" : selected}
           </button>
         ) : null}
-        <span className="zoom-controls" title="Zoom in to separate closely-spaced pins (Ctrl + scroll)">
-          <button className="zoom-btn" onClick={() => applyZoom(zoom - 0.25)} disabled={zoom <= 1} aria-label="Zoom out">−</button>
-          <span className="zoom-readout">{Math.round(zoom * 100)}%</span>
-          <button className="zoom-btn" onClick={() => applyZoom(zoom + 0.25)} disabled={zoom >= 3} aria-label="Zoom in">+</button>
-          {zoom > 1 && (
-            <button className="zoom-btn zoom-reset" onClick={() => applyZoom(1)} aria-label="Reset zoom">⤢</button>
-          )}
-        </span>
-      </div>
+        {zoomControls}
+      </div>}
 
       {/* Canvas */}
+      <div className="canvas-frame">
       <div
         ref={containerRef}
         className="wokwi-canvas"
@@ -795,7 +880,7 @@ export default function CircuitCanvas({
         >
           {/* The Uno is the fixed board for Arduino lessons. Python/Pi lessons
               supply their own board from the tray, so hide it there. */}
-          {!palette.includes("pi") && renderPart("uno", "uno", UNO_POS.x, UNO_POS.y)}
+          {hasUno && renderPart("uno", "uno", UNO_POS.x, UNO_POS.y)}
           {circuit.parts.map((p) => renderPart(p.id, p.type, p.x, p.y))}
 
           {/* Wires + pins overlay */}
@@ -854,23 +939,52 @@ export default function CircuitCanvas({
             )),
           )}
           {/* Magnifier ring on the pin the cursor would connect to */}
-          {hoverPin && (
-            <circle cx={hoverPin.x} cy={hoverPin.y} r={9} className="pin-hover" />
+          {markedPin && (
+            <circle cx={markedPin.x} cy={markedPin.y} r={9} className="pin-hover" />
           )}
         </svg>
         </div>
 
         {/* Magnifier label — readable pin name before you let go. Sits outside
             the scaled stage, so multiply the stage coords by the zoom. */}
-        {hoverPin && (
+        {markedPin && (
           <div
             className="pin-tooltip"
-            style={{ left: hoverPin.x * zoom, top: hoverPin.y * zoom - 16 }}
+            style={{ left: markedPin.x * zoom, top: markedPin.y * zoom - 16 }}
           >
-            {pinLabelText(hoverPin.t)}
+            {pinLabelText(markedPin.t)}
           </div>
         )}
       </div>
+      {(step === "wire" || step === "run") && zoomControls}
+      </div>
+
+      {step === "wire" && (
+        <WirePicker
+          parts={[
+            ...(hasUno ? [{ id: "uno", type: "uno" as const }] : []),
+            ...circuit.parts.filter((p) => p.type !== "irremote"),
+          ]}
+          pinsOf={(id) => (anchors[id] ?? []).map((pin) => pin.name)}
+          wires={circuit.wires}
+          from={pickFrom}
+          activePart={pickPart}
+          lastWire={lastWire}
+          onPart={choosePart}
+          onFrom={(terminal) => {
+            setPickFrom(terminal);
+            setPickPart(null);
+            setLastWire(null);
+          }}
+          onConnect={(wire) => {
+            onCircuitChange({ ...circuit, wires: [...circuit.wires, wire] });
+            setPickFrom(null);
+            choosePart(null);
+            setLastWire(wire);
+          }}
+          onRemoveWire={removeWire}
+        />
+      )}
     </div>
   );
 }

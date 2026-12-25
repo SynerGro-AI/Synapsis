@@ -717,7 +717,7 @@ class Parser {
     let alias: string | null = null;
     if (this.isKw("as")) {
       this.p++;
-      alias = String(this.next().v);
+      alias = this.importName();
     }
     return { k: "import", module, alias };
   }
@@ -729,20 +729,24 @@ class Parser {
     this.p++;
     const names: string[] = [];
     for (;;) {
-      const n = this.next();
-      if (n.t !== "NAME" && n.t !== "OP") names.push(String(n.v));
-      else names.push(String(n.v));
+      names.push(this.importName());
       if (this.isOp(",")) this.p++;
       else break;
     }
     return { k: "fromimport", module, names };
   }
 
+  private importName(): string {
+    const name = this.next().v;
+    if (name === undefined) throw this.err("expected a name after 'import'");
+    return String(name);
+  }
+
   private dottedName(): string {
-    let name = String(this.next().v);
+    let name = this.importName();
     while (this.isOp(".")) {
       this.p++;
-      name += "." + String(this.next().v);
+      name += "." + this.importName();
     }
     return name;
   }
