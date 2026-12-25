@@ -833,7 +833,11 @@ export default function App() {
   const circuitOk = !diagnoses.some((d) => d.level === "error");
 
   const codeNorm = normalize(code);
-  const typedHints = lesson.hints.map((h) => codeNorm.includes(normalize(h)));
+  // Math starters contain working code, so only a whole matching line counts as typed.
+  const codeLines = new Set(code.split("\n").map(normalize));
+  const typedHints = lesson.hints.map((h) =>
+    lesson.kind === "math" ? codeLines.has(normalize(h)) : codeNorm.includes(normalize(h)),
+  );
   const allTyped = lesson.hints.length > 0 && typedHints.every(Boolean);
   // Working code finishes a math lesson; the learner's own answer only changes the message.
   const mathCodeWorks =
@@ -1610,8 +1614,8 @@ export default function App() {
                           <>
                             <h5>2. Type the code</h5>
                             <p className="why">
-                              The first lines are already in the editor. Type these below the last # line. (A line
-                              that starts with # is only a note, so Python skips it.)
+                              The first lines are already in the editor. Copy these lines exactly, below the
+                              last # line. (A line that starts with # is only a note, so Python skips it.)
                             </p>
                             <ol className="code-lines">
                               {lesson.hints.map((hint, i) => (
@@ -1774,8 +1778,8 @@ export default function App() {
                   {lesson.kind !== "math"
                     ? t("hintsTitle")
                     : isCompact
-                      ? "Type these lines below. Spaces at the start are added for you."
-                      : "Type these below the last # line:"}
+                      ? "Copy these lines exactly, one at a time. Spaces at the start are added for you."
+                      : "Copy these lines exactly, below the last # line:"}
                 </div>
                 {lesson.kind === "math" && !isCompact ? (
                   <details className="math-hints">

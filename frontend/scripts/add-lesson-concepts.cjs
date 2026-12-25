@@ -14,9 +14,9 @@ const concepts = {
     why: "Every point on the curve answers one question: for this x, what is y? The computer asks that 121 times and joins the answers. When x is small, −4 × x is the stronger part and pulls the curve one way. When x is large, x × x × x takes over and pulls it the other way, so the curve bends twice.",
     use: "Engineers draw equations to see where something breaks even, runs out or reaches its highest point. Those answers are often easier to spot on a curve than in the equation.",
     lines: [
-      "Name your rule f. It receives one number, called x.",
+      "def starts a new rule. This one is called f, and x is the number that goes into it.",
       "Work out y and hand it back. ** means \"to the power of\", so x ** 3 is x × x × x.",
-      "Give your rule to the drawing code above. This line starts at the left edge.",
+      "Send the rule f to the drawing code above. No spaces at the start of this line.",
     ],
     learned: "The curve crosses the middle line at −2, 0 and 2. Those are the places where y is 0. Now change the equation, for example to math.sin(3 * x), and run it again.",
   },
@@ -24,9 +24,9 @@ const concepts = {
     why: "With c = 1 the results are 1, 2, 5, 26 and keep growing. With c = −1 they are −1, 0, −1, 0 forever and never get away. Once a result is more than 2 away from the center, it can never come back, so the code stops following that point and colors it by how many steps it lasted. The points that never escape stay dark, and together they make the shape.",
     use: "Mathematicians study it in a field called complex dynamics. Repeating one simple rule is also how computers model animal populations: this year's number is used to work out next year's.",
     lines: [
-      "Name your rule. It receives the last result, z, and this point's own number, c.",
+      "def starts a new rule. This one is called rule, and two numbers go into it: z is the last result, and c is the point being tested.",
       "The whole Mandelbrot equation: multiply z by itself, then add c.",
-      "Give your rule to the drawing code above and watch the picture grow. This line starts at the left edge.",
+      "Send the rule to the drawing code above, and the picture starts to grow. No spaces at the start of this line.",
     ],
     learned: "For c = 1 you got 1, 2, 5, so that point runs away. The dark shape is every point that stayed close for all 30 steps, which is a good picture of the Mandelbrot set. More steps would sharpen its edges. Now change the rule to z * z * z + c and run it again.",
   },
@@ -175,7 +175,7 @@ const concepts = {
     why: "A function is a set of steps done in order. To get back, you undo the last step first, like taking off your shoes before your socks. Each step needs an opposite: adding undoes subtracting, and dividing undoes multiplying.",
     use: "Inverses turn Celsius back into Fahrenheit, unlock encrypted messages, and work out what you need to put in to get the result you want.",
     lines: [
-      "Name the new function and its input.",
+      "def starts a new function. This one is called inverse, and x is the number that goes into it.",
       "Undo the steps in reverse: subtract 3 first, then divide by 2.",
       "Run the function forwards.",
       "Feed that result into the inverse to go back.",
