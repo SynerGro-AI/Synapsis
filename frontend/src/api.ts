@@ -68,6 +68,8 @@ export interface Lesson {
   math?: {
     theory: string;
     problem: string;
+    /** The numbers a correct program prints; the learner's real output is checked against them. */
+    expected?: number[];
     answer?: number[];
     choices?: { label: string; values: number[] }[];
     visual?: {

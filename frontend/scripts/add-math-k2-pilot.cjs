@@ -108,6 +108,18 @@ const phases = [
 ];
 
 const credit = "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mathematics activities authored by Synapsis.";
+// The numbers a correct University program prints, checked against the learner's real output.
+const expectedOutput = {
+  713: [56],
+  714: [1, 1.5, 1.75, 1.875, 1.9375],
+  715: [0, 1, 4, 9, 16, 25],
+  716: [6.001],
+  717: [0, 1, 5, 14],
+  718: [5, 5],
+  719: [10],
+  720: [6, 3, 2, 3, 6],
+};
+
 const lessons = [
   {
     id: 701,
@@ -377,6 +389,7 @@ const lessons = [
     theory,
     problem,
     visual,
+    ...(expectedOutput[id] ? { expected: expectedOutput[id] } : {}),
     ...(answer ? { answer, choices } : {}),
   },
   featuredComponent: "math",

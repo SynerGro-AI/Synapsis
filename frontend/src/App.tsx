@@ -63,6 +63,7 @@ type MathAnswerFeedback =
   | "incorrect"
   | "invalid"
   | "no-result"
+  | "unexpected-result"
   | "configuration-error";
 const EMPTY_CIRCUIT: CircuitState = { parts: [], wires: [] };
 const CodeEditor = lazy(() => import("./components/CodeEditor"));
@@ -317,7 +318,7 @@ export default function App() {
     [activeTrack, data.lessons, phaseTrack],
   );
   const courseLessonNumbers = useMemo(() => {
-    if (!["math", "science", "language_arts", "react"].includes(activeTrack)) {
+    if (!["math", "calculus", "science", "language_arts", "react"].includes(activeTrack)) {
       return new Map<number, number>();
     }
     return new Map(
@@ -849,7 +850,14 @@ export default function App() {
             Math.abs(value - values[index]) <=
             1e-9 * Math.max(1, Math.abs(value), Math.abs(values[index])),
         );
-      setMathAnswerFeedback(matches ? "correct" : "incorrect");
+      // A prediction that agrees with a wrong program is still wrong, so the program's
+      // own output must be right too (allowing for how many decimals were printed).
+      const expected = lesson.math?.expected;
+      const programIsRight =
+        !expected ||
+        (expected.length === values.length &&
+          expected.every((value, index) => Math.abs(value - values[index]) <= 6e-4 * Math.max(1, Math.abs(value))));
+      setMathAnswerFeedback(!matches ? "incorrect" : programIsRight ? "correct" : "unexpected-result");
     });
   };
 
@@ -1427,6 +1435,8 @@ export default function App() {
                               ? isGuidedMath
                                 ? "Choose one of the answer cards first."
                                 : "Enter a number for each blank. Separate multiple answers with commas."
+                              : mathAnswerFeedback === "unexpected-result"
+                                ? "Your prediction matches your program, but that is not the answer to this problem yet. Compare your code with step 2 and try again."
                               : mathAnswerFeedback === "configuration-error"
                                 ? "This activity is missing its answer key. Please let a teacher know."
                                 : "Your program must run successfully and print numeric results before the answer can be checked."}

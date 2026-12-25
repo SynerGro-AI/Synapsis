@@ -98,10 +98,16 @@ export default function TerminalCourse({
     setHistIdx(null);
     setInput("");
 
-    // The first not-yet-done step this command matches, and whether its output proves it.
-    const stepIndex = steps.findIndex((step, i) => !doneSteps.has(i) && norm(step.cmd) === cmd);
+    // Tick the first open step whose command matches and whose output proves it. A command
+    // can appear twice with different proof, so a later step may match when an earlier one doesn't.
+    const matches = steps.flatMap((step, i) => (!doneSteps.has(i) && norm(step.cmd) === cmd ? [i] : []));
+    const isProven = (i: number) => {
+      const text = steps[i].expect?.text;
+      return text === undefined || result.lines.some((line) => line.includes(text));
+    };
+    const stepIndex = matches.find(isProven) ?? matches[0] ?? -1;
     const expected = steps[stepIndex]?.expect;
-    const proven = !expected || result.lines.some((line) => line.includes(expected.text));
+    const proven = stepIndex >= 0 && isProven(stepIndex);
 
     if (result.clear) {
       setLines([]);

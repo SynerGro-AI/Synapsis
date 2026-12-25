@@ -82,9 +82,11 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 // ---------- Values ----------
 
-type PyNamespace = { __ns: "GPIO" | "time" | "random" | "serial" | "cv2" | "numpy" };
+type PyNamespace = { __ns: "GPIO" | "time" | "random" | "serial" | "cv2" | "numpy" | "math" };
 type PyPwm = { __pwm: number; freq: number; running: boolean };
 type PyFunc = { __func: FuncDef };
+/** A function taken from the math module with `from math import sqrt`. */
+type PyMathFunc = { __mathfn: string };
 /** A real byte string (Python `bytes`) — every element 0–255. */
 type PyBytes = { __bytes: number[] };
 /** An open pyserial port. Reads/writes cross the shared WorldState FIFOs. */
@@ -109,6 +111,7 @@ type PyValue =
   | PyNamespace
   | PyPwm
   | PyFunc
+  | PyMathFunc
   | PyBytes
   | PySerial
   | PyFrame
@@ -122,6 +125,8 @@ const isPwm = (v: PyValue): v is PyPwm =>
   typeof v === "object" && v !== null && !Array.isArray(v) && "__pwm" in v;
 const isFunc = (v: PyValue): v is PyFunc =>
   typeof v === "object" && v !== null && !Array.isArray(v) && "__func" in v;
+const isMathFunc = (v: PyValue): v is PyMathFunc =>
+  typeof v === "object" && v !== null && !Array.isArray(v) && "__mathfn" in v;
 const isBytes = (v: PyValue): v is PyBytes =>
   typeof v === "object" && v !== null && !Array.isArray(v) && "__bytes" in v;
 const isSerial = (v: PyValue): v is PySerial =>
@@ -990,6 +995,53 @@ const CV2_CONSTS: Record<string, PyValue> = {
   CHAIN_APPROX_SIMPLE: 2,
 };
 
+const MATH_CONSTS: Record<string, number> = {
+  pi: Math.PI,
+  e: Math.E,
+  tau: 2 * Math.PI,
+  inf: Infinity,
+};
+
+const MATH_FUNCS: Record<string, { args: number[]; run: (x: number, y?: number) => number }> = {
+  sqrt: { args: [1], run: Math.sqrt },
+  exp: { args: [1], run: Math.exp },
+  log: {
+    args: [1, 2],
+    run: (x, base) => {
+      if (x <= 0 || (base !== undefined && base <= 0)) return NaN;
+      if (base === undefined) return Math.log(x);
+      if (base === 1) throw new PyError("ZeroDivisionError", "division by zero");
+      return Math.log(x) / Math.log(base);
+    },
+  },
+  log2: { args: [1], run: (x) => (x > 0 ? Math.log2(x) : NaN) },
+  log10: { args: [1], run: (x) => (x > 0 ? Math.log10(x) : NaN) },
+  sin: { args: [1], run: Math.sin },
+  cos: { args: [1], run: Math.cos },
+  tan: { args: [1], run: Math.tan },
+  asin: { args: [1], run: Math.asin },
+  acos: { args: [1], run: Math.acos },
+  atan: { args: [1], run: Math.atan },
+  atan2: { args: [2], run: (y, x) => Math.atan2(y, x!) },
+  hypot: { args: [2], run: (x, y) => Math.hypot(x, y!) },
+  pow: { args: [2], run: (x, y) => Math.pow(x, y!) },
+  fabs: { args: [1], run: Math.abs },
+  floor: { args: [1], run: Math.floor },
+  ceil: { args: [1], run: Math.ceil },
+  radians: { args: [1], run: (x) => (x * Math.PI) / 180 },
+  degrees: { args: [1], run: (x) => (x * 180) / Math.PI },
+  factorial: {
+    args: [1],
+    run: (n) => {
+      if (!Number.isInteger(n)) throw new PyError("TypeError", "'float' object cannot be interpreted as an integer");
+      if (n < 0) throw new PyError("ValueError", "factorial() not defined for negative values");
+      let product = 1;
+      for (let i = 2; i <= n && product < Infinity; i++) product *= i;
+      return product;
+    },
+  },
+};
+
 // ---------- Interpreter ----------
 
 export class PythonSim {
@@ -1196,6 +1248,10 @@ export class PythonSim {
       this.scope.set(alias ?? "numpy", { __ns: "numpy" });
       return;
     }
+    if (module === "math") {
+      this.scope.set(alias ?? "math", { __ns: "math" });
+      return;
+    }
     if (module === "RPi") {
       // `import RPi` alone doesn't expose GPIO; the real hint is to import RPi.GPIO.
       throw new PyError(
@@ -1211,6 +1267,14 @@ export class PythonSim {
       for (const n of names)
         if (n === "sleep") this.scope.set("sleep", { __ns: "time" });
         else throw new PyError("ImportError", `cannot import name '${n}' from 'time'`);
+      return;
+    }
+    if (module === "math") {
+      for (const n of names) {
+        if (Object.hasOwn(MATH_CONSTS, n)) this.scope.set(n, MATH_CONSTS[n]);
+        else if (Object.hasOwn(MATH_FUNCS, n)) this.scope.set(n, { __mathfn: n });
+        else throw new PyError("ImportError", `cannot import name '${n}' from 'math'`);
+      }
       return;
     }
     if (module === "serial") {
@@ -1353,6 +1417,11 @@ export class PythonSim {
   private getAttr(obj: PyValue, name: string): PyValue {
     if (isNamespace(obj) && obj.__ns === "GPIO" && name in GPIO_CONSTS) return GPIO_CONSTS[name];
     if (isNamespace(obj) && obj.__ns === "cv2" && name in CV2_CONSTS) return CV2_CONSTS[name];
+    if (isNamespace(obj) && obj.__ns === "math") {
+      if (Object.hasOwn(MATH_CONSTS, name)) return MATH_CONSTS[name];
+      if (Object.hasOwn(MATH_FUNCS, name)) return { __mathfn: name };
+      throw new PyError("AttributeError", `module 'math' has no attribute '${name}'`);
+    }
     if (isFrame(obj)) {
       if (name === "shape")
         return { __tuple: obj.channels === 1
@@ -1416,6 +1485,7 @@ export class PythonSim {
       throw new PyError("AttributeError", `module 'time' has no attribute '${name}'`);
     }
     if (isNamespace(obj) && obj.__ns === "random") return this.randomCall(name, args);
+    if (isNamespace(obj) && obj.__ns === "math") return this.mathCall(name, args);
     if (isNamespace(obj) && obj.__ns === "serial") return this.serialModuleCall(name, args, kwargs);
     if (isNamespace(obj) && obj.__ns === "cv2") return this.cv2ModuleCall(name, args, kwargs);
     if (isNamespace(obj) && obj.__ns === "numpy") return this.numpyCall(name, args);
@@ -1473,6 +1543,7 @@ export class PythonSim {
     }
     const fn = this.lookup(name);
     if (isFunc(fn)) return this.callUser(fn, args);
+    if (isMathFunc(fn)) return this.mathCall(fn.__mathfn, args);
     throw new PyError("TypeError", `'${typeName(fn)}' object is not callable`);
   }
 
@@ -1898,6 +1969,26 @@ export class PythonSim {
       return seq[Math.floor(Math.random() * seq.length)];
     }
     throw new PyError("AttributeError", `module 'random' has no attribute '${name}'`);
+  }
+
+  private mathCall(name: string, args: PyValue[]): PyValue {
+    const fn = Object.hasOwn(MATH_FUNCS, name) ? MATH_FUNCS[name] : undefined;
+    if (!fn) {
+      if (Object.hasOwn(MATH_CONSTS, name)) throw new PyError("TypeError", "'float' object is not callable");
+      throw new PyError("AttributeError", `module 'math' has no attribute '${name}'`);
+    }
+    if (!fn.args.includes(args.length))
+      throw new PyError("TypeError", `math.${name}() takes ${fn.args.join(" or ")} argument(s) but ${args.length} were given`);
+    const numbers = args.map((arg) => {
+      if (typeof arg === "boolean") return Number(arg);
+      if (typeof arg !== "number") throw new PyError("TypeError", `must be real number, not ${typeName(arg)}`);
+      return arg;
+    });
+    const result = fn.run(numbers[0], numbers[1]);
+    if (Number.isNaN(result) && !numbers.some(Number.isNaN)) throw new PyError("ValueError", "math domain error");
+    if (!Number.isFinite(result) && numbers.every(Number.isFinite))
+      throw new PyError("OverflowError", "math range error");
+    return result;
   }
 
   // ----- builtins helpers -----

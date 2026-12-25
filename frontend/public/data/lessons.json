@@ -726,16 +726,15 @@
       "id": "calculus_precalc",
       "track": "calculus",
       "name": "Precalculus Foundations",
-      "range": "1001-1006",
+      "range": "1-6",
       "concepts": [
         "Functions and inverses",
-        "Polynomial and rational functions",
-        "Exponential and logarithmic functions",
+        "Roots of polynomials",
+        "Exponentials and logarithms",
         "Trigonometry",
-        "Sequences and limits intuition",
-        "Analytic geometry"
+        "Sequences and limits",
+        "Coordinate geometry"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "math_9_12"
       ]
@@ -744,16 +743,15 @@
       "id": "calculus_differential",
       "track": "calculus",
       "name": "Differential Calculus",
-      "range": "1007-1012",
+      "range": "7-12",
       "concepts": [
-        "Limits and continuity",
-        "Derivative definition",
-        "Differentiation rules",
+        "Limits",
+        "The derivative",
+        "Power rule",
         "Chain rule",
-        "Related rates and optimization",
-        "Derivative applications"
+        "Optimization",
+        "Motion and velocity"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "calculus_precalc"
       ]
@@ -762,16 +760,15 @@
       "id": "calculus_integral",
       "track": "calculus",
       "name": "Integral Calculus",
-      "range": "1013-1018",
+      "range": "13-18",
       "concepts": [
         "Antiderivatives",
         "Definite integrals",
         "Fundamental Theorem of Calculus",
-        "Integration techniques",
-        "Area and accumulation",
-        "Differential equations foundations"
+        "Substitution",
+        "Area between curves",
+        "Differential equations"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "calculus_differential"
       ]
@@ -780,7 +777,7 @@
       "id": "calculus_multivariable",
       "track": "calculus",
       "name": "Multivariable Calculus",
-      "range": "1019-1024",
+      "range": "19-24",
       "concepts": [
         "Vectors and 3D geometry",
         "Partial derivatives",
@@ -798,7 +795,7 @@
       "id": "calculus_applications",
       "track": "calculus",
       "name": "Calculus in Models & Applications",
-      "range": "1025-1030",
+      "range": "25-30",
       "concepts": [
         "Numerical approximation",
         "Differential equation models",
@@ -1773,7 +1770,11 @@
           },
           {
             "cmd": "ls",
-            "why": "List again. Now you can see the hello-cli folder you just made."
+            "why": "List again. Now you can see the hello-cli folder you just made.",
+            "expect": {
+              "text": "hello-cli",
+              "hint": "Make the folder first with: mkdir hello-cli"
+            }
           },
           {
             "cmd": "cd hello-cli",
@@ -1781,7 +1782,11 @@
           },
           {
             "cmd": "pwd",
-            "why": "Confirm you moved. The path now ends in /hello-cli."
+            "why": "Confirm you moved. The path now ends in /hello-cli.",
+            "expect": {
+              "text": "/hello-cli",
+              "hint": "Go into the folder first with: cd hello-cli"
+            }
           }
         ]
       },
@@ -1819,11 +1824,19 @@
           },
           {
             "cmd": "ls",
-            "why": "List the folder — notes.txt now exists."
+            "why": "List the folder — notes.txt now exists.",
+            "expect": {
+              "text": "notes.txt",
+              "hint": "Create the file first with: echo \"Hello, terminal!\" > notes.txt"
+            }
           },
           {
             "cmd": "cat notes.txt",
-            "why": "conCATenate — dump a file's contents to the screen. You'll see your saved line."
+            "why": "conCATenate — dump a file's contents to the screen. You'll see your saved line.",
+            "expect": {
+              "text": "Hello, terminal!",
+              "hint": "The file should hold your greeting. Run the echo command again."
+            }
           },
           {
             "cmd": "mkdir src",
@@ -1835,7 +1848,11 @@
           },
           {
             "cmd": "tree",
-            "why": "Show the folder as a tree so you can see the whole structure at a glance."
+            "why": "Show the folder as a tree so you can see the whole structure at a glance.",
+            "expect": {
+              "text": "app.js",
+              "hint": "Create src and src/app.js first."
+            }
           }
         ]
       },
@@ -1885,13 +1902,27 @@
           },
           {
             "cmd": "git commit -m \"first commit\"",
-            "why": "Save a permanent snapshot. The -m message describes what this snapshot is."
+            "why": "Save a permanent snapshot. The -m message describes what this snapshot is.",
+            "expect": {
+              "text": "[main",
+              "hint": "Nothing was staged. Run git add . and then commit again."
+            }
           },
           {
             "cmd": "git log",
-            "why": "View the history. Your first commit is now recorded forever."
+            "why": "View the history. Your first commit is now recorded forever.",
+            "expect": {
+              "text": "first commit",
+              "hint": "Make the commit first, then look at the history."
+            }
           }
-        ]
+        ],
+        "seed": {
+          "hello.txt": {
+            "type": "file",
+            "content": "Hello from my first repository"
+          }
+        }
       },
       "featuredComponent": "terminal",
       "circuit": {
@@ -1935,15 +1966,27 @@
           },
           {
             "cmd": "ls",
-            "why": "See what the template made: Program.cs (your code) and hello.csproj (the project settings)."
+            "why": "See what the template made: Program.cs (your code) and hello.csproj (the project settings).",
+            "expect": {
+              "text": "Program.cs",
+              "hint": "Create the project, then enter it with: cd hello"
+            }
           },
           {
             "cmd": "cat Program.cs",
-            "why": "Read the starter code — a single line that prints Hello, World!."
+            "why": "Read the starter code — a single line that prints Hello, World!.",
+            "expect": {
+              "text": "Hello, World!",
+              "hint": "You should be inside the hello folder. Check with: pwd"
+            }
           },
           {
             "cmd": "dotnet run",
-            "why": "Compile and run the program. 'Hello, World!' is your machine running code you built."
+            "why": "Compile and run the program. 'Hello, World!' is your machine running code you built.",
+            "expect": {
+              "text": "Hello, World!",
+              "hint": "You should be inside the hello folder. Check with: pwd"
+            }
           }
         ]
       },
@@ -2055,11 +2098,19 @@
           },
           {
             "cmd": "cat \"field notes/reading log.txt\"",
-            "why": "Read the same spaced path; the saved text is in the virtual file."
+            "why": "Read the same spaced path; the saved text is in the virtual file.",
+            "expect": {
+              "text": "temperature 21.4 C",
+              "hint": "Save the reading into the file first."
+            }
           },
           {
             "cmd": "ls \"field notes\"",
-            "why": "List the folder and confirm reading log.txt is one filename."
+            "why": "List the folder and confirm reading log.txt is one filename.",
+            "expect": {
+              "text": "reading log.txt",
+              "hint": "Create the file first, with quotes around the whole path."
+            }
           }
         ]
       },
@@ -2105,7 +2156,11 @@
           },
           {
             "cmd": "echo \"$PROJECT\"",
-            "why": "Expand the variable to check the value you saved."
+            "why": "Expand the variable to check the value you saved.",
+            "expect": {
+              "text": "weather-station",
+              "hint": "Set the variable first, with no spaces: PROJECT=weather-station"
+            }
           },
           {
             "cmd": "mkdir \"$PROJECT\"",
@@ -2121,7 +2176,11 @@
           },
           {
             "cmd": "cat README.txt",
-            "why": "Read the file to verify the expanded project name was written."
+            "why": "Read the file to verify the expanded project name was written.",
+            "expect": {
+              "text": "Project: weather-station",
+              "hint": "Write README.txt first, using the variable inside double quotes."
+            }
           }
         ]
       },
@@ -2254,7 +2313,11 @@
           },
           {
             "cmd": "./check-project.sh",
-            "why": "Run the script; Bash executes its saved commands one by one."
+            "why": "Run the script; Bash executes its saved commands one by one.",
+            "expect": {
+              "text": "Project check finished",
+              "hint": "The script needs permission to run: chmod +x check-project.sh"
+            }
           }
         ]
       },
@@ -2325,7 +2388,11 @@
           },
           {
             "cmd": "cat report.txt",
-            "why": "Read the report and verify the variable, path, and file list."
+            "why": "Read the report and verify the variable, path, and file list.",
+            "expect": {
+              "text": "Project: weather-station",
+              "hint": "Run the script first with: ./make-report.sh"
+            }
           },
           {
             "cmd": "wc -l report.txt",
@@ -2374,15 +2441,27 @@
           },
           {
             "cmd": "npm ls",
-            "why": "Read the installed package metadata and compare it with the declared dependency."
+            "why": "Read the installed package metadata and compare it with the declared dependency.",
+            "expect": {
+              "text": "dayjs@",
+              "hint": "Install the package first with: npm install dayjs"
+            }
           },
           {
             "cmd": "cat package.json",
-            "why": "Inspect the manifest npm updated."
+            "why": "Inspect the manifest npm updated.",
+            "expect": {
+              "text": "dayjs",
+              "hint": "Install the package first with: npm install dayjs"
+            }
           },
           {
             "cmd": "cat package-lock.json",
-            "why": "Inspect the exact version captured for repeatable installs."
+            "why": "Inspect the exact version captured for repeatable installs.",
+            "expect": {
+              "text": "dayjs",
+              "hint": "Install the package first with: npm install dayjs"
+            }
           }
         ]
       },
@@ -2435,11 +2514,19 @@
           },
           {
             "cmd": "pip show colorama",
-            "why": "Read metadata for the package installed in the active environment."
+            "why": "Read metadata for the package installed in the active environment.",
+            "expect": {
+              "text": "Name: colorama",
+              "hint": "Install it first with: pip install colorama==0.4.6"
+            }
           },
           {
             "cmd": "pip list",
-            "why": "List packages installed in this environment."
+            "why": "List packages installed in this environment.",
+            "expect": {
+              "text": "colorama",
+              "hint": "Install it first with: pip install colorama==0.4.6"
+            }
           },
           {
             "cmd": "deactivate",
@@ -2488,11 +2575,19 @@
           },
           {
             "cmd": "sudo apt-get install -y tree",
-            "why": "Install the curated tree package into the virtual system state."
+            "why": "Install the curated tree package into the virtual system state.",
+            "expect": {
+              "text": "Setting up tree",
+              "hint": "Refresh the package list first with: sudo apt-get update"
+            }
           },
           {
             "cmd": "dpkg -l tree",
-            "why": "Verify dpkg reports tree as installed."
+            "why": "Verify dpkg reports tree as installed.",
+            "expect": {
+              "text": "2.1.1-2",
+              "hint": "Install tree first with: sudo apt-get install -y tree"
+            }
           },
           {
             "cmd": "sudo apt-get remove -y tree",
@@ -2500,7 +2595,11 @@
           },
           {
             "cmd": "dpkg -l tree",
-            "why": "Confirm the package is no longer installed."
+            "why": "Confirm the package is no longer installed.",
+            "expect": {
+              "text": "No packages found",
+              "hint": "Remove tree first with: sudo apt-get remove -y tree"
+            }
           }
         ]
       },
@@ -2549,7 +2648,11 @@
           },
           {
             "cmd": "winget list",
-            "why": "Verify Git appears in the installed-app list."
+            "why": "Verify Git appears in the installed-app list.",
+            "expect": {
+              "text": "Git.Git",
+              "hint": "Install it first with: winget install --id Git.Git --exact"
+            }
           },
           {
             "cmd": "$PSVersionTable",
@@ -2607,11 +2710,19 @@
           },
           {
             "cmd": "pip install -r requirements.txt",
-            "why": "Install each supported requirement from the sandbox registry."
+            "why": "Install each supported requirement from the sandbox registry.",
+            "expect": {
+              "text": "Successfully installed",
+              "hint": "Turn on the environment first with: source .venv/bin/activate"
+            }
           },
           {
             "cmd": "pip freeze",
-            "why": "Print the installed package versions in requirements-file format."
+            "why": "Print the installed package versions in requirements-file format.",
+            "expect": {
+              "text": "pytest==8.1.1",
+              "hint": "Install from the file first with: pip install -r requirements.txt"
+            }
           },
           {
             "cmd": "deactivate",
@@ -2687,7 +2798,11 @@
           },
           {
             "cmd": "npm ls",
-            "why": "Verify the installed version now matches the project dependency."
+            "why": "Verify the installed version now matches the project dependency.",
+            "expect": {
+              "text": "dayjs@1.11.11",
+              "hint": "Do the clean install first with: npm ci"
+            }
           },
           {
             "cmd": "cat package-lock.json",
@@ -2740,15 +2855,27 @@
           },
           {
             "cmd": "dotnet build",
-            "why": "Compile the supported C# statements and create a virtual app.dll artifact."
+            "why": "Compile the supported C# statements and create a virtual app.dll artifact.",
+            "expect": {
+              "text": "Build succeeded",
+              "hint": "Enter the project first with: cd greeting"
+            }
           },
           {
             "cmd": "ls bin/Debug/net8.0",
-            "why": "Confirm the successful build produced app.dll."
+            "why": "Confirm the successful build produced app.dll.",
+            "expect": {
+              "text": "app.dll",
+              "hint": "Build the project first with: dotnet build"
+            }
           },
           {
             "cmd": "dotnet run",
-            "why": "Execute the output derived from the compiled program."
+            "why": "Execute the output derived from the compiled program.",
+            "expect": {
+              "text": "Hello, World!",
+              "hint": "Enter the project first with: cd greeting"
+            }
           }
         ]
       },
@@ -2806,11 +2933,19 @@
           },
           {
             "cmd": "dotnet build",
-            "why": "Recompile the saved file and confirm the syntax error is gone."
+            "why": "Recompile the saved file and confirm the syntax error is gone.",
+            "expect": {
+              "text": "Build succeeded",
+              "hint": "There is still an error. Add ; to the end of line 2 in nano Program.cs, and save with Ctrl+O."
+            }
           },
           {
             "cmd": "dotnet run",
-            "why": "Run the corrected program."
+            "why": "Run the corrected program.",
+            "expect": {
+              "text": "Fixed and built",
+              "hint": "The program must build before it can run."
+            }
           }
         ]
       },
@@ -2834,7 +2969,7 @@
       "id": 119,
       "phase": "toolchain",
       "title": "Debug with Print Statements",
-      "description": "A quick debugging technique is to print intermediate values and compare them with what you expect. The sandbox runs a deliberately small JavaScript subset: variable declarations, numeric arithmetic, and console.log. Inspect the source, run it, and use its trace output to find the faulty calculation.",
+      "description": "A quick debugging technique is to print a value and compare it with what you expect. Here the total should be 15, but the program prints something else. Run it, use the printed values to find the faulty line, fix it, and run it again to prove the fix. This sandbox runs a small part of JavaScript: variable declarations, arithmetic, and console.log.",
       "source": "Paul McWhorter, Command Line and Linux learning resources — toptechboy.com; support at patreon.com/PaulMcWhorter",
       "kind": "terminal",
       "terminal": {
@@ -2842,7 +2977,7 @@
         "user": "learner",
         "host": "synapsis",
         "cwd": "~/projects",
-        "intro": "Run the seeded script and compare the expected total with the value printed by the calculation.",
+        "intro": "The price is 3 and the quantity is 5. Find out why the total is wrong, then fix it.",
         "seed": {
           "total.js": {
             "type": "file",
@@ -2852,15 +2987,27 @@
         "steps": [
           {
             "cmd": "cat total.js",
-            "why": "Inspect the inputs, calculation, and diagnostic print statements."
+            "why": "Read the inputs, the calculation, and the print statements."
           },
           {
             "cmd": "node --check total.js",
-            "why": "Ask Node's sandbox syntax checker to validate the supported JavaScript syntax."
+            "why": "The syntax is fine, so this is a logic mistake. No tool will point to it for you."
           },
           {
             "cmd": "node total.js",
-            "why": "Execute the supported statements and inspect the actual printed values."
+            "why": "Compare the two printed values. They should match, but they do not."
+          },
+          {
+            "cmd": "nano total.js",
+            "why": "Price and quantity should be multiplied. Change the + to *, save with Ctrl+O, then exit with Ctrl+X."
+          },
+          {
+            "cmd": "node total.js",
+            "why": "Run it again. Both values should now be 15.",
+            "expect": {
+              "text": "actual: 15",
+              "hint": "The total is still wrong. In nano total.js change price + quantity to price * quantity, and save with Ctrl+O."
+            }
           }
         ]
       },
@@ -2909,11 +3056,19 @@
           },
           {
             "cmd": "code --list-extensions",
-            "why": "Verify the extension ID was added to the isolated profile."
+            "why": "Verify the extension ID was added to the isolated profile.",
+            "expect": {
+              "text": "ms-dotnettools.csdevkit",
+              "hint": "Install the extension first."
+            }
           },
           {
             "cmd": "cat ~/.vscode/extensions/ms-dotnettools.csdevkit-1.0.0/package.json",
-            "why": "Inspect the virtual extension manifest the command created."
+            "why": "Inspect the virtual extension manifest the command created.",
+            "expect": {
+              "text": "publisher",
+              "hint": "Install the extension first."
+            }
           }
         ]
       },
@@ -2975,7 +3130,11 @@
           },
           {
             "cmd": "ls bin/Debug/net8.0",
-            "why": "Verify the task created the build artifact."
+            "why": "Verify the task created the build artifact.",
+            "expect": {
+              "text": "app.dll",
+              "hint": "Build it first with: npm run build"
+            }
           }
         ]
       },
@@ -3037,11 +3196,19 @@
           },
           {
             "cmd": "ls bin/Debug/net8.0",
-            "why": "Confirm the project produced its virtual executable artifact."
+            "why": "Confirm the project produced its virtual executable artifact.",
+            "expect": {
+              "text": "app.dll",
+              "hint": "Build it first with: npm run build"
+            }
           },
           {
             "cmd": "dotnet run",
-            "why": "Run the compiled program and inspect its output."
+            "why": "Run the compiled program and inspect its output.",
+            "expect": {
+              "text": "42",
+              "hint": "Build it first with: npm run build"
+            }
           }
         ]
       },
@@ -4667,7 +4834,11 @@
           },
           {
             "cmd": "ls",
-            "why": "List what is inside Documents. You have moved."
+            "why": "List what is inside Documents. You have moved.",
+            "expect": {
+              "text": "ideas.txt",
+              "hint": "Move into the folder first with: cd Documents"
+            }
           }
         ]
       },
@@ -4883,7 +5054,11 @@
           },
           {
             "cmd": "ls",
-            "why": "List the folder — your new scratch.txt is really there."
+            "why": "List the folder — your new scratch.txt is really there.",
+            "expect": {
+              "text": "scratch.txt",
+              "hint": "Create the file first with: touch scratch.txt"
+            }
           }
         ]
       },
@@ -4975,19 +5150,27 @@
         "steps": [
           {
             "cmd": "nano todo.txt",
-            "why": "Open todo.txt in nano. Add a line, then Ctrl+O Enter to save, Ctrl+X to exit."
+            "why": "Open todo.txt in nano. Add this line: [ ] label the wires. Then press Ctrl+O to save and Ctrl+X to exit."
           },
           {
             "cmd": "cat todo.txt",
-            "why": "Read it back — the line you added is genuinely saved in the file."
+            "why": "Read it back — the line you added is genuinely saved in the file.",
+            "expect": {
+              "text": "label the wires",
+              "hint": "Your new line is not in the file yet. Open nano todo.txt, add it, and save with Ctrl+O."
+            }
           },
           {
             "cmd": "nano groceries.txt",
-            "why": "Naming a new file opens an empty buffer. Type a few items, save, and exit."
+            "why": "Naming a new file opens an empty buffer. Type batteries, save with Ctrl+O, and exit with Ctrl+X."
           },
           {
             "cmd": "cat groceries.txt",
-            "why": "The file you created in nano now exists, with exactly what you typed."
+            "why": "The file you created in nano now exists, with exactly what you typed.",
+            "expect": {
+              "text": "batteries",
+              "hint": "The file is not saved yet. Open nano groceries.txt, type batteries, and save with Ctrl+O."
+            }
           }
         ]
       },
@@ -5087,7 +5270,11 @@
           },
           {
             "cmd": "cat out.txt",
-            "why": "Read the file — both lines are there, in order."
+            "why": "Read the file — both lines are there, in order.",
+            "expect": {
+              "text": "line two",
+              "hint": "Add the second line with >> so the first one is kept."
+            }
           },
           {
             "cmd": "ls > listing.txt",
@@ -5095,7 +5282,11 @@
           },
           {
             "cmd": "cat listing.txt",
-            "why": "Your folder listing is now saved text, one name per line."
+            "why": "Your folder listing is now saved text, one name per line.",
+            "expect": {
+              "text": "listing.txt",
+              "hint": "Save the list first with: ls > listing.txt"
+            }
           }
         ]
       },
@@ -5723,7 +5914,11 @@
           },
           {
             "cmd": "ls -l backup.sh",
-            "why": "Look again — the string is now -rwxr-xr-x. The x's appeared."
+            "why": "Look again — the string is now -rwxr-xr-x. The x's appeared.",
+            "expect": {
+              "text": "-rwxr-xr-x",
+              "hint": "Add the permission first with: chmod +x backup.sh"
+            }
           },
           {
             "cmd": "chmod 644 backup.sh",
@@ -5827,7 +6022,11 @@
           },
           {
             "cmd": "ls -l notes.txt",
-            "why": "Confirm the lock-down: the string is now -rw------- ."
+            "why": "Confirm the lock-down: the string is now -rw------- .",
+            "expect": {
+              "text": "-rw-------",
+              "hint": "Set the permission first with: chmod 600 notes.txt"
+            }
           },
           {
             "cmd": "sudo chmod 644 notes.txt",
@@ -5835,7 +6034,11 @@
           },
           {
             "cmd": "ls -l notes.txt",
-            "why": "Back to -rw-r--r-- : you commanded the change as the superuser."
+            "why": "Back to -rw-r--r-- : you commanded the change as the superuser.",
+            "expect": {
+              "text": "-rw-r--r--",
+              "hint": "Change it back first with: sudo chmod 644 notes.txt"
+            }
           }
         ]
       },
@@ -6020,7 +6223,11 @@
           },
           {
             "cmd": "hostname",
-            "why": "Proof you moved: this prints pi-node, not raspberrypi. You are running commands on the remote machine."
+            "why": "Proof you moved: this prints pi-node, not raspberrypi. You are running commands on the remote machine.",
+            "expect": {
+              "text": "pi-node",
+              "hint": "Connect to the other Pi first with: ssh pi@pi-node"
+            }
           },
           {
             "cmd": "pwd",
@@ -6079,11 +6286,19 @@
           },
           {
             "cmd": "ls",
-            "why": "List the remote home directory — different files from your own Pi, because this is a different machine."
+            "why": "List the remote home directory — different files from your own Pi, because this is a different machine.",
+            "expect": {
+              "text": "greenhouse",
+              "hint": "Connect to the other Pi first with: ssh pi@pi-node"
+            }
           },
           {
             "cmd": "cat greenhouse/readings.csv",
-            "why": "Read a sensor file that lives only on pi-node. cat works the same over SSH as it does locally."
+            "why": "Read a sensor file that lives only on pi-node. cat works the same over SSH as it does locally.",
+            "expect": {
+              "text": "temp,humidity",
+              "hint": "Connect to the other Pi first with: ssh pi@pi-node"
+            }
           },
           {
             "cmd": "exit",
@@ -6091,7 +6306,11 @@
           },
           {
             "cmd": "hostname",
-            "why": "Back to raspberrypi — the exit really brought you home."
+            "why": "Back to raspberrypi — the exit really brought you home.",
+            "expect": {
+              "text": "raspberrypi",
+              "hint": "You are still on the other Pi. Leave it with: exit"
+            }
           }
         ]
       },
@@ -6209,7 +6428,11 @@
           },
           {
             "cmd": "cat /etc/passwd | grep bob",
-            "why": "Verify it worked: grep pulls bob's new line out of the accounts file. He has his own uid and /home/bob."
+            "why": "Verify it worked: grep pulls bob's new line out of the accounts file. He has his own uid and /home/bob.",
+            "expect": {
+              "text": "bob:",
+              "hint": "Create the user first with: sudo adduser bob"
+            }
           },
           {
             "cmd": "sudo su - bob",
@@ -6217,7 +6440,11 @@
           },
           {
             "cmd": "whoami",
-            "why": "Confirm the switch — this now prints bob, not pi. You are acting as a different user."
+            "why": "Confirm the switch — this now prints bob, not pi. You are acting as a different user.",
+            "expect": {
+              "text": "bob",
+              "hint": "Switch to bob first with: sudo su - bob"
+            }
           },
           {
             "cmd": "exit",
@@ -6343,7 +6570,11 @@
           },
           {
             "cmd": "ls -lh backup.img",
-            "why": "Verify the backup: the image file is really there, about 100M in size — proof dd wrote it."
+            "why": "Verify the backup: the image file is really there, about 100M in size — proof dd wrote it.",
+            "expect": {
+              "text": "100M",
+              "hint": "Make the backup first with the dd command."
+            }
           }
         ]
       },
@@ -7976,7 +8207,10 @@
       "kind": "math",
       "math": {
         "theory": "To find the dot product of two vectors, multiply their matching components and add every product. The result is one number that measures how strongly the vectors point the same way.",
-        "problem": "Find the dot product of [2, 3, 4] and [5, 6, 7]: (2·5) + (3·6) + (4·7) = ____"
+        "problem": "Find the dot product of [2, 3, 4] and [5, 6, 7]: (2·5) + (3·6) + (4·7) = ____",
+        "expected": [
+          56
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8007,7 +8241,14 @@
       "kind": "math",
       "math": {
         "theory": "A geometric series adds terms that shrink by the same ratio each step. When each term is half the one before, the running total approaches a limit — here, 2.",
-        "problem": "Print the running total after each of the first 5 terms: ____, ____, ____, ____, ____"
+        "problem": "Print the running total after each of the first 5 terms: ____, ____, ____, ____, ____",
+        "expected": [
+          1,
+          1.5,
+          1.75,
+          1.875,
+          1.9375
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8039,7 +8280,15 @@
       "kind": "math",
       "math": {
         "theory": "Evaluating a function at many inputs produces points that outline its graph. For f(x) = x², outputs grow faster as x increases, forming a parabola.",
-        "problem": "Evaluate f(x) = x² for x = 0, 1, 2, 3, 4, 5: ____, ____, ____, ____, ____, ____"
+        "problem": "Evaluate f(x) = x² for x = 0, 1, 2, 3, 4, 5: ____, ____, ____, ____, ____, ____",
+        "expected": [
+          0,
+          1,
+          4,
+          9,
+          16,
+          25
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8069,7 +8318,10 @@
       "kind": "math",
       "math": {
         "theory": "The derivative is the slope of a function at a point. Approximate it with a tiny step h: (f(x+h) − f(x)) / h. As h shrinks, the estimate nears the exact slope.",
-        "problem": "Estimate the slope of f(x) = x² at x = 3 using h = 0.001, rounded to 3 decimals: ____"
+        "problem": "Estimate the slope of f(x) = x² at x = 3 using h = 0.001, rounded to 3 decimals: ____",
+        "expected": [
+          6.001
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8099,7 +8351,13 @@
       "kind": "math",
       "math": {
         "theory": "A Riemann sum approximates the area under a curve with rectangles. Each rectangle's area is its height f(x) times its width. Summing them estimates the integral.",
-        "problem": "With width-1 rectangles of height x² at x = 0, 1, 2, 3, print the running area total: ____, ____, ____, ____"
+        "problem": "With width-1 rectangles of height x² at x = 0, 1, 2, 3, print the running area total: ____, ____, ____, ____",
+        "expected": [
+          0,
+          1,
+          5,
+          14
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8130,7 +8388,11 @@
       "kind": "math",
       "math": {
         "theory": "The mean is the sum of the values divided by their count. The variance is the mean of the squared differences from the mean — larger when the data spreads wider.",
-        "problem": "For the data 4, 8, 6, 2, print the mean and then the variance: mean = ____, variance = ____"
+        "problem": "For the data 4, 8, 6, 2, print the mean and then the variance: mean = ____, variance = ____",
+        "expected": [
+          5,
+          5
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8162,7 +8424,10 @@
       "kind": "math",
       "math": {
         "theory": "A factorial n! multiplies every whole number from 1 to n. The number of ways to choose k items from n is n! / (k! · (n−k)!).",
-        "problem": "How many ways can you choose 2 items from 5? 5! / (2! · 3!) = ____"
+        "problem": "How many ways can you choose 2 items from 5? 5! / (2! · 3!) = ____",
+        "expected": [
+          10
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -8191,7 +8456,14 @@
       "kind": "math",
       "math": {
         "theory": "Many problems reduce to minimizing a function. Sampling f(x) across inputs reveals its lowest point — the vertex of this parabola is its minimum value.",
-        "problem": "Print f(x) = (x−3)² + 2 for x = 1, 2, 3, 4, 5: ____, ____, ____, ____, ____"
+        "problem": "Print f(x) = (x−3)² + 2 for x = 1, 2, 3, 4, 5: ____, ____, ____, ____, ____",
+        "expected": [
+          6,
+          3,
+          2,
+          3,
+          6
+        ]
       },
       "featuredComponent": "math",
       "circuit": {
@@ -9398,6 +9670,658 @@
       "output": {
         "initial": "Run your React app to see the preview.",
         "status": "Waiting for your JSX..."
+      }
+    },
+    {
+      "id": 1001,
+      "phase": "calculus_precalc",
+      "title": "Functions and Their Inverses",
+      "description": "A function turns an input into an output. Its inverse runs the process backwards and returns the number you started with.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "f(x) = 2x + 3 doubles a number and then adds 3. To undo it, reverse the steps: subtract 3, then divide by 2. So the inverse is (x − 3) / 2. Putting f(x) into the inverse always gives back x.",
+        "problem": "For f(x) = 2x + 3, find f(5). Then put that result into the inverse (x − 3) / 2: ____, ____",
+        "expected": [
+          13,
+          5
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def f(x):\n    return 2 * x + 3\n\n# Write the inverse, then print f(5) and the inverse of f(5).\n"
+      },
+      "hints": [
+        "def inverse(x):",
+        "    return (x - 3) / 2",
+        "print(f(5))",
+        "print(inverse(f(5)))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1002,
+      "phase": "calculus_precalc",
+      "title": "Find Where a Curve Crosses Zero",
+      "description": "The roots of a polynomial are the inputs that make it zero. The quadratic formula finds them for any parabola that crosses the axis.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "For ax² + bx + c = 0, the roots are (−b ± √(b² − 4ac)) / (2a). The part under the square root is called the discriminant. If it is positive there are two real roots, if it is zero there is one, and if it is negative there are none.",
+        "problem": "Find both roots of x² − 5x + 6, smaller one first: ____, ____",
+        "expected": [
+          2,
+          3
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\na = 1\nb = -5\nc = 6\n# Use the quadratic formula. Print the smaller root, then the larger one.\n"
+      },
+      "hints": [
+        "root = math.sqrt(b * b - 4 * a * c)",
+        "print((-b - root) / (2 * a))",
+        "print((-b + root) / (2 * a))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1003,
+      "phase": "calculus_precalc",
+      "title": "Growth and Logarithms",
+      "description": "Exponential growth multiplies by the same amount every step. A logarithm answers the reverse question: how many steps did it take?",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "If 100 cells double every hour, there are 100 · 2ᵗ cells after t hours. To find when they reach a target, divide by 100 and take the logarithm: t = log(target / 100) / log(2).",
+        "problem": "Start with 100 cells that double every hour. How many are there after 5 hours, and how many hours until there are 6400? ____, ____",
+        "expected": [
+          3200,
+          6
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nstart = 100\n# Print the count after 5 hours, then the hours needed to reach 6400.\n"
+      },
+      "hints": [
+        "print(start * 2 ** 5)",
+        "hours = math.log(6400 / start) / math.log(2)",
+        "print(round(hours, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1004,
+      "phase": "calculus_precalc",
+      "title": "Waves from a Circle",
+      "description": "As a point travels around a circle, its height rises and falls in a smooth wave. That height is the sine of the angle.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "On a circle of radius 1, sin(angle) is the height of the point. It starts at 0, peaks at 1 when the angle is 90°, and reaches −1 at 270°. Python measures angles in radians, so convert first with math.radians.",
+        "problem": "Find sin of 0°, 30°, 90°, 180° and 270°: ____, ____, ____, ____, ____",
+        "expected": [
+          0,
+          0.5,
+          1,
+          0,
+          -1
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nangles = [0, 30, 90, 180, 270]\n# Print the sine of each angle, rounded to 3 decimals.\n"
+      },
+      "hints": [
+        "for degrees in angles:",
+        "    height = math.sin(math.radians(degrees))",
+        "    print(round(height, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1005,
+      "phase": "calculus_precalc",
+      "title": "Sequences That Settle Down",
+      "description": "Some lists of numbers creep toward a value without ever reaching it. That value is a limit, the idea all of calculus is built on.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "In the sequence n / (n + 1), the top is always one less than the bottom. As n grows, that gap matters less and less, so the values get as close to 1 as you like. We say the limit is 1.",
+        "problem": "Find n / (n + 1) for n = 1, 4, 9 and 99: ____, ____, ____, ____",
+        "expected": [
+          0.5,
+          0.8,
+          0.9,
+          0.99
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print n / (n + 1) for n = 1, 4, 9 and 99.\n"
+      },
+      "hints": [
+        "for n in [1, 4, 9, 99]:",
+        "    print(n / (n + 1))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1006,
+      "phase": "calculus_precalc",
+      "title": "Distance and Midpoint",
+      "description": "Coordinates turn geometry into arithmetic. Two short formulas give the distance between two points and the point halfway between them.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The distance between two points is √((x₂ − x₁)² + (y₂ − y₁)²), which is the Pythagorean theorem. The midpoint averages the x values and averages the y values.",
+        "problem": "For (1, 2) and (4, 6), find the distance, then the midpoint's x and y: ____, ____, ____",
+        "expected": [
+          5,
+          2.5,
+          4
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nx1 = 1\ny1 = 2\nx2 = 4\ny2 = 6\n# Print the distance, then the midpoint's x and y.\n"
+      },
+      "hints": [
+        "distance = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)",
+        "print(distance)",
+        "print((x1 + x2) / 2, (y1 + y2) / 2)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1007,
+      "phase": "calculus_differential",
+      "title": "Get Closer: Limits",
+      "description": "A limit describes where a function is heading, even at a point where the function itself has no value.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "At x = 2, (x² − 4) / (x − 2) becomes 0 / 0, which has no value. But everywhere else it simplifies to x + 2, so as x gets close to 2 the result gets close to 4. The limit is 4.",
+        "problem": "Find (x² − 4) / (x − 2) at x = 1.9, 1.99, 2.01 and 2.1: ____, ____, ____, ____",
+        "expected": [
+          3.9,
+          3.99,
+          4.01,
+          4.1
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Approach x = 2 from both sides. Print each result rounded to 4 decimals.\n"
+      },
+      "hints": [
+        "for x in [1.9, 1.99, 2.01, 2.1]:",
+        "    value = (x * x - 4) / (x - 2)",
+        "    print(round(value, 4))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1008,
+      "phase": "calculus_differential",
+      "title": "The Derivative as a Limit",
+      "description": "Draw a line through two points on a curve, then slide the points together. The slope settles on one number: the derivative.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The slope between x and x + h is (f(x + h) − f(x)) / h. For f(x) = x² this works out to exactly 2x + h. As h shrinks to 0 the slope becomes 2x, so the derivative of x² is 2x.",
+        "problem": "For f(x) = x² at x = 3, find the slope using h = 1, 0.1 and 0.01: ____, ____, ____",
+        "expected": [
+          7,
+          6.1,
+          6.01
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def f(x):\n    return x * x\n\nx = 3\n# Print the slope for h = 1, 0.1 and 0.01, rounded to 4 decimals.\n"
+      },
+      "hints": [
+        "for h in [1, 0.1, 0.01]:",
+        "    slope = (f(x + h) - f(x)) / h",
+        "    print(round(slope, 4))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1009,
+      "phase": "calculus_differential",
+      "title": "The Power Rule",
+      "description": "You do not need a limit every time. The power rule gives the derivative of any power of x in one step.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The derivative of xⁿ is n · xⁿ⁻¹: bring the power down in front, then lower it by one. Take each term separately. For f(x) = x³ − 4x, the derivative is 3x² − 4.",
+        "problem": "For f(x) = x³ − 4x, find the derivative at x = 2 with the power rule. Then check it with a tiny step, rounded to 3 decimals: ____, ____",
+        "expected": [
+          8,
+          8
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def f(x):\n    return x ** 3 - 4 * x\n\nx = 2\nh = 0.001\n# Print the power rule answer, then a numerical check.\n"
+      },
+      "hints": [
+        "print(3 * x ** 2 - 4)",
+        "check = (f(x + h) - f(x - h)) / (2 * h)",
+        "print(round(check, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1010,
+      "phase": "calculus_differential",
+      "title": "The Chain Rule",
+      "description": "When one function sits inside another, multiply their rates of change. This rule is how neural networks learn.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "To differentiate (2x + 1)³, take the derivative of the outside, 3(2x + 1)², then multiply by the derivative of the inside, 2. The result is 6(2x + 1)².",
+        "problem": "For f(x) = (2x + 1)³, find the derivative at x = 1 with the chain rule. Then check it with a tiny step, rounded to 3 decimals: ____, ____",
+        "expected": [
+          54,
+          54
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def f(x):\n    return (2 * x + 1) ** 3\n\nx = 1\nh = 0.001\n# Print the chain rule answer, then a numerical check.\n"
+      },
+      "hints": [
+        "inside = 2 * x + 1",
+        "print(3 * inside ** 2 * 2)",
+        "check = (f(x + h) - f(x - h)) / (2 * h)",
+        "print(round(check, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1011,
+      "phase": "calculus_differential",
+      "title": "Find the Best Answer",
+      "description": "Optimization uses the derivative to find the largest or smallest result. The best point is where the slope is zero.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "With 40 meters of fence, a rectangle x wide is 20 − x long, so its area is x(20 − x) = 20x − x². The derivative is 20 − 2x. It equals zero at x = 10, where the area stops growing and starts to shrink.",
+        "problem": "Using 40 meters of fence, which whole-number width gives the largest rectangle, and what is its area? ____, ____",
+        "expected": [
+          10,
+          100
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "best_width = 0\nbest_area = 0\n# Test every width from 1 to 19. Print the best width, then its area.\n"
+      },
+      "hints": [
+        "for x in range(1, 20):",
+        "    area = x * (20 - x)",
+        "    if area > best_area:",
+        "        best_area = area",
+        "        best_width = x",
+        "print(best_width, best_area)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1012,
+      "phase": "calculus_differential",
+      "title": "Speed from Position",
+      "description": "Velocity is the derivative of position. Follow a ball thrown straight up and watch its velocity pass through zero at the top.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "If height is 20t − 5t² meters, velocity is its derivative: 20 − 10t meters per second. Positive means rising, negative means falling, and zero means the ball is at its highest point.",
+        "problem": "Find the velocity 20 − 10t at t = 0, 1, 2, 3 and 4 seconds: ____, ____, ____, ____, ____",
+        "expected": [
+          20,
+          10,
+          0,
+          -10,
+          -20
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Height is 20t - 5t^2. Print the velocity for t = 0 to 4.\n"
+      },
+      "hints": [
+        "for t in range(5):",
+        "    print(20 - 10 * t)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1013,
+      "phase": "calculus_integral",
+      "title": "Run the Derivative Backwards",
+      "description": "An antiderivative asks which function has this slope. There is a whole family of answers, and one known point picks out yours.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The derivative of x² is 2x, so an antiderivative of 2x is x² + C. The constant C can be any number because constants have zero slope. If F(0) = 5, then C must be 5.",
+        "problem": "F has slope 2x and F(0) = 5. Find F(1), F(2) and F(3): ____, ____, ____",
+        "expected": [
+          6,
+          9,
+          14
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "C = 5\n# F(x) = x*x + C. Print F(1), F(2) and F(3).\n"
+      },
+      "hints": [
+        "for x in range(1, 4):",
+        "    print(x * x + C)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1014,
+      "phase": "calculus_integral",
+      "title": "Measure Area with Rectangles",
+      "description": "A definite integral is the area under a curve. A few well-placed rectangles already come very close.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Split 0 to 4 into 4 strips of width 1. Use the curve's height at the middle of each strip, then add up the areas. The exact area under x² from 0 to 4 is 4³ / 3. Using more strips brings the sum closer to it.",
+        "problem": "Estimate the area under x² from 0 to 4 with 4 middle-height rectangles, then give the exact area 64 / 3 rounded to 3 decimals: ____, ____",
+        "expected": [
+          21,
+          21.333
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "strips = 4\nwidth = 4 / strips\narea = 0\n# Add each rectangle's area. Print the estimate, then the exact area.\n"
+      },
+      "hints": [
+        "for i in range(strips):",
+        "    middle = (i + 0.5) * width",
+        "    area = area + middle ** 2 * width",
+        "print(area)",
+        "print(round(64 / 3, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1015,
+      "phase": "calculus_integral",
+      "title": "The Fundamental Theorem",
+      "description": "Derivatives and integrals undo each other. That turns a long sum into one subtraction.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "If F is an antiderivative of f, the area under f from a to b is F(b) − F(a). For f(x) = 2x, F(x) = x². From 1 to 3 the area is 9 − 1. Adding up hundreds of thin rectangles gives the same answer the slow way.",
+        "problem": "Find the area under 2x from 1 to 3 using F(3) − F(1). Then check it by adding 200 thin rectangles, rounded to 3 decimals: ____, ____",
+        "expected": [
+          8,
+          8
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "def F(x):\n    return x * x\n\nwidth = 0.01\ntotal = 0\n# Print F(3) - F(1), then add 200 rectangles from x = 1 to 3.\n"
+      },
+      "hints": [
+        "print(F(3) - F(1))",
+        "for i in range(200):",
+        "    x = 1 + (i + 0.5) * width",
+        "    total = total + 2 * x * width",
+        "print(round(total, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1016,
+      "phase": "calculus_integral",
+      "title": "Integrate by Substitution",
+      "description": "Substitution is the chain rule in reverse. Rename the inside of a function and a hard integral turns into an easy one.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "To integrate 2x(x² + 1)² from 0 to 1, let u = x² + 1. Its derivative is 2x, so the integral becomes u² with u running from 1 to 2. The answer is 2³/3 − 1³/3 = 7/3.",
+        "problem": "Find the integral of 2x(x² + 1)² from 0 to 1 by substitution. Then check it with 1000 rectangles. Round both to 3 decimals: ____, ____",
+        "expected": [
+          2.333,
+          2.333
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "n = 1000\nwidth = 1 / n\ntotal = 0\n# Print the substitution answer, then the numerical check.\n"
+      },
+      "hints": [
+        "print(round(2 ** 3 / 3 - 1 ** 3 / 3, 3))",
+        "for i in range(n):",
+        "    x = (i + 0.5) * width",
+        "    total = total + 2 * x * (x ** 2 + 1) ** 2 * width",
+        "print(round(total, 3))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1017,
+      "phase": "calculus_integral",
+      "title": "Area Between Two Curves",
+      "description": "To find the space trapped between two curves, integrate the top one minus the bottom one.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Between x = 0 and x = 1, the line y = x is above the curve y = x². The gap at each point is x − x². Its antiderivative is x²/2 − x³/3, so the area is 1/2 − 1/3 = 1/6.",
+        "problem": "Find the area between y = x and y = x² from 0 to 1, rounded to 4 decimals: ____",
+        "expected": [
+          0.1667
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "n = 1000\nwidth = 1 / n\narea = 0\n# Add up (top - bottom) * width for each strip, then print the area.\n"
+      },
+      "hints": [
+        "for i in range(n):",
+        "    x = (i + 0.5) * width",
+        "    area = area + (x - x ** 2) * width",
+        "print(round(area, 4))"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 1018,
+      "phase": "calculus_integral",
+      "title": "Predict the Future with a Rate",
+      "description": "A differential equation tells you how fast something changes. Step forward a little at a time and the future appears.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; calculus activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Suppose a population grows at half its own size each year: rate = 0.5 · y. Euler's method adds one step of growth at a time: new y = y + rate · step. Smaller steps are more accurate. The exact value after 3 years is about 448, so one-year steps come out too low.",
+        "problem": "Start with y = 100 and rate 0.5 · y. Take three one-year steps and find y after each: ____, ____, ____",
+        "expected": [
+          150,
+          225,
+          337.5
+        ]
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "y = 100\nstep = 1\n# Take three Euler steps, printing y after each one.\n"
+      },
+      "hints": [
+        "for year in range(3):",
+        "    y = y + 0.5 * y * step",
+        "    print(y)"
+      ],
+      "output": {
+        "initial": "Run your calculus program to see the result.",
+        "status": "Waiting for your Python..."
       }
     }
   ]

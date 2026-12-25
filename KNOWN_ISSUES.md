@@ -27,8 +27,9 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 - **Found:** 2026-11-21. **Rechecked:** 2026-12-24: 0 ratings, 0 comments.
 - **Likely factor:** The prompt that asks for a rating was held up by issue 1
   until 2026-12-24.
-- **Not yet proven:** A real submission has not been tested through to the
-  database, so a fault in saving feedback has not been ruled out.
+- **Saving is not the cause.** On 2026-12-24 a rating sent through the real form
+  was saved correctly by the real Worker code in a throwaway local database.
+  Tested as a guest only, not while signed in.
 
 ### 3. Wrangler sign-in is not visible to the assistant's terminal
 
@@ -42,7 +43,22 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 - `GET /api/feedback/export` returns 404 until `ADMIN_USERNAME` is set on the
   Worker. This is by design.
 
+### 5. The code editor is small on short laptop screens
+
+- **Found:** 2026-12-24. At 1366?768 the editor in a Calculus lesson is only about
+  97px tall, roughly five lines. It works, but it is cramped.
+
 ## Resolved
+
+- **Lesson 103 could not be finished properly.** Its folder was empty, so the
+  first commit failed and `git log` ended in an error. It now has a file.
+- **Lesson 119 never fixed its bug.** It now has the learner correct the total.
+- **Terminal steps passed when a command was only typed.** Key steps now check the
+  real output (`frontend/scripts/add-terminal-evidence.cjs`).
+- **Any program could pass a University math lesson.** Printing 5 and predicting 5
+  was enough. The program's output must now be the right answer.
+- **The code editor vanished on phones held sideways.** Landscape phones now get
+  the mobile layout.
 
 - **Practice terminal: Git was partly simulated.** `git status` ignored edits to
   committed files, commit IDs were invented, and `diff`, `branch` and `merge`
