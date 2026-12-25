@@ -687,10 +687,6 @@
         "Earth and space systems",
         "Experimental design",
         "Data-based models"
-      ],
-      "status": "coming-soon",
-      "prerequisites": [
-        "science_3_5"
       ]
     },
     {
@@ -706,7 +702,6 @@
         "Scientific investigation",
         "Quantitative modeling"
       ],
-      "status": "coming-soon",
       "prerequisites": [
         "science_6_8"
       ]
@@ -12006,6 +12001,1881 @@
       "output": {
         "initial": "Run your React app to see the preview.",
         "status": "Waiting for your JSX..."
+      }
+    },
+    {
+      "id": 841,
+      "phase": "science_6_8",
+      "title": "Does Plant Food Really Work?",
+      "description": "Someone says their plant food makes plants grow taller. Don't just believe it. Test it fairly, and let the numbers decide.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Grow two groups of the same plant. Treat them exactly alike except for one thing: the plant food. The group without it is called the control. Then compare the average height of each group: add the heights and divide by how many there are.",
+        "problem": "Plants with food grew 14, 16 and 15 cm. Plants without grew 10, 11 and 12 cm. What is each average? ____, ____",
+        "expected": [
+          15,
+          11
+        ],
+        "concept": {
+          "why": "Plants differ, so one tall plant proves nothing. Averaging several evens out the lucky and unlucky ones. Because plant food is the only difference between the groups, it is the best explanation for the gap. If you had also given one group more sunlight, you could not tell which one helped.",
+          "use": "New medicines are tested this way: one group gets the medicine, another does not, and doctors compare them.",
+          "lines": [
+            "Add the three heights with plant food, divide by 3, and print the average.",
+            "Do the same for the plants without it."
+          ],
+          "learned": "The plants with food averaged 15 cm and the others 11 cm, so they grew 4 cm taller. Three plants in each group is a small test, though. A scientist would repeat it with many more before being sure.",
+          "example": {
+            "ask": "Three toy cars go 60, 62 and 64 cm on wood, and 30, 33 and 36 cm on carpet. Which floor is faster?",
+            "steps": [
+              "Wood: 60 + 62 + 64 = 186, and 186 ÷ 3 = 62 cm.",
+              "Carpet: 30 + 33 + 36 = 99, and 99 ÷ 3 = 33 cm.",
+              "The same cars were used on both floors, so the floor made the difference. Wood is faster."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/1-1-the-science-of-biology"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Scientific_control"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "with_food = [14, 16, 15]\nwithout_food = [10, 11, 12]\n# Print the average height with plant food, then without it.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(sum(with_food) / 3)",
+        "print(sum(without_food) / 3)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 842,
+      "phase": "science_6_8",
+      "title": "Will It Float?",
+      "description": "A huge log floats and a tiny pebble sinks. It isn't about how heavy something is. It's about how much is packed into its space.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Density is mass divided by volume: how many grams fit in each cubic centimeter. Fresh water has a density of about 1. Anything less dense than that floats in it, and anything more dense sinks.",
+        "problem": "A wood block is 60 grams and 100 cubic cm. A rock is 270 grams and 100 cubic cm. Find each density: ____, ____",
+        "expected": [
+          0.6,
+          2.7
+        ],
+        "concept": {
+          "why": "An object in water pushes some water out of its way, and the water pushes back up. If the object weighs less than the water it would push aside, the water wins and it floats. Comparing densities is a quick way to compare those weights.",
+          "use": "Steel ships float because they are mostly full of air, which makes their overall density less than water's. Submarines sink and rise by swapping air for water.",
+          "lines": [
+            "Divide the wood's grams by its volume and print the density.",
+            "Do the same for the rock."
+          ],
+          "learned": "Wood is 0.6, less than 1, so it floats. Rock is 2.7, so it sinks. Both blocks are the same size, so the rock simply has more packed into it.",
+          "example": {
+            "ask": "An ice cube is 9.2 grams and 10 cubic cm. Will it float in water?",
+            "steps": [
+              "Divide mass by volume: 9.2 ÷ 10 = 0.92.",
+              "That is less than 1, so it floats. It is only a little less, which is why most of an iceberg is under water."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/1-4-measurements"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Density"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the density of the wood, then the rock: grams divided by cubic cm.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(60 / 100)",
+        "print(270 / 100)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 843,
+      "phase": "science_6_8",
+      "title": "How Big Is That Cell?",
+      "description": "A microscope makes a cell look big, but how big is it really? Undo the magnification to find out.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Magnification tells you how many times bigger the picture is than the real thing. Divide the size in the picture by the magnification. One millimeter is 1000 micrometers, the unit scientists use for cells.",
+        "problem": "At 400 times magnification, a cell looks 20 mm wide. What is its real width in millimeters, and in micrometers? ____, ____",
+        "expected": [
+          0.05,
+          50
+        ],
+        "concept": {
+          "why": "The microscope multiplied every length by 400, so dividing by 400 undoes it. Micrometers are handy because cells are so small: 50 is easier to read and compare than 0.05.",
+          "use": "Doctors measure blood cells this way, and scientists use it to tell one kind of microbe from another.",
+          "lines": [
+            "Divide by the magnification to get the real width.",
+            "Show it in millimeters.",
+            "Multiply by 1000 to change it to micrometers."
+          ],
+          "learned": "The cell is 0.05 mm wide, or 50 micrometers. You could line up 20 of them across a single millimeter.",
+          "example": {
+            "ask": "At 100 times magnification, a hair looks 7 mm wide. How wide is it really?",
+            "steps": [
+              "Divide by the magnification: 7 ÷ 100 = 0.07 mm.",
+              "Change it to micrometers: 0.07 × 1000 = 70 micrometers."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Magnification"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the real width in millimeters, then in micrometers.\n# Type your code here:\n"
+      },
+      "hints": [
+        "width = 20 / 400",
+        "print(width)",
+        "print(width * 1000)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 844,
+      "phase": "science_6_8",
+      "title": "One Cell Becomes Many",
+      "description": "Bacteria don't have babies. They split in two. Then both of those split, and very soon there is a crowd.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Every time the cells divide, the number doubles. Some bacteria can do this about every 20 minutes when they are warm and have plenty of food, so in one hour they can double 3 times.",
+        "problem": "Start with 1 cell. How many are there after 1, 2, 3, 4, 5 and 6 doublings? ____, ____, ____, ____, ____, ____",
+        "expected": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "concept": {
+          "why": "Each step adds as many cells as there already are. So the bigger the crowd, the faster it grows. That is why the graph starts almost flat and then shoots up.",
+          "use": "This is why food left out in a warm kitchen can make you ill, and why a fridge helps: cold slows the doubling down.",
+          "lines": [
+            "Repeat 6 times.",
+            "Make the number of cells twice as big.",
+            "Print it. Each number becomes a dot on the graph."
+          ],
+          "learned": "Six doublings took 1 cell to 64. That is only 2 hours at 20 minutes each. After 20 doublings there would be 1,048,576, more than a million. In real life they run out of food or space and slow down.",
+          "example": {
+            "ask": "Start with 5 cells. How many are there after 3 doublings?",
+            "steps": [
+              "First: 5 × 2 = 10.",
+              "Second: 10 × 2 = 20.",
+              "Third: 20 × 2 = 40 cells."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Bacterial_growth"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "cells = 1\n# Double the cells 6 times, and print the number each time.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for doubling in range(6):",
+        "    cells = cells * 2",
+        "    print(cells)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 845,
+      "phase": "science_6_8",
+      "title": "What Color Will the Flowers Be?",
+      "description": "Two violet pea plants can have a white-flowered baby plant. Genes explain how, and you can count the chances.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Each parent carries two copies of the flower gene and passes on one. V makes violet and wins over v, which makes white. So a plant is white only if it gets v from both parents. A Punnett square lists all 4 ways the copies can combine.",
+        "problem": "Both parents are Vv. Out of the 4 combinations, how many give white flowers, and how many give violet? ____, ____",
+        "expected": [
+          1,
+          3
+        ],
+        "concept": {
+          "why": "Which copy gets passed on is down to chance, like flipping a coin. Two parents are two coins, so there are 2 × 2 = 4 equally likely results: VV, Vv, vV and vv. Three of them contain at least one V.",
+          "use": "Farmers use it to breed plants, and doctors use it to explain the chance of passing on a genetic condition.",
+          "lines": [
+            "Try both genes the first parent could pass on.",
+            "For each of those, try both genes the second parent could pass on.",
+            "Join the two letters and check for white. == asks \"are these the same?\"",
+            "Count one more white.",
+            "Show how many of the 4 are white.",
+            "The rest are violet."
+          ],
+          "learned": "1 in 4 is white and 3 in 4 are violet. Gregor Mendel found this pattern by counting thousands of pea plants. These are chances, not promises: four baby plants could all turn out violet.",
+          "example": {
+            "ask": "One parent is Vv and the other is vv. What are the chances?",
+            "steps": [
+              "The first can give V or v. The second can only give v.",
+              "The four combinations are Vv, Vv, vv and vv.",
+              "Two of the 4 are white: 2 ÷ 4 = 0.5, so half are white."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Punnett_square"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "white = 0\n# Try every pair of genes and count the white ones. Then print white and violet.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for mom in [\"V\", \"v\"]:",
+        "    for dad in [\"V\", \"v\"]:",
+        "        if mom + dad == \"vv\":",
+        "            white = white + 1",
+        "print(white)",
+        "print(4 - white)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 846,
+      "phase": "science_6_8",
+      "title": "Nothing Gets Lost",
+      "description": "When things burn or mix, they can look as if they vanish. Weigh everything, including the gases, and you find it all still there.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "In a chemical change, atoms are rearranged but none are made or destroyed. So the mass of everything you start with equals the mass of everything you end with. This is called conservation of mass.",
+        "problem": "4 g of hydrogen joins with 32 g of oxygen to make water. How many grams of water? Then: 12 g of carbon burns and makes 44 g of carbon dioxide. How many grams of oxygen did it use? ____, ____",
+        "expected": [
+          36,
+          32
+        ],
+        "concept": {
+          "why": "Think of toy bricks. You can take a car apart and build a house, and the pile still weighs the same. Atoms work the same way. When a log burns, most of it leaves as gases you cannot see, and that is why only light ash is left.",
+          "use": "Factories use it to work out how much of each chemical to buy, and it helps scientists track carbon in the air.",
+          "lines": [
+            "Add the two starting masses to get the mass of water.",
+            "Take the carbon away from the carbon dioxide. What is left must be oxygen from the air."
+          ],
+          "learned": "You get 36 g of water, and the carbon used 32 g of oxygen. The carbon dioxide weighs more than the carbon did, because oxygen from the air was added to it.",
+          "example": {
+            "ask": "Iron weighing 56 g rusts and becomes 80 g of rust. Where did the extra mass come from?",
+            "steps": [
+              "Find the difference: 80 − 56 = 24 g.",
+              "It is oxygen from the air that joined with the iron."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Conservation_of_mass"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the grams of water, then the grams of oxygen the carbon used.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(4 + 32)",
+        "print(44 - 12)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 847,
+      "phase": "science_6_8",
+      "title": "Two Ways to Say How Hot",
+      "description": "It can be 100 degrees outside or 100 degrees in a kettle, and those are very different. One is Fahrenheit and the other is Celsius.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Water freezes at 0°C and boils at 100°C. In Fahrenheit that is 32°F and 212°F. To change Celsius to Fahrenheit, multiply by 9, divide by 5, then add 32.",
+        "problem": "Change 0°C, 37°C and 100°C to Fahrenheit: ____, ____, ____",
+        "expected": [
+          32,
+          98.6,
+          212
+        ],
+        "concept": {
+          "why": "Freezing to boiling is 100 steps in Celsius and 180 steps in Fahrenheit. 180 ÷ 100 is 1.8, which is 9/5, so each Celsius step is worth 1.8 Fahrenheit steps. You add 32 because Fahrenheit already reads 32 when Celsius reads 0.",
+          "use": "Most countries and all scientists use Celsius, while weather reports in the United States use Fahrenheit. Recipes and thermometers may need changing.",
+          "lines": [
+            "Go through the three temperatures.",
+            "Multiply by 9, divide by 5, add 32, and print it."
+          ],
+          "learned": "0°C is 32°F, a normal body temperature of about 37°C is 98.6°F, and 100°C is 212°F.",
+          "example": {
+            "ask": "Change 20°C, a comfortable room, to Fahrenheit.",
+            "steps": [
+              "Multiply by 9 and divide by 5: 20 × 9 ÷ 5 = 36.",
+              "Add 32: 36 + 32 = 68. It is 68°F."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/11-1-temperature-and-thermal-energy"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fahrenheit"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print 0, 37 and 100 degrees Celsius in Fahrenheit.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for celsius in [0, 37, 100]:",
+        "    print(celsius * 9 / 5 + 32)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 848,
+      "phase": "science_6_8",
+      "title": "How Fast Did You Go?",
+      "description": "You run one lap of a track. A stopwatch and a little division tell you your speed, and you can compare it with a car's.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Speed is distance divided by time. Meters divided by seconds gives meters per second. To change that to kilometers per hour, multiply by 3.6.",
+        "problem": "You run 400 meters in 80 seconds. What is your speed in meters per second, and in kilometers per hour? ____, ____",
+        "expected": [
+          5,
+          18
+        ],
+        "concept": {
+          "why": "Dividing shares the distance out over every second, so you see how far you went in each one. Why 3.6? An hour has 3600 seconds and a kilometer has 1000 meters, and 3600 ÷ 1000 is 3.6.",
+          "use": "Phones and watches do this for runners, and a speed camera does it with two marks on the road and a clock.",
+          "lines": [
+            "Divide the distance by the time.",
+            "Show the speed in meters per second.",
+            "Multiply by 3.6 to change it to kilometers per hour."
+          ],
+          "learned": "You ran 5 meters every second, or 18 km/h. This is your average speed. You were probably faster at the start and slower near the end.",
+          "example": {
+            "ask": "A bike goes 150 meters in 20 seconds. How fast is it?",
+            "steps": [
+              "Divide: 150 ÷ 20 = 7.5 meters per second.",
+              "Change it: 7.5 × 3.6 = 27 km/h."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/2-2-speed-and-velocity"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Speed"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print your speed in meters per second, then in kilometers per hour.\n# Type your code here:\n"
+      },
+      "hints": [
+        "speed = 400 / 80",
+        "print(speed)",
+        "print(speed * 3.6)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 849,
+      "phase": "science_6_8",
+      "title": "Push a Heavy Cart",
+      "description": "The same push that sends an empty cart flying barely moves a full one. Newton found the exact rule.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Acceleration means how quickly something speeds up. It is the force divided by the mass. Force is measured in newtons (N) and mass in kilograms. An answer of 2 means it gets 2 meters per second faster every second.",
+        "problem": "You push with 20 N. How quickly does a 10 kg cart speed up, and how quickly does a 40 kg cart? ____, ____",
+        "expected": [
+          2,
+          0.5
+        ],
+        "concept": {
+          "why": "Mass is how much something resists a change in its motion. With more mass, the same push is spread over more stuff, so each kilogram gets less of it. Push twice as hard and it speeds up twice as quickly.",
+          "use": "It explains why loaded trucks need powerful engines and long distances to stop, and why race cars are built to be light.",
+          "lines": [
+            "Try the empty cart, then the full one.",
+            "Divide the force by the mass and print the acceleration."
+          ],
+          "learned": "The full cart has 4 times the mass, so it speeds up only a quarter as quickly: 0.5 instead of 2. Real carts also have friction pushing back, which slows them a little more.",
+          "example": {
+            "ask": "A 5 kg box is pushed with 30 N. How quickly does it speed up?",
+            "steps": [
+              "Divide force by mass: 30 ÷ 5 = 6.",
+              "It gets 6 meters per second faster every second."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the acceleration of the 10 kg cart, then the 40 kg cart.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for mass in [10, 40]:",
+        "    print(20 / mass)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 850,
+      "phase": "science_6_8",
+      "title": "Lift a Rock with One Hand",
+      "description": "You can't lift a 600-newton rock on your own, but a long board can help you do it. That's a lever.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A lever turns around a point called the fulcrum. It balances when force × distance is the same on both sides. The rock's side is 600 × 0.5 = 300, so your side must be 300 too: your force = 300 ÷ your distance.",
+        "problem": "A 600 N rock sits 0.5 meters from the fulcrum. How many newtons must you push with at 1, 2 and 3 meters? ____, ____, ____",
+        "expected": [
+          300,
+          150,
+          100
+        ],
+        "concept": {
+          "why": "You don't get something for nothing. At 2 meters your push is 4 times smaller than the rock's weight, but your end has to move 4 times as far. You trade distance for strength.",
+          "use": "Seesaws, scissors, bottle openers and wheelbarrows are all levers.",
+          "lines": [
+            "Try standing 1, 2 and 3 meters away.",
+            "Work out the rock's side, share it over your distance, and print your push."
+          ],
+          "learned": "Standing 3 meters away, 100 N lifts a 600 N rock. That is about the weight of a 10 kg bag. The farther you stand from the fulcrum, the easier it gets.",
+          "example": {
+            "ask": "A 400 N friend sits 1 meter from the middle of a seesaw. Where must you sit if you weigh 200 N?",
+            "steps": [
+              "Your friend's side: 400 × 1 = 400.",
+              "Your side must match: 400 ÷ 200 = 2 meters from the middle."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/9-3-simple-machines"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lever"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the push you need 1, 2 and 3 meters from the fulcrum.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for distance in [1, 2, 3]:",
+        "    print(600 * 0.5 / distance)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 851,
+      "phase": "science_6_8",
+      "title": "Why Are There So Few Hawks?",
+      "description": "A field can hold thousands of grasshoppers but only a hawk or two. Follow the energy up the food chain to see why.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "When one animal eats another, only about 10% of the energy gets passed on. The rest was used for moving, staying warm and staying alive. So at each step up, divide the energy by 10.",
+        "problem": "Grass holds 10,000 units of energy. How much reaches the grasshoppers, the frogs, the snakes and the hawks? ____, ____, ____, ____",
+        "expected": [
+          1000,
+          100,
+          10,
+          1
+        ],
+        "concept": {
+          "why": "Living things burn most of what they eat, just as you do. Only the energy stored in an animal's body can be eaten by the next one. After a few steps there is so little left that hardly any animals can live at the top.",
+          "use": "It explains why it takes much more land to raise meat than to grow plants, and why a big hunter needs a huge area to live in.",
+          "lines": [
+            "Go up the food chain, one animal at a time.",
+            "Only about one tenth is passed on.",
+            "Print the energy that reaches this animal."
+          ],
+          "learned": "Of 10,000 units in the grass, only 1 reaches the hawks. 10% is an average. Real food chains vary, but the drop at every step is always there.",
+          "example": {
+            "ask": "Tiny ocean plants hold 50,000 units. Small fish eat them, and seals eat the fish. How much reaches the seals?",
+            "steps": [
+              "Fish: 50000 ÷ 10 = 5000.",
+              "Seals: 5000 ÷ 10 = 500 units."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Trophic_level"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "energy = 10000\n# Follow the energy up the food chain, and print what reaches each animal.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for animal in [\"grasshopper\", \"frog\", \"snake\", \"hawk\"]:",
+        "    energy = energy / 10",
+        "    print(energy)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 852,
+      "phase": "science_6_8",
+      "title": "How Far Away Is the Lightning?",
+      "description": "You see a flash, then you hear the thunder. Count the seconds between them and you know how far away the storm is.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Light reaches you almost at once, but sound travels only about 343 meters each second. So the distance to the lightning is 343 × the seconds you counted.",
+        "problem": "How many meters away is the lightning if you count 3, 6 and 9 seconds? ____, ____, ____",
+        "expected": [
+          1029,
+          2058,
+          3087
+        ],
+        "concept": {
+          "why": "The flash and the thunder happen at the same moment. Light is nearly a million times faster than sound, so the whole wait is the sound catching up. A longer wait means a longer trip.",
+          "use": "Ships use the same idea with echoes to measure how deep the sea is, and bats use it to find insects in the dark.",
+          "lines": [
+            "Try counting 3, 6 and 9 seconds.",
+            "Multiply by the speed of sound and print the distance in meters."
+          ],
+          "learned": "Every 3 seconds is about 1 kilometer (every 5 seconds is about 1 mile). Stay safe: if you can hear thunder at all, you are close enough to be struck, so go indoors.",
+          "example": {
+            "ask": "You count 5 seconds. How far away is it?",
+            "steps": [
+              "Multiply: 343 × 5 = 1715 meters.",
+              "In kilometers that is 1715 ÷ 1000 = 1.715, a little over one mile."
+            ]
+          },
+          "sources": [
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+            },
+            {
+              "name": "National Weather Service",
+              "url": "https://www.weather.gov/safety/lightning-science-thunder"
+            },
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the distance to the lightning for 3, 6 and 9 seconds.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for seconds in [3, 6, 9]:",
+        "    print(343 * seconds)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 853,
+      "phase": "science_6_8",
+      "title": "Continents on the Move",
+      "description": "The ground under you is drifting. North America and Europe move apart by about 2.5 centimeters a year. That's tiny, until you wait long enough.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Distance is speed × time. The plates that carry the continents move about 2.5 cm a year in the middle of the Atlantic. There are 100 cm in a meter and 100,000 cm in a kilometer.",
+        "problem": "How many meters do they move apart in 100 years, and how many kilometers in 10 million years? ____, ____",
+        "expected": [
+          2.5,
+          250
+        ],
+        "concept": {
+          "why": "Hot rock deep in the Earth moves very slowly and the plates ride along with it. Where plates pull apart, melted rock rises and hardens into new sea floor. A small movement repeated for millions of years becomes a whole ocean.",
+          "use": "Knowing how plates move helps scientists find where earthquakes and volcanoes are likely, and GPS can now measure the drift directly.",
+          "lines": [
+            "Centimeters in 100 years, divided by 100 to make meters.",
+            "Centimeters in 10 million years, divided by 100,000 to make kilometers."
+          ],
+          "learned": "In a whole century they move just 2.5 meters. In 10 million years it is 250 kilometers. The Atlantic Ocean opened up this way.",
+          "example": {
+            "ask": "A faster plate moves 10 cm a year. How far does it go in 1 million years?",
+            "steps": [
+              "Multiply: 10 × 1000000 = 10000000 cm.",
+              "Change it to kilometers: 10000000 ÷ 100000 = 100 km."
+            ]
+          },
+          "sources": [
+            {
+              "name": "U.S. Geological Survey",
+              "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "cm_per_year = 2.5\n# Print the meters in 100 years, then the kilometers in 10,000,000 years.\n# Type your code here:\n"
+      },
+      "hints": [
+        "print(cm_per_year * 100 / 100)",
+        "print(cm_per_year * 10000000 / 100000)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 854,
+      "phase": "science_6_8",
+      "title": "Sunlight Is Old News",
+      "description": "Light is the fastest thing there is, but the Sun is very far away. The sunlight on your face left the Sun a while ago.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Time is distance divided by speed. The Sun is about 150,000,000 km away, and light travels about 300,000 km every second. Divide seconds by 60 to get minutes.",
+        "problem": "How many seconds does sunlight take to reach Earth, and how many minutes is that, to 1 decimal place? ____, ____",
+        "expected": [
+          500,
+          8.3
+        ],
+        "concept": {
+          "why": "Dividing asks how many 300,000 km jumps fit into the distance. Each jump takes one second. Light always travels at the same speed through empty space, so astronomers use its travel time as a ruler.",
+          "use": "Radio signals travel at the speed of light too. That is why nobody can steer a Mars rover live: each command takes minutes to arrive.",
+          "lines": [
+            "Divide the distance by the speed to get the time.",
+            "Show it in seconds.",
+            "Divide by 60 for minutes, and round to 1 decimal place."
+          ],
+          "learned": "Sunlight is about 500 seconds old, or 8.3 minutes. If the Sun went dark this second, you would not know for over 8 minutes. Never look straight at the Sun, though. It can damage your eyes.",
+          "example": {
+            "ask": "The Moon is about 384,000 km away. How long does its light take to reach you?",
+            "steps": [
+              "Divide by the speed of light: 384000 ÷ 300000 = 1.28 seconds.",
+              "So you always see the Moon as it was a little over a second ago."
+            ]
+          },
+          "sources": [
+            {
+              "name": "NASA",
+              "url": "https://science.nasa.gov/sun/facts/"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Astronomical_unit"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "distance = 150000000\nspeed = 300000\n# Print the travel time in seconds, then in minutes.\n# Type your code here:\n"
+      },
+      "hints": [
+        "seconds = distance / speed",
+        "print(seconds)",
+        "print(round(seconds / 60, 1))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 861,
+      "phase": "science_9_12",
+      "title": "Why Cells Stay Small",
+      "description": "An elephant doesn't have bigger cells than a mouse. It has more of them. There is a good reason why cells can't just keep growing.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A cell takes in food and oxygen through its surface, but its whole volume needs feeding. For a cube, the surface is 6 × side² and the volume is side³. Divide them to see how much surface serves each unit of volume.",
+        "problem": "Find surface ÷ volume for cubes with sides of 1, 2 and 4: ____, ____, ____",
+        "expected": [
+          6,
+          3,
+          1.5
+        ],
+        "concept": {
+          "why": "Double the side and the surface grows 4 times, but the volume grows 8 times. The inside gets hungry faster than the surface can feed it. Splitting into two smaller cells creates more surface for the same volume.",
+          "use": "It explains why your lungs and gut are full of folds, why small animals lose heat quickly, and why crushed ice melts faster than a block.",
+          "lines": [
+            "Try three sizes of cube.",
+            "A cube has 6 faces, and each one is side × side.",
+            "The space inside is side × side × side.",
+            "Print how much surface there is for each unit of volume."
+          ],
+          "learned": "Each time the side doubled, the surface for each unit of volume was cut in half: 6, then 3, then 1.5. A cell that grew too big would starve in the middle.",
+          "example": {
+            "ask": "Find surface ÷ volume for a cube with a side of 3.",
+            "steps": [
+              "Surface: 6 × 3 × 3 = 54.",
+              "Volume: 3 × 3 × 3 = 27.",
+              "Divide: 54 ÷ 27 = 2."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Surface-area-to-volume_ratio"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print surface divided by volume for cubes with sides of 1, 2 and 4.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for side in [1, 2, 4]:",
+        "    surface = 6 * side ** 2",
+        "    volume = side ** 3",
+        "    print(surface / volume)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 862,
+      "phase": "science_9_12",
+      "title": "Crack the DNA Code",
+      "description": "DNA has only 4 letters, but it has to spell out 20 different building blocks for proteins. How long must each word be?",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The letters are A, T, G and C. With 1 letter you can write 4 words. Each extra letter multiplies the choices by 4, so words of n letters give 4ⁿ possibilities. You need at least 20.",
+        "problem": "How many different words can you write with 1, 2 and 3 letters? ____, ____, ____",
+        "expected": [
+          4,
+          16,
+          64
+        ],
+        "concept": {
+          "why": "For the first letter there are 4 choices. For each of those, there are 4 choices for the second, which makes 4 × 4. Two letters only give 16 words, which is too few for 20 building blocks, so nature had to use three.",
+          "use": "Reading these three-letter words lets scientists find the changes that cause some diseases, and design treatments for them.",
+          "lines": [
+            "Try words that are 1, 2 and 3 letters long.",
+            "Multiply 4 by itself that many times and print it. ** means \"to the power of\"."
+          ],
+          "learned": "Three letters give 64 words for only 20 building blocks. So most building blocks have more than one word, and 3 of the 64 mean \"stop here\". The spare words mean that some copying mistakes do no harm.",
+          "example": {
+            "ask": "An alien code uses 3 letters and needs 25 different words. How long must each word be?",
+            "steps": [
+              "Two letters: 3 × 3 = 9 words. Too few.",
+              "Three letters: 3 × 3 × 3 = 27 words. That is enough, so each word needs 3 letters."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Genetic_code"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the number of possible words with 1, 2 and 3 letters.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for letters in [1, 2, 3]:",
+        "    print(4 ** letters)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 863,
+      "phase": "science_9_12",
+      "title": "Know One Letter, Know Them All",
+      "description": "Measure just one of the four letters in DNA, and you can work out the other three. This clue helped reveal the shape of DNA.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "DNA is a twisted ladder, and each rung is a pair. A always pairs with T, and G always pairs with C. So there is as much T as A, and as much C as G. All four together make 100%.",
+        "problem": "In some DNA, 30% of the letters are A. What percent are T, and what percent are G? ____, ____",
+        "expected": [
+          30,
+          20
+        ],
+        "concept": {
+          "why": "Every A sits across from a T, so there must be equal numbers. Take A and T away from 100%, and what is left is G and C. They pair up too, so they split it evenly.",
+          "use": "Because each side of the ladder decides the other, a cell can unzip its DNA and rebuild both halves. That is how it makes a copy.",
+          "lines": [
+            "T always matches A.",
+            "Take away A and T, then share what is left between G and C.",
+            "Show the percent of T.",
+            "Show the percent of G. C is the same."
+          ],
+          "learned": "T is 30%, and G and C are 20% each. Check it: 30 + 30 + 20 + 20 = 100. Erwin Chargaff noticed this pattern before anyone knew that DNA was a ladder.",
+          "example": {
+            "ask": "In another sample, 18% of the letters are C. How much is A?",
+            "steps": [
+              "G matches C, so together they are 18 + 18 = 36 percent.",
+              "What is left is 100 − 36 = 64 percent.",
+              "A and T share it: 64 ÷ 2 = 32 percent each."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Chargaff%27s_rules"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "a = 30\n# Print the percent of T, then the percent of G.\n# Type your code here:\n"
+      },
+      "hints": [
+        "t = a",
+        "g = (100 - a - t) / 2",
+        "print(t)",
+        "print(g)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 864,
+      "phase": "science_9_12",
+      "title": "Count Fish You Can't See",
+      "description": "How many fish are in a lake? You can't drain it to check. Catch some, tag them, let them go, and then fish again.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "After the tagged fish mix back in, catch a second group. The share of tags in your catch should match the share of tags in the whole lake. So the total = tagged fish ÷ share with tags.",
+        "problem": "You tag 50 fish. Later you catch 40, and 8 have tags. What share of your catch has tags, and about how many fish are in the lake? ____, ____",
+        "expected": [
+          0.2,
+          250
+        ],
+        "concept": {
+          "why": "If one fifth of your catch has tags, then probably one fifth of all the fish do. There are 50 tagged fish, so 50 is one fifth of the total. This assumes that the tags stay on, the fish mix well, and none arrive or leave.",
+          "use": "Biologists count whales, birds and insects this way, and use the numbers to decide which animals need protecting.",
+          "lines": [
+            "Divide the tagged fish you caught by all the fish you caught.",
+            "Show that share.",
+            "The 50 tagged fish are that share of the whole lake, so divide."
+          ],
+          "learned": "0.2 of the catch had tags, so there are about 250 fish. It is an estimate. Another catch might have 7 tags or 9, so a scientist would repeat it and average the results.",
+          "example": {
+            "ask": "You tag 30 birds. Later you see 60, and 10 have tags. How many birds are there?",
+            "steps": [
+              "Share with tags: 10 out of 60 is one sixth.",
+              "So 30 is one sixth of the total: 30 × 6 = 180 birds."
+            ]
+          },
+          "sources": [
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mark_and_recapture"
+            },
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/biology-2e/pages/45-1-population-demography"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "tagged = 50\n# Print the share of the catch with tags, then the estimate for the whole lake.\n# Type your code here:\n"
+      },
+      "hints": [
+        "share = 8 / 40",
+        "print(share)",
+        "print(tagged / share)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 865,
+      "phase": "science_9_12",
+      "title": "Count Atoms by Weighing",
+      "description": "Nobody can count atoms one at a time. Chemists weigh them instead, and use a giant number called the mole.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "A mole is a fixed number of particles, like a dozen but far bigger: about 6.02 × 10²³. One mole of water weighs 18 grams. So moles = grams ÷ 18.",
+        "problem": "A small glass holds 36 grams of water. How many moles is that, and how many molecules, counted in units of 10²³? ____, ____",
+        "expected": [
+          2,
+          12.04
+        ],
+        "concept": {
+          "why": "A bank counts coins by weighing them, because every coin of one kind weighs the same. Molecules of water all weigh the same too. Once you know what one mole weighs, a kitchen scale can count them.",
+          "use": "Every recipe in chemistry is written in moles, from medicines to batteries, because molecules react in whole numbers.",
+          "lines": [
+            "Divide the grams by the weight of one mole.",
+            "Show the moles.",
+            "Each mole is 6.02 × 10²³ molecules. This prints how many 10²³s there are."
+          ],
+          "learned": "2 moles is about 12.04 × 10²³ molecules. That is over a million million million million, in a few sips of water.",
+          "example": {
+            "ask": "One mole of carbon weighs 12 grams. How many moles are in 60 grams?",
+            "steps": [
+              "Divide: 60 ÷ 12 = 5 moles.",
+              "Atoms: 5 × 6.02 = 30.1, so 30.1 × 10²³ atoms."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mole_(unit)"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the moles in 36 grams of water, then the molecules in units of 10^23.\n# Type your code here:\n"
+      },
+      "hints": [
+        "moles = 36 / 18",
+        "print(moles)",
+        "print(moles * 6.02)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 866,
+      "phase": "science_9_12",
+      "title": "Balance a Burning Flame",
+      "description": "A gas stove burns methane with oxygen. Atoms can't vanish, so both sides of the equation must match. Let the computer find the numbers.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Methane is CH₄. Burning it is CH₄ + ? O₂ → CO₂ + ? H₂O. Methane has 4 hydrogen atoms and each water needs 2. The oxygen on the left must equal the 2 in CO₂ plus 1 for each water.",
+        "problem": "CH₄ + ____ O₂ → CO₂ + ____ H₂O. Which numbers balance it?",
+        "expected": [
+          2,
+          2
+        ],
+        "concept": {
+          "why": "A chemical equation is a count of atoms before and after. Atoms are only rearranged, so every element needs the same count on both sides. You may change how many molecules there are, but never the small numbers inside them, because that would be a different substance.",
+          "use": "Engineers balance equations to give an engine or a stove the right amount of air. With too little oxygen, a flame makes carbon monoxide, which is poisonous.",
+          "lines": [
+            "Try 1 to 5 molecules of oxygen.",
+            "For each of those, try 1 to 5 molecules of water.",
+            "The hydrogen must match and the oxygen must match.",
+            "Both match, so print the answer."
+          ],
+          "learned": "CH₄ + 2 O₂ → CO₂ + 2 H₂O. Count them: 1 carbon, 4 hydrogen and 4 oxygen on each side.",
+          "example": {
+            "ask": "Balance ? H₂ + O₂ → ? H₂O.",
+            "steps": [
+              "O₂ has 2 oxygen atoms and each water needs 1, so there must be 2 waters.",
+              "Two waters need 2 × 2 = 4 hydrogen atoms.",
+              "Each H₂ has 2: 4 ÷ 2 = 2. So 2 H₂ + O₂ → 2 H₂O."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Chemical_equation"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Try different amounts of oxygen and water. Print the pair that balances.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for oxygen in range(1, 6):",
+        "    for water in range(1, 6):",
+        "        if 2 * water == 4 and 2 * oxygen == 2 + water:",
+        "            print(oxygen, water)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 867,
+      "phase": "science_9_12",
+      "title": "How Much CO₂ Does a Stove Make?",
+      "description": "Burn a little gas and you make more than twice its weight in carbon dioxide. A balanced equation tells you exactly how much.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "CH₄ + 2 O₂ → CO₂ + 2 H₂O says that 1 mole of methane makes 1 mole of CO₂. A mole of methane weighs 16 grams and a mole of CO₂ weighs 44. So change grams to moles, then moles back to grams.",
+        "problem": "You burn 80 grams of methane. How many moles is that, and how many grams of CO₂ does it make? ____, ____",
+        "expected": [
+          5,
+          220
+        ],
+        "concept": {
+          "why": "You cannot compare grams directly, because different molecules weigh different amounts. Moles count molecules, and the equation is written in molecules. So moles are the bridge from one substance to the other.",
+          "use": "This is how scientists work out how much CO₂ cars, power plants and stoves put into the air.",
+          "lines": [
+            "Change grams of methane into moles.",
+            "Show the moles.",
+            "Each mole of methane makes one mole of CO₂, which weighs 44 grams."
+          ],
+          "learned": "80 grams of gas makes 220 grams of CO₂. The extra weight is oxygen taken from the air. Nothing was created: the carbon simply picked up some heavy partners.",
+          "example": {
+            "ask": "Carbon burns: C + O₂ → CO₂. How much CO₂ comes from 36 grams of carbon?",
+            "steps": [
+              "A mole of carbon weighs 12 grams: 36 ÷ 12 = 3 moles.",
+              "Each makes one mole of CO₂: 3 × 44 = 132 grams."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Stoichiometry"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the moles of methane, then the grams of carbon dioxide.\n# Type your code here:\n"
+      },
+      "hints": [
+        "moles = 80 / 16",
+        "print(moles)",
+        "print(moles * 44)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 868,
+      "phase": "science_9_12",
+      "title": "How Strong Is the Mix?",
+      "description": "Two cups of salt water can look the same and be completely different strengths. Chemists have a number for that.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Molarity is moles divided by liters: how much is dissolved in each liter. One mole of table salt weighs about 58.5 grams, so find the moles first, then divide by the volume.",
+        "problem": "You dissolve 29.25 grams of salt to make 2 liters. How many moles is that, and what is the molarity? ____, ____",
+        "expected": [
+          0.5,
+          0.25
+        ],
+        "concept": {
+          "why": "The strength depends on how crowded the particles are, not on how many there are altogether. Dividing by the volume tells you how many share each liter. Add water and the salt stays the same, but it gets less crowded.",
+          "use": "Hospitals must get this right for the fluids they give patients, and so must anyone looking after a fish tank or a swimming pool.",
+          "lines": [
+            "Divide the grams by the weight of one mole of salt.",
+            "Show the moles.",
+            "Share the moles over 2 liters."
+          ],
+          "learned": "Half a mole in 2 liters is 0.25 moles per liter. If you added 2 more liters of water, the strength would drop to half of that, 0.125.",
+          "example": {
+            "ask": "Sugar weighs about 342 grams a mole. You dissolve 171 grams to make 0.25 liters. How strong is it?",
+            "steps": [
+              "Moles: 171 ÷ 342 = 0.5.",
+              "Molarity: 0.5 ÷ 0.25 = 2 moles per liter."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Molar_concentration"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the moles of salt, then the moles in each liter.\n# Type your code here:\n"
+      },
+      "hints": [
+        "moles = 29.25 / 58.5",
+        "print(moles)",
+        "print(moles / 2)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 869,
+      "phase": "science_9_12",
+      "title": "Medicine That Fades Away",
+      "description": "Doctors sometimes use radioactive medicine. It has to work, and then disappear. Its half-life tells them how long that takes.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The half-life is the time it takes for half of a radioactive substance to decay. Iodine-131 has a half-life of about 8 days. After 8 days half is left, after 16 days half of that, and so on.",
+        "problem": "Start with 80 units of iodine-131. How much is left after 8, 16, 24 and 32 days? ____, ____, ____, ____",
+        "expected": [
+          40,
+          20,
+          10,
+          5
+        ],
+        "concept": {
+          "why": "Nobody can say when one atom will decay. But with billions of them, the same share decays in every stretch of time. That is why it loses half each time, not the same number each time, and why the curve flattens out.",
+          "use": "Iodine-131 treats thyroid disease. The same idea is used for dating old rocks and for storing nuclear waste safely.",
+          "lines": [
+            "Go forward 8 days at a time.",
+            "Half of it has decayed.",
+            "Print what is left. Each amount becomes a dot on the graph."
+          ],
+          "learned": "After 32 days, 5 of the 80 units are left, which is one sixteenth. It never drops to exactly zero in this model, but it soon gets too small to matter.",
+          "example": {
+            "ask": "A substance has a half-life of 6 hours. How much of 100 units is left after 18 hours?",
+            "steps": [
+              "Count the half-lives: 18 ÷ 6 = 3.",
+              "Halve three times: 100 ÷ 2 ÷ 2 ÷ 2 = 12.5 units."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/chemistry-2e/pages/21-3-radioactive-decay"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Iodine-131"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "amount = 80\n# Halve the amount every 8 days, and print what is left.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for day in [8, 16, 24, 32]:",
+        "    amount = amount / 2",
+        "    print(amount)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 870,
+      "phase": "science_9_12",
+      "title": "How Deep Is the Well?",
+      "description": "Drop a stone and count until the splash. Falling things speed up in a way you can predict, so the time tells you the depth.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Gravity makes a falling object 9.8 meters per second faster every second. Starting from rest, the distance it falls is ½ × 9.8 × time², which is 4.9 × time².",
+        "problem": "How many meters does a stone fall in 1, 2 and 3 seconds, to 1 decimal place? ____, ____, ____",
+        "expected": [
+          4.9,
+          19.6,
+          44.1
+        ],
+        "concept": {
+          "why": "The speed grows evenly, so the average speed is half the final speed. That is where the ½ comes from. Distance is average speed × time, and the speed already contains the time, so the time gets multiplied in twice.",
+          "use": "Engineers use it to design roller coasters, parachutes and airbags.",
+          "lines": [
+            "Try 1, 2 and 3 seconds.",
+            "Work out half of 9.8 times the time squared, round it, and print it."
+          ],
+          "learned": "Twice the time gives 4 times the distance: 4.9 becomes 19.6. This leaves out the air, which slows light things like feathers a lot, and the short time the splash takes to reach your ears.",
+          "example": {
+            "ask": "How far does a stone fall in half a second?",
+            "steps": [
+              "Square the time: 0.5 × 0.5 = 0.25.",
+              "Multiply: 4.9 × 0.25 = 1.225 meters."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/college-physics-2e/pages/2-7-falling-objects"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Free_fall"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print how far a stone falls in 1, 2 and 3 seconds.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for time in [1, 2, 3]:",
+        "    print(round(0.5 * 9.8 * time ** 2, 1))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 871,
+      "phase": "science_9_12",
+      "title": "Crash and Stick",
+      "description": "One cart hits another and they roll on together. You can say exactly how fast, without knowing anything about the crash itself.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Momentum is mass × speed. In a crash, momentum is passed from one thing to another, but the total stays the same. So add up the momentum before, then divide by the total mass after.",
+        "problem": "A 3 kg cart moving at 4 m/s hits a 1 kg cart that is standing still, and they stick. What is the total momentum, and how fast do they move together? ____, ____",
+        "expected": [
+          12,
+          3
+        ],
+        "concept": {
+          "why": "When the carts push on each other, both pushes are equally strong and last equally long, but they point in opposite directions. Whatever one cart loses, the other gains. So the total cannot change unless something outside pushes too.",
+          "use": "Investigators use it to work out how fast cars were going before a crash. Rockets use it too: gas goes one way and the rocket goes the other.",
+          "lines": [
+            "Add the momentum of both carts. The second is still, so it has none.",
+            "Show the total momentum.",
+            "Share it over both carts together."
+          ],
+          "learned": "The momentum was 12 and stayed 12, but now it moves 4 kg instead of 3, so the speed drops from 4 to 3 m/s. Some of the motion energy turned into heat and sound.",
+          "example": {
+            "ask": "A 2 kg ball at 6 m/s sticks to a 4 kg ball that is standing still. How fast do they go?",
+            "steps": [
+              "Momentum before: 2 × 6 = 12.",
+              "Total mass after: 2 + 4 = 6 kg.",
+              "Speed: 12 ÷ 6 = 2 m/s."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/8-2-conservation-of-momentum"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Momentum"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the momentum before the crash, then the speed after it.\n# Type your code here:\n"
+      },
+      "hints": [
+        "momentum = 3 * 4 + 1 * 0",
+        "print(momentum)",
+        "print(momentum / (3 + 1))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 872,
+      "phase": "science_9_12",
+      "title": "Why Speed Is So Dangerous",
+      "description": "Driving twice as fast isn't twice as dangerous in a crash. The energy grows much faster than the speed does.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The energy of a moving object is ½ × mass × speed². With kilograms and meters per second, the answer is in joules. Divide by 1000 to get kilojoules.",
+        "problem": "A car has a mass of 1000 kg. Find its motion energy in kilojoules at 10, 20 and 30 m/s: ____, ____, ____",
+        "expected": [
+          50,
+          200,
+          450
+        ],
+        "concept": {
+          "why": "To stop, a car has to get rid of all its energy, and its brakes can only take away so much for each meter it travels. With 4 times the energy, it needs about 4 times the distance to brake.",
+          "use": "It is why roads near schools have low speed limits, and why crash barriers are built to crumple and soak up energy.",
+          "lines": [
+            "Try three speeds.",
+            "Half the mass times the speed squared, divided by 1000 to get kilojoules."
+          ],
+          "learned": "Going from 10 to 20 m/s took the energy from 50 to 200, 4 times as much. At 30 m/s it is 9 times as much. A little extra speed adds a lot of energy.",
+          "example": {
+            "ask": "Find the energy of a 0.5 kg ball thrown at 20 m/s.",
+            "steps": [
+              "Square the speed: 20 × 20 = 400.",
+              "Multiply by half the mass: 0.5 × 0.5 × 400 = 100 joules."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/9-1-work-power-and-the-work-energy-theorem"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kinetic_energy"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "mass = 1000\n# Print the car's energy in kilojoules at 10, 20 and 30 m/s.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for speed in [10, 20, 30]:",
+        "    print(0.5 * mass * speed ** 2 / 1000)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 873,
+      "phase": "science_9_12",
+      "title": "Weigh Less in Space",
+      "description": "Gravity gets weaker as you move away from Earth, but not in the way you might guess. Going twice as far does not cut it in half.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Gravity depends on 1 ÷ distance², measured from the center of the Earth. Call the Earth's radius 1. If you weigh 600 newtons on the ground, you weigh 600 ÷ distance² farther out.",
+        "problem": "You weigh 600 N on the ground. How much do you weigh at 1, 2 and 3 Earth radii from the center, to 1 decimal place? ____, ____, ____",
+        "expected": [
+          600,
+          150,
+          66.7
+        ],
+        "concept": {
+          "why": "Picture gravity spreading out from Earth like light from a lamp. Twice as far away, it is spread over a ball with 4 times the surface, so each part gets a quarter. Three times as far, it is a ninth.",
+          "use": "This rule guides satellites and spacecraft. Light, radio signals and sound fade in the same way.",
+          "lines": [
+            "Try three distances from the center of the Earth.",
+            "Divide by the distance squared, round it, and print it."
+          ],
+          "learned": "Twice as far gives a quarter of the weight: 150 N. Astronauts on the space station are only a little way up, so gravity there is still strong. They float because they are always falling around the Earth.",
+          "example": {
+            "ask": "A lamp gives 80 units of light at 1 meter. How much at 4 meters?",
+            "steps": [
+              "Square the distance: 4 × 4 = 16.",
+              "Divide: 80 ÷ 16 = 5 units."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/7-2-newtons-law-of-universal-gravitation-and-einsteins-theory-of-general-relativity"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inverse-square_law"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print your weight at 1, 2 and 3 Earth radii from the center.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for distance in [1, 2, 3]:",
+        "    print(round(600 / distance ** 2, 1))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 874,
+      "phase": "science_9_12",
+      "title": "The Waves Around You",
+      "description": "Radio and Wi-Fi waves pass through you right now. You can't see them, but you can work out how long they are.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Speed = frequency × wavelength, so wavelength = speed ÷ frequency. Radio waves travel at the speed of light, about 300 million meters per second. With the frequency in megahertz (millions per second), the wavelength in meters is 300 ÷ frequency.",
+        "problem": "How many meters long are the waves of an FM station at 100 MHz, and of Wi-Fi at 2400 MHz? ____, ____",
+        "expected": [
+          3,
+          0.125
+        ],
+        "concept": {
+          "why": "Frequency is how many waves pass each second. All of them travel at the same speed, so if more waves must fit into each second's travel, each one has to be shorter.",
+          "use": "An antenna works best when its size fits the wave. That is why old radios had long antennas, and why a phone can hide its antennas inside.",
+          "lines": [
+            "Try the radio station, then the Wi-Fi.",
+            "Divide 300 by the frequency and print the wavelength in meters."
+          ],
+          "learned": "FM radio waves are 3 meters long, about as tall as a room. Wi-Fi waves are only 0.125 meters, or 12.5 cm. The frequency is 24 times higher, so the wave is 24 times shorter.",
+          "example": {
+            "ask": "A sound has a frequency of 170 waves per second, and sound travels at 340 m/s. How long is each wave?",
+            "steps": [
+              "Divide the speed by the frequency: 340 ÷ 170 = 2 meters.",
+              "Check it: 170 waves of 2 meters each second is 170 × 2 = 340 m/s."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/13-2-wave-properties-speed-amplitude-frequency-and-period"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Wavelength"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print the length of a 100 MHz radio wave, then a 2400 MHz Wi-Fi wave.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for megahertz in [100, 2400]:",
+        "    print(300 / megahertz)"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 875,
+      "phase": "science_9_12",
+      "title": "Why a Straw Looks Bent",
+      "description": "Put a straw in a glass of water and it seems to snap at the surface. The straw is fine. It's the light that bends.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "Light travels 1.33 times slower in water than in air. When it enters at an angle, it changes direction. Snell's law says sin(angle in water) = sin(angle in air) ÷ 1.33. The angles are measured from a line straight down into the water.",
+        "problem": "Light hits water at 45° in air. What is its angle in the water, in degrees, to 1 decimal place? ____",
+        "expected": [
+          32.1
+        ],
+        "concept": {
+          "why": "Think of a shopping cart rolling from pavement into sand at an angle. One wheel slows down first, so the cart turns. Light does something similar: the side that enters the water first slows down first, and the beam swings toward the straight-down line.",
+          "use": "Glasses, cameras, microscopes and your own eyes all bend light this way to make a clear picture.",
+          "lines": [
+            "Find the sine of 45° and divide by 1.33.",
+            "Ask which angle has that sine. asin works backwards from sine to angle.",
+            "Draw the light going into the water.",
+            "Print the angle, rounded to 1 decimal place."
+          ],
+          "learned": "The light went from 45° to about 32.1°, closer to straight down. Your brain expects light to travel in straight lines, so the straw seems to be somewhere it isn't. The bottom of a pool looks shallower for the same reason.",
+          "example": {
+            "ask": "Light hits glass at 30°. Light is 1.5 times slower in glass. What is the new angle?",
+            "steps": [
+              "sin(30°) is 0.5.",
+              "Divide by 1.5: 0.5 ÷ 1.5 ≈ 0.333.",
+              "The angle with a sine of 0.333 is about 19.5°."
+            ]
+          },
+          "sources": [
+            {
+              "name": "OpenStax, Rice University",
+              "url": "https://openstax.org/books/physics/pages/16-2-refraction"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Snell%27s_law"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "import math\nimport matplotlib.pyplot as plt\n\n# This draws the light coming down at 45 degrees, then bending in the water.\ndef draw(angle):\n    plt.axis(\"equal\")\n    plt.plot([-2, 2], [0, 0])\n    plt.plot([-1, 0, math.tan(math.radians(angle))], [1, 0, -1])\n    plt.show()\n\n# Find the angle in the water, draw it, then print it.\n# Type your code here:\n"
+      },
+      "hints": [
+        "sine = math.sin(math.radians(45)) / 1.33",
+        "angle = math.degrees(math.asin(sine))",
+        "draw(angle)",
+        "print(round(angle, 1))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
+      }
+    },
+    {
+      "id": 876,
+      "phase": "science_9_12",
+      "title": "What Earthquake Numbers Mean",
+      "description": "A magnitude 7 earthquake doesn't sound much worse than a 6. In fact it lets out about 32 times as much energy.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; science activities authored by Synapsis.",
+      "kind": "math",
+      "math": {
+        "theory": "The magnitude scale counts in multiplications, not additions. Going up by a number of steps multiplies the energy by 10^(1.5 × steps).",
+        "problem": "How many times more energy does an earthquake release if its magnitude is 1, 2 and 3 steps higher, to the nearest whole number? ____, ____, ____",
+        "expected": [
+          32,
+          1000,
+          31623
+        ],
+        "concept": {
+          "why": "Earthquakes range from ones nobody feels to ones that flatten cities. A normal scale would need numbers with dozens of zeros. Counting in multiplications squeezes that huge range into numbers from about 1 to 10.",
+          "use": "Engineers use it to design buildings that stay standing. Sound (decibels) and acidity (pH) use the same kind of scale.",
+          "lines": [
+            "Go up 1, 2 and 3 steps.",
+            "Multiply the steps by 1.5, raise 10 to that power, round it, and print it."
+          ],
+          "learned": "One step is about 32 times the energy, two steps are 1000 times, and three steps are over 31,000 times. So a magnitude 8 is not twice as strong as a 4. It releases a million times more energy.",
+          "example": {
+            "ask": "How much more energy does a magnitude 9 release than a magnitude 5?",
+            "steps": [
+              "Count the steps: 9 − 5 = 4.",
+              "Multiply by 1.5: 4 × 1.5 = 6.",
+              "10 to the power 6 is 1,000,000. That is a million times more."
+            ]
+          },
+          "sources": [
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Moment_magnitude_scale"
+            },
+            {
+              "name": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Richter_scale"
+            }
+          ]
+        }
+      },
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "python",
+        "starter": "# Print how many times more energy there is for 1, 2 and 3 steps up.\n# Type your code here:\n"
+      },
+      "hints": [
+        "for steps in [1, 2, 3]:",
+        "    print(round(10 ** (1.5 * steps)))"
+      ],
+      "output": {
+        "initial": "Run your program to see the result.",
+        "status": "Waiting for your Python..."
       }
     },
     {

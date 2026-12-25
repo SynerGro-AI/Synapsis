@@ -1131,6 +1131,14 @@ const sources = {
   ],
 };
 
+// Science for grades 6-12 keeps its text beside the lessons.
+for (const lesson of require("./science-6-12.cjs")) {
+  const { why, use, lines, learned } = lesson;
+  concepts[lesson.id] = { why, use, lines, learned };
+  examples[lesson.id] = lesson.example;
+  sources[lesson.id] = lesson.sources;
+}
+
 const data = JSON.parse(fs.readFileSync(BE, "utf8"));
 const lessons = data.lessons.filter((lesson) => lesson.kind === "math");
 for (const lesson of lessons) {

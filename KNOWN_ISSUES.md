@@ -48,6 +48,9 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 - **Grades 6-12 math was only a "coming soon" card.** Lessons 601-614 and 621-637
   are open and come first in Math. Each was checked against two published sources
   and an outside calculator. Still closed: K-5, which needs its drawing.
+- **Science had no lessons below university.** Lessons 841-854 (grades 6-8) and
+  861-876 (grades 9-12) are open, checked the same way as math. K-5 science is
+  not written yet.
 - **Lessons explained the idea but did not show a solved problem first.** Every
   math, calculus and science lesson now has a worked example with different
   numbers from the learner's own. The text lives in `lesson-examples.cjs`.
