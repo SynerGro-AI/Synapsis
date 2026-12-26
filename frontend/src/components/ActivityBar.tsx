@@ -9,6 +9,9 @@ interface ActivityBarProps {
   view: "workspace" | "transcript";
   onSelectTrack: (id: string) => void;
   onOpenTranscript: () => void;
+  /** Opens the 20-question game; left out when there is none. */
+  onOpenGame?: () => void;
+  gameOpen: boolean;
 }
 
 export default function ActivityBar({
@@ -18,10 +21,18 @@ export default function ActivityBar({
   view,
   onSelectTrack,
   onOpenTranscript,
+  onOpenGame,
+  gameOpen,
 }: ActivityBarProps) {
   const { t: translate } = useI18n();
   return (
     <nav className="activity-bar">
+      {onOpenGame && (
+        <button className={`activity-game${gameOpen ? " active" : ""}`} onClick={onOpenGame} title="Play the space game">
+          <span aria-hidden="true">🚀</span>
+          Play
+        </button>
+      )}
       <div className="activity-tracks">
         {tracks.map((t) => {
           const live = liveTracks.has(t.id);

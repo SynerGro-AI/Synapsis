@@ -226,6 +226,8 @@ export default function App() {
     fetchParts().then(setParts).catch(() => {});
   }, []);
 
+  // synapsis.school/#game goes straight to the game, even for someone whose last lesson was elsewhere.
+  const linkedToGame = useRef(window.location.hash.toLowerCase() === "#game");
   const applyProgress = useCallback((who: User | null) => {
     setUser(who);
     if (!who) {
@@ -250,7 +252,7 @@ export default function App() {
           };
         }
         setSaved(map);
-        setLessonId(progress.currentLesson);
+        if (!linkedToGame.current) setLessonId(progress.currentLesson);
         setRestoreCount((n) => n + 1);
       })
       .catch(() => {});
@@ -364,6 +366,26 @@ export default function App() {
     setLessonId(id);
     setView("workspace");
   };
+
+  const game = data.lessons.find((l) => l.kind === "mission");
+  const openGame = () => {
+    if (!game) return;
+    openLesson(phaseTrack.get(game.phase) ?? "math", game.id);
+    setNavOpen(false);
+  };
+  const openGameRef = useRef(openGame);
+  useEffect(() => {
+    openGameRef.current = openGame;
+  });
+  useEffect(() => {
+    if (!game) return;
+    const follow = () => {
+      if (window.location.hash.toLowerCase() === "#game") openGameRef.current();
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, [game]);
 
   // Terminal lessons drive their own completion (all steps typed & run).
   const completeTerminalLesson = useCallback(
@@ -1146,6 +1168,8 @@ export default function App() {
             setView("transcript");
             setNavOpen(false);
           }}
+          onOpenGame={game && openGame}
+          gameOpen={view === "workspace" && lesson.kind === "mission"}
         />
         {navOpen && <div className="nav-backdrop" onClick={() => setNavOpen(false)} />}
         <aside className={`sidebar${navOpen ? " open" : ""}`}>

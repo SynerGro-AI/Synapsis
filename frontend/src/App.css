@@ -2450,6 +2450,29 @@
   flex: 1;
 }
 
+.activity-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  padding: 6px 0 5px;
+  border: 1px solid #ffbe5c;
+  border-radius: 10px;
+  background: linear-gradient(#ffb84d, #ee9a24);
+  color: #1c1204;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.activity-game span {
+  font-size: 19px;
+  line-height: 1.2;
+}
+.activity-game.active {
+  box-shadow: 0 0 0 2px #fff8;
+}
+
 .activity-btn {
   position: relative;
   width: 40px;
