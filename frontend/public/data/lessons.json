@@ -9086,6 +9086,29 @@
       }
     },
     {
+      "id": 615,
+      "phase": "math_6_8",
+      "title": "Mission: Voyage to New Harbor",
+      "description": "Captain the starship Meridian across 20 stops to a new home world. Every stop is a math problem from these lessons, and the number you type is what the ship does: aim too low and the torpedo falls short.",
+      "source": "Paul McWhorter (toptechboy.com; Patreon) — coding-education context; mission authored by Synapsis.",
+      "kind": "mission",
+      "featuredComponent": "math",
+      "circuit": {
+        "palette": [],
+        "required": [],
+        "notes": ""
+      },
+      "codeTemplate": {
+        "language": "text",
+        "starter": ""
+      },
+      "hints": [],
+      "output": {
+        "initial": "",
+        "status": ""
+      }
+    },
+    {
       "id": 621,
       "phase": "math_9_12",
       "title": "Two Unknowns, Two Clues",

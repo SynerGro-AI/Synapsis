@@ -44,8 +44,8 @@ export interface Lesson {
    *  "serial" = a Python program bridging over a serial port to a running Arduino sketch;
    *  "vision" = a Python (OpenCV/cv2) program that reads real image pixels;
    *  "math" = Python arithmetic in a circuit-free workspace; "react" = JSX in an isolated
-   *  React preview iframe. */
-  kind?: "arduino" | "terminal" | "python" | "serial" | "vision" | "math" | "react" | "lab";
+   *  React preview iframe; "mission" = a 20-question assignment, played as a game or not. */
+  kind?: "arduino" | "terminal" | "python" | "serial" | "vision" | "math" | "react" | "lab" | "mission";
   /** For "serial" lessons: the fixed companion Arduino sketch (shown read-only,
    *  "pre-flashed" and run in the background while the learner types Python). */
   arduinoSketch?: string;

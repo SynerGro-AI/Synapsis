@@ -9,6 +9,8 @@ import TerminalCourse from "./components/TerminalCourse";
 import Transcript from "./components/Transcript";
 import ReactCourse from "./components/ReactCourse";
 import NumericalLab from "./components/NumericalLab";
+import Mission from "./components/Mission";
+import "./components/Mission.css";
 import FeedbackWidget from "./components/FeedbackWidget";
 import VisionCanvas, { type VisionFrame } from "./components/VisionCanvas";
 import { isTouchDevice, useCompactLayout, useKeyboardAwareHeight } from "./useCompactLayout";
@@ -1317,6 +1319,31 @@ export default function App() {
               displayedLessonNumber={displayedLessonNumber}
               completed={completed}
               onComplete={completeTerminalLesson}
+            />
+          </main>
+        ) : lesson.kind === "mission" ? (
+          <main className="main mission-main">
+            <header className="topbar">
+              <button
+                className="nav-toggle"
+                onClick={() => setNavOpen(true)}
+                aria-label={t("openLessons")}
+              >
+                ☰
+              </button>
+              <h3>
+                {t("lesson")} {displayedLessonNumber} — {lessonTitle}
+              </h3>
+              {completed && <span className="lesson-done">✓ {t("completed")}</span>}
+              {nextLessonButton}
+              {offline && <span className="offline">{t("backendOffline")}</span>}
+            </header>
+            <Mission
+              key={`${lesson.id}:${restoreCount}`}
+              lesson={displayLesson}
+              completed={completed}
+              onComplete={completeTerminalLesson}
+              onOpenLesson={setLessonId}
             />
           </main>
         ) : (

@@ -45,6 +45,11 @@ entry to **Resolved** when it is fixed, with the commit that fixed it.
 
 ## Resolved
 
+- **There were no assignments, only single lessons.** Grades 6-8 math now ends
+  with a 20-question mission (lesson 615), played as a 3D starship game or as
+  plain questions. New numbers each time; 14 of 20 finishes it. The questions are
+  in `src/mission/questions.ts` and the 3D scene (Three.js) in `stage.ts`, which
+  is only downloaded when someone plays. Not yet tried on a real phone.
 - **Grades 6-12 math was only a "coming soon" card.** Lessons 601-614 and 621-637
   are open and come first in Math. Each was checked against two published sources
   and an outside calculator. Still closed: K-5, which needs its drawing.

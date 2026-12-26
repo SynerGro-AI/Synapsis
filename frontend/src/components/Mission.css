@@ -1,0 +1,465 @@
+.mission {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: #070a12;
+  color: #e8eef6;
+}
+.mission button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid #3c4a60;
+  border-radius: 9px;
+  background: #172030;
+  color: #dbe6f4;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mission button:hover:not(:disabled) {
+  border-color: #6f9fd0;
+}
+.mission button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mission button.mission-main-button {
+  border-color: #ffbe5c;
+  background: linear-gradient(#ffb84d, #ee9a24);
+  color: #1c1204;
+  font-weight: 700;
+}
+.mission h2 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 20px;
+}
+.mission h2 small {
+  color: #bcd0e6;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Start page */
+.mission-start {
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 20px;
+  background: radial-gradient(circle at 72% 18%, #243f77 0, transparent 46%), radial-gradient(circle at 12% 92%, #4a2358 0, transparent 44%), #070a12;
+}
+.mission-brief {
+  max-width: 620px;
+  margin: auto;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.mission-brief h2 {
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15;
+}
+.mission-kicker {
+  margin: 0 0 6px;
+  color: #ffc56e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.mission-choices {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.mission-choices button {
+  padding: 14px 18px;
+  text-align: left;
+}
+.mission-choices strong,
+.mission-choices span {
+  display: block;
+}
+.mission-choices strong {
+  font-size: 17px;
+}
+.mission-choices span {
+  margin-top: 3px;
+  font-weight: 400;
+}
+.mission-done-note {
+  color: #9be0a4;
+}
+
+/* The game: the 3D view fills everything and the panel floats over it. */
+.mission-view {
+  position: absolute;
+  inset: 0;
+}
+.mission-view canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mission-loading {
+  position: absolute;
+  inset: 40% 0 auto;
+  text-align: center;
+}
+.mission-gauges {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid #ffffff1f;
+  border-radius: 10px;
+  background: #060b15b8;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+}
+.mission-gauge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.mission-gauge i {
+  display: block;
+  width: 76px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ffffff24;
+}
+.mission-gauge b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #57d0ff;
+  transition: width 0.6s;
+}
+.mission-gauge.low b {
+  background: #ff6a4d;
+}
+.mission-credits b {
+  color: #ffc96f;
+}
+.mission-tools {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+}
+.mission-tools button {
+  background: #060b15b8;
+}
+.mission-log {
+  position: absolute;
+  top: 66px;
+  left: 14px;
+  max-width: 430px;
+  margin: 0;
+  padding: 7px 13px;
+  border-left: 3px solid #ffc56e;
+  background: #060b15b0;
+  color: #f1dfbd;
+  font-size: 13px;
+}
+.mission-dock {
+  position: relative;
+  z-index: 1;
+  width: min(780px, calc(100% - 28px));
+  margin: auto auto 14px;
+}
+.mission-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: #cfdded;
+  font-size: 13px;
+  text-shadow: 0 1px 4px #000;
+}
+.mission-count > span {
+  flex: 0 0 auto;
+}
+.mission-progress {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+}
+.mission-progress i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffffff2b;
+}
+.mission-progress .now {
+  background: #fff;
+}
+.mission-progress .first {
+  background: #5fd873;
+}
+.mission-progress .second {
+  background: #e9c04d;
+}
+.mission-progress .missed {
+  background: #e2664f;
+}
+.mission-panel {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid #ffffff26;
+  border-radius: 14px;
+  background: #0a111ed9;
+  box-shadow: 0 14px 44px #000a;
+  backdrop-filter: blur(14px);
+}
+.mission-question {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.mission-note {
+  margin: 0 0 12px;
+  padding: 9px 13px;
+  border-left: 3px solid #ff9a5c;
+  background: #3a2114b0;
+  color: #ffdcc2;
+  line-height: 1.45;
+}
+.mission-entry {
+  display: flex;
+  gap: 10px;
+}
+.mission-entry input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid #55708f;
+  border-radius: 9px;
+  background: #04080f;
+  color: #fff;
+  font-size: 18px;
+}
+.mission-entry input:focus {
+  border-color: #6fc6ff;
+  outline: 2px solid #6fc6ff55;
+}
+.mission-entry button {
+  min-width: 108px;
+  font-size: 16px;
+}
+.mission-busy {
+  margin: 10px 0 0;
+  color: #9fd4ff;
+}
+.mission-result.right {
+  border-color: #58c46c80;
+}
+.mission-result.wrong {
+  border-color: #ff9a5c80;
+}
+.mission-steps {
+  margin: 6px 0 14px;
+  padding-left: 22px;
+  color: #d4e1ef;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.mission-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mission-buttons button {
+  min-height: 46px;
+}
+.mission-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.mission-offers button {
+  text-align: left;
+}
+.mission-offers strong,
+.mission-offers span,
+.mission-offers em {
+  display: block;
+}
+.mission-offers span {
+  color: #a9bccf;
+  font-size: 13px;
+}
+.mission-offers em {
+  margin-top: 3px;
+  color: #ffc96f;
+  font-size: 13px;
+  font-style: normal;
+}
+.mission-score {
+  font-size: 17px;
+}
+.mission-score strong {
+  color: #ffc96f;
+  font-size: 24px;
+}
+.mission-report h3 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+.mission-missed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.at-acting .mission-panel {
+  background: #0a111e80;
+}
+/* Clear the view while the ship is doing something. */
+.mission-game.at-acting .mission-question,
+.mission-game.at-acting .mission-entry {
+  display: none;
+}
+.mission-game.at-acting .mission-busy {
+  margin: 0;
+  text-align: center;
+}
+
+/* Nothing should float over the game. */
+.page:has(.mission-game) .feedback-fab {
+  display: none;
+}
+
+/* Just the questions */
+.mission-plain {
+  overflow: auto;
+  background: #151a22;
+}
+.mission-plain .mission-dock {
+  margin: 28px auto;
+}
+.mission-plain .mission-count {
+  flex-wrap: wrap;
+}
+.mission-plain .mission-progress {
+  flex: 1 1 200px;
+}
+.mission-plain .mission-panel {
+  max-height: none;
+  background: #1d2430;
+  box-shadow: none;
+}
+
+/* Phones: the ship on top, the question underneath, never on top of each other. */
+@media (max-width: 820px), (max-width: 1000px) and (max-height: 500px) {
+  .mission {
+    flex: none;
+    height: calc(var(--screen-height, 100dvh) - 18px);
+    min-height: 0;
+  }
+  .mission-start {
+    height: auto;
+    min-height: 70dvh;
+  }
+  .mission-view {
+    position: relative;
+    inset: auto;
+    flex: 1 1 0;
+    min-height: 90px;
+  }
+  .mission-dock {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: #0a111e;
+  }
+  .mission-panel {
+    max-height: 58dvh;
+    padding: 4px 4px 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .mission-question {
+    font-size: 17px;
+  }
+  .mission-steps {
+    font-size: 16px;
+  }
+  .mission-gauges {
+    top: 8px;
+    left: 8px;
+    gap: 6px 12px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .mission-gauge i {
+    width: 42px;
+  }
+  .mission-day {
+    display: none;
+  }
+  .mission-tools {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+  }
+  .mission-log {
+    top: 48px;
+    left: 8px;
+    max-width: calc(100% - 40px);
+    font-size: 12px;
+  }
+  .mission-entry input {
+    min-height: 50px;
+  }
+  .mission-buttons button {
+    flex: 1 1 100%;
+    min-height: 50px;
+    font-size: 16px;
+  }
+  .mission-offers button {
+    padding: 8px 10px;
+  }
+  .mission-plain {
+    height: auto;
+    min-height: 80dvh;
+  }
+  .mission-plain .mission-dock {
+    margin: 0;
+    background: none;
+  }
+  .mission-plain .mission-panel {
+    padding: 14px;
+    background: #1d2430;
+  }
+}
+@media (max-width: 1000px) and (max-height: 500px) {
+  .mission-game {
+    flex-direction: row;
+  }
+  .mission-game .mission-dock {
+    width: 52%;
+    overflow: auto;
+  }
+}
